@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d15"><title>Rotation Coach · Team M</title>
+<style>
+:root{--bg:#090d15;--panel:#141c29;--panel2:#1b2636;--blue:#1769c2;--gold:#f4c542;--white:#f7f9fc;--muted:#a9b6c8;--line:#2a394d;--green:#38c98a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:14px;max-width:900px;margin:auto}
+header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.mark{width:48px;height:48px;border:3px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:1000;font-size:30px;font-style:italic;transform:skew(-7deg);border-radius:9px;background:#10264a}.brand{font-size:18px;font-weight:950;letter-spacing:1.1px}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}
+nav{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}nav button{flex:1;min-width:90px}
+button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--white);padding:12px 14px;font-weight:750;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35}.tab.active,.primary{background:var(--blue);border-color:var(--blue);color:white}.gold{background:var(--gold);color:#101722;border-color:var(--gold)}.danger{background:#51242b;border-color:#71323d}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px}.clock{font-size:clamp(56px,14vw,88px);font-weight:950;letter-spacing:-3px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.05;margin:9px}.clockmeta{text-align:center;color:var(--muted);font-weight:800;font-size:12px;letter-spacing:1.3px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.actions button{min-width:110px}.status{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:10px}
+h2{font-size:16px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 12px}.players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.player{min-height:78px;padding:10px 5px;background:#1b2636;border:2px solid transparent;text-align:center}.player.active{border-color:var(--green);background:#102d2b}.player .num{color:var(--gold);font-size:12px;font-weight:900}.player strong{display:block;font-size:14px;margin:3px 0}.player small{display:block;color:var(--muted);font-size:10px}.player.active small{color:#a8efd0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:10px;letter-spacing:1px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.tag{color:var(--gold);font-weight:800}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.field{display:flex;flex-direction:column;gap:5px;min-width:90px}.field label{font-size:11px;color:var(--muted);font-weight:800}.field input,.field select{width:100%;background:#0d1420;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;min-width:0}.editgrid{display:grid;grid-template-columns:1.4fr .6fr 1fr .7fr;gap:7px;align-items:center;margin:8px 0}.editgrid input{width:100%;min-width:0;background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:9px;color:white}.editgrid label{font-size:10px;color:var(--muted)}.hidden{display:none!important}.notice{background:#172b42;border-left:3px solid var(--gold);padding:10px;border-radius:8px;color:#dce7f5;font-size:12px;line-height:1.5}.footer{color:#8090a5;font-size:10px;text-align:center;margin:18px 0 8px}
+@media(min-width:650px){.players{grid-template-columns:repeat(5,minmax(0,1fr))}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.layout .card{margin:8px 0}}
+</style>
+</head>
+<body>
+<header><div class="mark">M</div><div><div class="brand">ROTATION COACH</div><div class="sub">TEAM M · BASKETBALL</div></div></header>
+<nav><button class="tab active" data-tab="game">GAME</button><button class="tab" data-tab="roster">ROSTER</button><button class="tab" data-tab="summary">MINUTES</button></nav>
+<section id="game">
+<div class="layout">
+<div class="card">
+<div class="clockmeta" id="halfLabel">FIRST HALF · 20 MINUTES</div><div class="clock" id="clock">20:00</div>
+<div class="actions"><button class="primary" id="startPause">START CLOCK</button><button id="nextHalf" disabled>2ND HALF</button><button id="reset">RESET</button></div><div class="status" id="status">Paused · choose your five.</div>
+<div class="row" style="margin-top:14px"><div class="field"><label>MINUTES PER HALF</label><input id="halfLength" type="number" min="1" max="60" value="20"></div><div class="field"><label>GAME</label><input id="gameName" maxlength="40" placeholder="e.g. vs. Eagles"></div></div>
+</div>
+<div class="card"><h2>ON THE FLOOR <span class="tag" id="floorCount">0 / 5</span></h2><p class="hint">Pause the clock, then tap a player to toggle them on or off. Keep exactly five selected to restart.</p><div class="players" id="players"></div></div>
+</div>
+<div class="card"><h2>LIVE PLAYING TIME</h2><p class="hint">Minutes update while the clock runs. Targets scale automatically when you change half length.</p><div id="liveTotals"></div></div>
+</section>
+<section id="roster" class="hidden">
+<div class="card"><h2>EDIT YOUR ROSTER</h2><p class="hint">Change names, jersey numbers, positions and target minutes. Changes save on this device automatically.</p>
+<div class="row"><div class="field"><label>MINUTES PER HALF</label><input id="rosterHalf" type="number" min="1" max="60" value="20"></div><div class="field"><label>BASE GAME LENGTH</label><input value="40 minutes (20 × 2)" disabled></div></div>
+<div class="editgrid" style="font-weight:900"><label>PLAYER</label><label>NUMBER</label><label>POSITION</label><label>TARGET*</label></div><div id="rosterEditor"></div>
+<p class="hint">*Targets are based on a 40-minute game and scale proportionally to the selected game length. Targets are guides, not limits.</p><div class="actions"><button class="gold" id="saveRoster">SAVE ROSTER</button><button id="restoreRoster">RESTORE DEFAULTS</button></div>
+</div>
+</section>
+<section id="summary" class="hidden"><div class="card"><h2>GAME MINUTES</h2><p class="hint" id="summaryMeta">Current game · actual time on court</p><div id="summaryTable"></div><div class="actions" style="margin-top:12px"><button id="exportCsv">EXPORT MINUTES CSV</button></div></div><div class="card"><h2>DEVICE & OFFLINE</h2><div class="notice">This downloadable edition runs locally and does not need internet during a game. Your roster and current game are saved on this device. It does not yet sync changes to other coaches' devices.</div></div></section>
+<div class="footer">ROTATION COACH · VERSION 1 · LOCAL OFFLINE TRACKING</div>
+<script>
+const defaults=[
+{name:"TK",number:"",position:"Point Guard",base:28},
+{name:"Jaxon",number:"",position:"Center / Power Forward",base:28},
+{name:"Christian",number:"",position:"Point Guard / Shooting Guard",base:22},
+{name:"Mason",number:"",position:"Point Guard / Shooting Guard",base:22},
+{name:"Carter",number:"",position:"Small Forward",base:22},
+{name:"Weston",number:"",position:"Point Guard / Shooting Guard",base:20},
+{name:"Myles",number:"",position:"Power Forward / Center",base:20},
+{name:"Parker",number:"",position:"Shooting Guard / Small Forward",base:19},
+{name:"Brooks",number:"",position:"Shooting Guard / Small Forward",base:19}
+];
+const $=id=>document.getElementById(id);let roster=load("rc_roster",defaults),halfLen=Number(load("rc_half",20)),half=1,left=halfLen*60,running=false,last=null,active=new Set(roster.slice(0,5).map(p=>p.name)),played={},ticker=null,gameName="";
+function load(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(d)}catch(e){return structuredClone(d)}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function fmt(s){s=Math.ceil(Math.max(0,s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function initPlayed(){played=Object.fromEntries(roster.map(p=>[p.name,0]))}
+function persist(){save("rc_game",{half,left,played,active:[...active],halfLen,gameName})}
+function restoreGame(){let g=load("rc_game",null);if(g){half=g.half||1;halfLen=g.halfLen||halfLen;left=Number.isFinite(g.left)?g.left:halfLen*60;played=g.played||{};active=new Set(g.active||[]);gameName=g.gameName||""}roster.forEach(p=>{if(!(p.name in played))played[p.name]=0});$("halfLength").value=halfLen;$("rosterHalf").value=halfLen;$("gameName").value=gameName}
+function scaled(p){return p.base*(halfLen*2/40)}
+function draw(){
+$("clock").textContent=fmt(left);$("halfLabel").textContent=(half===1?"FIRST":"SECOND")+" HALF · "+halfLen+" MINUTES";$("startPause").textContent=running?"PAUSE CLOCK":"START CLOCK";$("nextHalf").disabled=!(half===1&&left<=0&&!running);$("floorCount").textContent=active.size+" / 5";
+$("status").textContent=running?"Clock running · pause before substitutions.":left===0?(half===1?"Half complete · start second half when ready.":"Game complete."):"Paused · select five players.";
+$("players").innerHTML="";roster.forEach(p=>{let b=document.createElement("button");b.className="player"+(active.has(p.name)?" active":"");let num=document.createElement("div");num.className="num";num.textContent=p.number?"#"+p.number:"JERSEY —";let nm=document.createElement("strong");nm.textContent=p.name;let sm=document.createElement("small");sm.textContent=(active.has(p.name)?"ON FLOOR · ":"BENCH · ")+fmt(played[p.name]||0);b.append(num,nm,sm);b.onclick=()=>{if(running){$("status").textContent="Pause the clock before changing players.";return}if(active.has(p.name))active.delete(p.name);else if(active.size<5)active.add(p.name);else{$("status").textContent="Five are already on the floor. Tap one off first.";return}persist();draw()};$("players").appendChild(b)});
+$("liveTotals").innerHTML=tableHtml(false);$("summaryTable").innerHTML=tableHtml(true);$("summaryMeta").textContent=(gameName||"Current game")+" · "+(half===1?"First half":"Second half")+" · actual time on court";persist()
+}
+function tableHtml(showTarget){return "<table><thead><tr><th>PLAYER</th><th>POSITION</th><th>TARGET</th><th>PLAYED</th></tr></thead><tbody>"+roster.map(p=>"<tr><td>"+esc((p.number?"#"+p.number+" ":"")+p.name)+"</td><td>"+esc(p.position)+"</td><td>"+fmt(scaled(p)*60)+"</td><td>"+fmt(played[p.name]||0)+"</td></tr>").join("")+"</tbody></table>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function tick(now){if(!running)return;if(last===null)last=now;let d=Math.min((now-last)/1000,1);last=now;let used=Math.min(d,left);active.forEach(n=>played[n]=(played[n]||0)+used);left=Math.max(0,left-used);if(left===0){running=false;last=null}draw();if(running)ticker=requestAnimationFrame(tick)}
+function pause(){running=false;last=null;if(ticker)cancelAnimationFrame(ticker);draw()}
+$("startPause").onclick=()=>{if(running){pause();return}if(active.size!==5){$("status").textContent="Select exactly five players before starting.";return}if(left<=0)return;running=true;last=null;draw();ticker=requestAnimationFrame(tick)};
+$("nextHalf").onclick=()=>{if(half===1&&left<=0&&!running){half=2;left=halfLen*60;draw()}};
+$("reset").onclick=()=>{if(!confirm("Reset this game and clear all playing-time totals?"))return;pause();half=1;left=halfLen*60;initPlayed();active=new Set(roster.slice(0,5).map(p=>p.name));draw()};
+function updateHalf(v){let n=Math.max(1,Math.min(60,Number(v)||20));halfLen=n;if(half===1)left=n*60;$("halfLength").value=n;$("rosterHalf").value=n;draw()}
+$("halfLength").onchange=e=>{if(running){e.target.value=halfLen;return}updateHalf(e.target.value)};
+$("rosterHalf").onchange=e=>{if(running){e.target.value=halfLen;return}updateHalf(e.target.value)};
+function editor(){ $("rosterEditor").innerHTML=roster.map((p,i)=>`<div class="editgrid"><input aria-label="Player name" data-i="${i}" data-k="name" value="${esc(p.name)}"><input aria-label="Jersey number" data-i="${i}" data-k="number" inputmode="numeric" value="${esc(p.number)}" placeholder="#"><input aria-label="Position" data-i="${i}" data-k="position" value="${esc(p.position)}"><input aria-label="Target minutes" data-i="${i}" data-k="base" type="number" min="0" max="40" step=".5" value="${p.base}"></div>`).join("")}
+$("saveRoster").onclick=()=>{let oldNames=roster.map(p=>p.name);document.querySelectorAll("#rosterEditor input").forEach(inp=>{let p=roster[Number(inp.dataset.i)],k=inp.dataset.k;p[k]=k==="base"?Math.max(0,Math.min(40,Number(inp.value)||0)):inp.value.trim()});if(roster.some(p=>!p.name)){alert("Every player needs a name.");return}let renamed={};roster.forEach((p,i)=>renamed[p.name]=played[oldNames[i]]||0);played=renamed;active=new Set([...active].map(n=>{let i=oldNames.indexOf(n);return i>=0?roster[i].name:n}).filter(n=>roster.some(p=>p.name===n)));save("rc_roster",roster);draw();editor();alert("Roster saved on this device.")};
+$("restoreRoster").onclick=()=>{if(!confirm("Restore the original nine-player roster? This also resets the current game."))return;pause();roster=structuredClone(defaults);save("rc_roster",roster);halfLen=20;half=1;left=1200;initPlayed();active=new Set(roster.slice(0,5).map(p=>p.name));updateHalf(20);editor();draw()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["game","roster","summary"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="roster")editor();draw()});
+$("gameName").onchange=e=>{gameName=e.target.value;draw()};
+$("exportCsv").onclick=()=>{let rows=[["Player","Jersey","Position","Target minutes","Played minutes"],...roster.map(p=>[p.name,p.number,p.position,scaled(p).toFixed(1),((played[p.name]||0)/60).toFixed(2)])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="rotation-coach-minutes.csv";a.click();URL.revokeObjectURL(u)};
+restoreGame();if(!Object.keys(played).length)initPlayed();editor();draw();
+</script>
+</body></html>
