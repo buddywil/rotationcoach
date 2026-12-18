@@ -39,15 +39,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;b
 <div class="footer">ROTATION COACH · VERSION 1 · LOCAL OFFLINE TRACKING</div>
 <script>
 const defaults=[
-{name:"TK",number:"",position:"Point Guard",base:28},
-{name:"Jaxon",number:"",position:"Center / Power Forward",base:28},
-{name:"Christian",number:"",position:"Point Guard / Shooting Guard",base:22},
-{name:"Mason",number:"",position:"Point Guard / Shooting Guard",base:22},
-{name:"Carter",number:"",position:"Small Forward",base:22},
-{name:"Weston",number:"",position:"Point Guard / Shooting Guard",base:20},
-{name:"Myles",number:"",position:"Power Forward / Center",base:20},
-{name:"Parker",number:"",position:"Shooting Guard / Small Forward",base:19},
-{name:"Brooks",number:"",position:"Shooting Guard / Small Forward",base:19}
+{name:"TK",number:"4",position:"Point Guard",base:28},
+{name:"Jaxson",number:"24",position:"Center / Power Forward",base:28},
+{name:"Christian",number:"40",position:"Point Guard / Shooting Guard",base:22},
+{name:"Mason",number:"35",position:"Point Guard / Shooting Guard",base:22},
+{name:"Carter",number:"13",position:"Small Forward",base:22},
+{name:"Weston",number:"23",position:"Point Guard / Shooting Guard",base:20},
+{name:"Myles",number:"33",position:"Power Forward / Center",base:20},
+{name:"Parker",number:"55",position:"Shooting Guard / Small Forward",base:19},
+{name:"Brooks",number:"20",position:"Shooting Guard / Small Forward",base:19}
 ];
 const $=id=>document.getElementById(id);let roster=load("rc_roster",defaults),halfLen=Number(load("rc_half",20)),half=1,left=halfLen*60,running=false,last=null,active=new Set(roster.slice(0,5).map(p=>p.name)),played={},ticker=null,gameName="";
 function load(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(d)}catch(e){return structuredClone(d)}}
