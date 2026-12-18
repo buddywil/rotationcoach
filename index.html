@@ -16,7 +16,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;b
 </head>
 <body>
 <header><div class="mark">M</div><div><div class="brand">ROTATION COACH</div><div class="sub">TEAM M · BASKETBALL</div></div></header>
-<nav><button class="tab active" data-tab="game">GAME</button><button class="tab" data-tab="roster">ROSTER</button><button class="tab" data-tab="summary">MINUTES</button></nav>
+<nav><button class="tab active" data-tab="game">GAME</button><button class="tab" data-tab="roster">ROSTER</button><button class="tab" data-tab="summary">MINUTES</button><button class="tab" data-tab="cloud">TEAM CLOUD</button></nav>
 <section id="game">
 <div class="layout">
 <div class="card">
@@ -36,7 +36,24 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;b
 </div>
 </section>
 <section id="summary" class="hidden"><div class="card"><h2>GAME MINUTES</h2><p class="hint" id="summaryMeta">Current game · actual time on court</p><div id="summaryTable"></div><div class="actions" style="margin-top:12px"><button id="exportCsv">EXPORT MINUTES CSV</button></div></div><div class="card"><h2>DEVICE & OFFLINE</h2><div class="notice">This downloadable edition runs locally and does not need internet during a game. Your roster and current game are saved on this device. It does not yet sync changes to other coaches' devices.</div></div></section>
-<div class="footer">ROTATION COACH · VERSION 1 · LOCAL OFFLINE TRACKING</div>
+<section id="cloud" class="hidden">
+<div class="card"><h2>TEAM CLOUD CONNECTION</h2><p class="hint">Sign in to connect this device to the shared Team M workspace. Your existing game clock and roster continue working locally.</p>
+<div id="cloudStatus" class="notice">Checking secure cloud connection…</div>
+<div id="authPanel" style="margin-top:12px">
+<div class="row"><div class="field"><label>COACH EMAIL</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="coach@example.com"></div><div class="field"><label>PASSWORD</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div>
+<div class="actions" style="margin-top:10px"><button class="primary" id="cloudSignIn">SIGN IN</button><button id="cloudSignUp">CREATE ACCOUNT</button></div>
+</div>
+<div id="signedInPanel" class="hidden" style="margin-top:12px">
+<p class="hint" id="cloudUser"></p>
+<div class="field"><label>TEAM NAME</label><input id="cloudTeamName" value="Team M · Basketball" maxlength="80"></div>
+<div class="actions" style="margin-top:10px"><button class="gold" id="createCloudTeam">CREATE TEAM WORKSPACE</button><button id="cloudSignOut">SIGN OUT</button></div>
+<div id="cloudTeams" class="hint" style="margin-top:12px"></div>
+</div>
+</div>
+</section>
+<div class="footer">ROTATION COACH · TEAM M · LOCAL GAME TRACKING + SECURE CLOUD FOUNDATION</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
 const defaults=[
 {name:"TK",number:"4",position:"Point Guard / Shooting Guard",base:28},
@@ -79,12 +96,69 @@ $("rosterHalf").onchange=e=>{if(running){e.target.value=halfLen;return}updateHal
 function editor(){ $("rosterEditor").innerHTML=roster.map((p,i)=>`<div class="editgrid"><input aria-label="Player name" data-i="${i}" data-k="name" value="${esc(p.name)}"><input aria-label="Jersey number" data-i="${i}" data-k="number" inputmode="numeric" value="${esc(p.number)}" placeholder="#"><input aria-label="Position" data-i="${i}" data-k="position" value="${esc(p.position)}"><input aria-label="Target minutes" data-i="${i}" data-k="base" type="number" min="0" max="40" step=".5" value="${p.base}"></div>`).join("")}
 $("saveRoster").onclick=()=>{let oldNames=roster.map(p=>p.name);document.querySelectorAll("#rosterEditor input").forEach(inp=>{let p=roster[Number(inp.dataset.i)],k=inp.dataset.k;p[k]=k==="base"?Math.max(0,Math.min(40,Number(inp.value)||0)):inp.value.trim()});if(roster.some(p=>!p.name)){alert("Every player needs a name.");return}let renamed={};roster.forEach((p,i)=>renamed[p.name]=played[oldNames[i]]||0);played=renamed;active=new Set([...active].map(n=>{let i=oldNames.indexOf(n);return i>=0?roster[i].name:n}).filter(n=>roster.some(p=>p.name===n)));save("rc_roster",roster);draw();editor();alert("Roster saved on this device.")};
 $("restoreRoster").onclick=()=>{if(!confirm("Restore the original nine-player roster? This also resets the current game."))return;pause();roster=structuredClone(defaults);save("rc_roster",roster);halfLen=20;half=1;left=1200;initPlayed();active=new Set(roster.slice(0,5).map(p=>p.name));updateHalf(20);editor();draw()};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["game","roster","summary"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="roster")editor();draw()});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["game","roster","summary","cloud"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="roster")editor();draw()});
 $("gameName").onchange=e=>{gameName=e.target.value;draw()};
 $("exportCsv").onclick=()=>{let rows=[["Player","Jersey","Position","Target minutes","Played minutes"],...roster.map(p=>[p.name,p.number,p.position,scaled(p).toFixed(1),((played[p.name]||0)/60).toFixed(2)])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="rotation-coach-minutes.csv";a.click();URL.revokeObjectURL(u)};
 async function acquireWakeLock(){if(!keepAwake||document.visibilityState!=="visible")return;if(!("wakeLock" in navigator)){keepAwake=false;$("wakeStatus").textContent="This browser does not support screen wake lock. Set Auto-Lock to Never for the game.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF";return}try{wakeLock=await navigator.wakeLock.request("screen");$("wakeStatus").textContent="Screen will stay awake while this page is visible.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: ON";wakeLock.addEventListener("release",()=>{wakeLock=null;if(keepAwake&&document.visibilityState==="visible")$("wakeStatus").textContent="Screen wake lock was released. Tap ON to retry."})}catch(e){keepAwake=false;wakeLock=null;$("wakeStatus").textContent="Could not keep screen awake. Set Auto-Lock to Never for the game.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF"}}
 $("wakeToggle").onclick=async()=>{if(keepAwake){keepAwake=false;if(wakeLock){await wakeLock.release();wakeLock=null}$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF";$("wakeStatus").textContent="Screen wake lock is off."}else{keepAwake=true;await acquireWakeLock()}};
 document.addEventListener("visibilitychange",()=>{if(keepAwake&&document.visibilityState==="visible"&&!wakeLock)acquireWakeLock()});
 restoreGame();if(!Object.keys(played).length)initPlayed();editor();draw();
+
+// Supabase cloud account connection. The publishable key is intended for browser use;
+// all access is restricted by the database's Row Level Security policies.
+let cloudClient=null,cloudTeamRows=[];
+function cloudMessage(message,isError=false){const el=$("cloudStatus");el.textContent=message;el.style.borderLeftColor=isError?"#ef6b73":"var(--gold)";}
+function cloudReady(){return !!(window.supabase&&window.SUPABASE_URL&&window.SUPABASE_ANON_KEY);}
+async function loadCloudTeams(){
+  if(!cloudClient)return;
+  const {data,error}=await cloudClient.from("teams").select("id,name").order("created_at",{ascending:true});
+  if(error){$("cloudTeams").textContent="Could not load team workspaces: "+error.message;return;}
+  cloudTeamRows=data||[];
+  $("cloudTeams").textContent=cloudTeamRows.length?"Connected team workspace: "+cloudTeamRows.map(t=>t.name).join(", "):"No team workspace is linked to this coach account yet.";
+}
+async function refreshCloudAuth(){
+  if(!cloudClient)return;
+  const {data:{session}}=await cloudClient.auth.getSession();
+  $("authPanel").classList.toggle("hidden",!!session);
+  $("signedInPanel").classList.toggle("hidden",!session);
+  if(session){
+    $("cloudUser").textContent="Signed in as "+session.user.email;
+    cloudMessage("Secure Supabase connection is active. This coach is signed in.");
+    await loadCloudTeams();
+  }else{
+    cloudMessage("Supabase is connected. Sign in or create a coach account to create the shared Team M workspace.");
+  }
+}
+if(cloudReady()){
+  cloudClient=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+  refreshCloudAuth();
+  cloudClient.auth.onAuthStateChange(()=>{setTimeout(refreshCloudAuth,0)});
+}else{
+  cloudMessage("Cloud client could not load. Check the Supabase URL, publishable key, and internet connection.",true);
+}
+$("cloudSignUp").onclick=async()=>{
+  const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+  if(!email||password.length<8){cloudMessage("Enter a valid email and a password with at least 8 characters.",true);return}
+  const {data,error}=await cloudClient.auth.signUp({email,password});
+  if(error){cloudMessage(error.message,true);return}
+  if(data.session){cloudMessage("Coach account created and signed in.");await refreshCloudAuth()}
+  else{cloudMessage("Account created. Check your email for the confirmation link, then return here and sign in.")}
+};
+$("cloudSignIn").onclick=async()=>{
+  const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+  if(!email||!password){cloudMessage("Enter your email and password.",true);return}
+  const {error}=await cloudClient.auth.signInWithPassword({email,password});
+  if(error){cloudMessage(error.message,true);return}
+  await refreshCloudAuth();
+};
+$("cloudSignOut").onclick=async()=>{const {error}=await cloudClient.auth.signOut();if(error)cloudMessage(error.message,true);else refreshCloudAuth()};
+$("createCloudTeam").onclick=async()=>{
+  const teamName=$("cloudTeamName").value.trim();
+  if(!teamName){cloudMessage("Enter a team name first.",true);return}
+  const {data,error}=await cloudClient.rpc("create_team",{team_name:teamName});
+  if(error){cloudMessage(error.message,true);return}
+  cloudMessage("Team workspace created successfully. Team ID: "+data);
+  await loadCloudTeams();
+};
 </script>
 </body></html>
