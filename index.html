@@ -104,6 +104,51 @@ $("wakeToggle").onclick=async()=>{if(keepAwake){keepAwake=false;if(wakeLock){awa
 document.addEventListener("visibilitychange",()=>{if(keepAwake&&document.visibilityState==="visible"&&!wakeLock)acquireWakeLock()});
 restoreGame();if(!Object.keys(played).length)initPlayed();editor();draw();showSection("home");
 
+
+// GameChanger season CSV preview. This report contains cumulative season totals, not game-by-game rows.
+function parseCsvLine(line){
+ let out=[],value="",quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'&&quoted&&line[i+1]==='"'){value+='"';i++}
+  else if(c==='"'){quoted=!quoted}
+  else if(c===","&&!quoted){out.push(value);value=""}
+  else{value+=c}
+ }
+ out.push(value);return out;
+}
+$("statsFile").onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const status=$("statsStatus"),preview=$("statsPreview"),validation=$("statsValidation");
+ status.textContent="Reading "+file.name+"…";preview.innerHTML="";validation.textContent="";
+ try{
+  const lines=(await file.text()).replace(/^\\uFEFF/,"").split(/\\r?\\n/).filter(x=>x.trim());
+  const rows=lines.map(parseCsvLine);
+  const headerIndex=rows.findIndex(r=>r.includes("Number")&&r.includes("Last")&&r.includes("First")&&r.includes("PTS")&&r.includes("REB"));
+  if(headerIndex<0)throw new Error("This doesn't look like a GameChanger season stats export. Choose the season stats CSV.");
+  const header=rows[headerIndex],index=key=>header.indexOf(key);
+  const players=[];
+  const dataRows=rows.slice(headerIndex+1);
+  const totals=dataRows.find(r=>r[index("Last")]==="Totals");
+  const unassigned=dataRows.find(r=>r[index("Last")]==="Unassigned");
+  for(const r of dataRows){
+   const number=r[index("Number")],last=r[index("Last")],first=r[index("First")];
+   if(!number||!first||last==="Totals"||last==="Unassigned"||!/^\\d+$/.test(number))continue;
+   players.push({number,name:first+" "+last,gp:r[index("GP")],pts:r[index("PTS")],orb:r[index("ORB")],drb:r[index("DRB")],reb:r[index("REB")],ast:r[index("AST")],stl:r[index("STL")],blk:r[index("BLK")],to:r[index("TO")],pf:r[index("PF")],ppg:r[index("PPG")],rpg:r[index("RPG")]});
+  }
+  if(!players.length)throw new Error("No player rows were found in this CSV.");
+  const sum=key=>players.reduce((a,p)=>a+(Number(p[key])||0),0);
+  const teamPoints=Number(totals?.[index("PTS")])||0;
+  const teamRebounds=Number(totals?.[index("REB")])||0;
+  const unassignedPoints=Number(unassigned?.[index("PTS")])||0;
+  const pointsMatch=sum("pts")+unassignedPoints===teamPoints;
+  const reboundsMatch=sum("reb")===teamRebounds;
+  preview.innerHTML="<table><thead><tr><th>PLAYER</th><th>GP</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th></tr></thead><tbody>"+players.map(p=>"<tr><td>#"+esc(p.number)+" "+esc(p.name)+"</td><td>"+esc(p.gp)+"</td><td>"+esc(p.pts)+"</td><td>"+esc(p.reb)+"</td><td>"+esc(p.ast)+"</td><td>"+esc(p.stl)+"</td><td>"+esc(p.blk)+"</td></tr>").join("")+"</tbody></table>";
+  status.textContent="Preview ready: "+players.length+" player records found in "+file.name+".";
+  validation.textContent="Points "+(pointsMatch?"reconcile":"do not reconcile")+" ("+sum("pts")+" player points + "+unassignedPoints+" unassigned vs. "+teamPoints+" team total). Rebounds "+(reboundsMatch?"reconcile":"do not reconcile")+" ("+sum("reb")+" player rebounds vs. "+teamRebounds+" team total). This is a season summary, not game-by-game data. Preview only—nothing has been saved or shared yet.";
+ }catch(err){status.textContent=err.message;status.style.borderLeftColor="#ef6b73"}
+};
+
 // Supabase cloud account connection. The publishable key is intended for browser use;
 // all access is restricted by the database's Row Level Security policies.
 let cloudClient=null,cloudTeamRows=[];
