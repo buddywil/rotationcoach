@@ -238,7 +238,15 @@ function parseCsvLine(line){
  }
  out.push(value);return out;
 }
-$("importStatsButton").onclick=()=>$("statsFile").click();\n$("exportProduction").onclick=()=>{const mins=productionMinutes(),rows=[["Player","Jersey","Minutes","GP","PTS","PTS per 20 min","FG","3PT","FT","REB","ORB","DRB","AST","STL","BLK","TO","PF","FG%","3PT%","FT%"],...seasonPlayers.map(p=>{const m=mins[String(p.j)+"|"+String(p.n).toLowerCase()]||0;return [p.n,p.j,m.toFixed(1),p.gp,p.pts,m?(p.pts/m*20).toFixed(2):"",p.fg,p.three,p.ft,p.reb,p.orb,p.drb,p.ast,p.stl,p.blk,p.to,p.pf,p.fgp,p.threep,p.ftp]})];const csv=rows.map(r=>r.map(v=>"\\\""+String(v??"").replace(/\\\"/g,"\\\"\\\"")+"\\\"").join(",")).join("\\n");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="coach-vision-player-production.csv";a.click();URL.revokeObjectURL(u)};\n$("statsFile").onchange=async e=>{
+$("importStatsButton").onclick=()=>$("statsFile").click();
+$("exportProduction").onclick=()=>{
+ const mins=productionMinutes();
+ const rows=[["Player","Jersey","Minutes","GP","PTS","PTS per 20 min","FG","3PT","FT","REB","ORB","DRB","AST","STL","BLK","TO","PF","FG%","3PT%","FT%"]];
+ seasonPlayers.forEach(p=>{const m=mins[String(p.j)+"|"+String(p.n).toLowerCase()]||0;rows.push([p.n,p.j,m.toFixed(1),p.gp,p.pts,m?(p.pts/m*20).toFixed(2):"",p.fg,p.three,p.ft,p.reb,p.orb,p.drb,p.ast,p.stl,p.blk,p.to,p.pf,p.fgp,p.threep,p.ftp])});
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="coach-vision-player-production.csv";a.click();URL.revokeObjectURL(u);
+};
+$("statsFile").onchange=async e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
  const status=$("statsStatus"),preview=$("statsPreview"),validation=$("statsValidation");
  status.textContent="Reading "+file.name+"…";preview.innerHTML="";validation.textContent="";
