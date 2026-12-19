@@ -175,6 +175,7 @@ function renderGameArchive(){
  el.querySelectorAll("[data-archive-delete]").forEach(b=>b.onclick=()=>{if(!confirm("Delete this saved game?"))return;const a=readGameArchive();a.splice(Number(b.dataset.archiveDelete),1);save(gameArchiveKey,a);renderGameArchive();compileDailySummary()});compileDailySummary();
 }
 function saveCurrentGame(){
+ closeStint();
  if(gameSaved){$("saveGameStatus").textContent="This game is already saved in the archive.";return}
  const players=roster.map(p=>({name:p.name,number:p.number,minutes:Number(((played[p.name]||0)/60).toFixed(2))}));
  if(!players.some(p=>p.minutes>0)){$("saveGameStatus").textContent="No playing time recorded yet.";return}
@@ -197,8 +198,8 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function beginStint(){if(!currentStint&&active.size===5)currentStint={lineup:[...active],startRemaining:left,ourStart:ourScore,oppStart:oppScore}}
 function closeStint(){if(!currentStint)return;rotationStints.push({...currentStint,endRemaining:left,ourEnd:ourScore,oppEnd:oppScore});currentStint=null}
 function renderRotation(){const a=$("ourScore");if(!a)return;a.textContent=ourScore;$("oppScore").textContent=oppScore;$("lineupDiff").textContent=currentStint?(ourScore-currentStint.ourStart)-(oppScore-currentStint.oppStart):"—";$("subCount").textContent=rotationSubs.length;const rows=rotationStints.slice().reverse().map((st,i)=>{const sec=Math.max(0,(st.startRemaining-st.endRemaining));const diff=(st.ourEnd-st.ourStart)-(st.oppEnd-st.oppStart);return "<div class='notice' style='margin:7px 0'><b>"+st.lineup.map(n=>esc(n)).join(" · ")+"</b><br>"+fmt(sec)+" on floor · "+(st.ourEnd-st.ourStart)+" scored / "+(st.oppEnd-st.oppStart)+" allowed · <b>"+(diff>0?"+":"")+diff+"</b></div>"}).join("");const notes=rotationNotes.slice(-8).reverse().map(n=>"<p class='hint'>"+esc(n.note)+" · "+n.lineup.map(esc).join(", ")+"</p>").join("");$("rotationReport").innerHTML="<h2>LINEUP STINTS</h2>"+(rows||"<p class='hint'>No completed lineup stints yet. Start the clock to begin recording.</p>")+"<h2 style='margin-top:14px'>COACHING NOTES</h2>"+(notes||"<p class='hint'>No observations saved yet.</p>")}
-function recordScore(team){if(team==="us")ourScore++;else oppScore++;persist();renderRotation()}
-$("ourPlus").onclick=()=>recordScore("us");$("oppPlus").onclick=()=>recordScore("them");
+function recordScore(team,points){if(team==="us")ourScore=Math.max(0,ourScore+points);else oppScore=Math.max(0,oppScore+points);persist();renderRotation()}
+[1,2,3].forEach(n=>$("our"+n).onclick=()=>recordScore("us",n));[1,2,3].forEach(n=>$("opp"+n).onclick=()=>recordScore("them",n));$("ourMinus").onclick=()=>recordScore("us",-1);$("oppMinus").onclick=()=>recordScore("them",-1);
 $("saveRotationNote").onclick=()=>{const note=$("rotationNote").value;if(!note){$("rotationReport").insertAdjacentHTML("afterbegin","<p class='hint'>Choose an observation first.</p>");return}rotationNotes.push({note,lineup:[...active],remaining:left,ourScore,oppScore});$("rotationNote").value="";persist();renderRotation()};
 function tick(now){if(!running)return;if(last===null)last=now;let d=Math.min((now-last)/1000,1);last=now;let used=Math.min(d,left);active.forEach(n=>played[n]=(played[n]||0)+used);left=Math.max(0,left-used);if(left===0){running=false;last=null;closeStint()}draw();if(running)ticker=requestAnimationFrame(tick)}
 function pause(){running=false;last=null;if(ticker)cancelAnimationFrame(ticker);draw()}
