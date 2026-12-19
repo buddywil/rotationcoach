@@ -147,21 +147,21 @@ th{font-weight:800}
 <script src="config.js"></script>
 <script>
 const defaults=[
-{name:"TK",number:"4",position:"Point Guard / Shooting Guard",base:28},
-{name:"Jaxson",number:"24",position:"Center / Power Forward",base:28},
-{name:"Christian",number:"40",position:"Point Guard / Shooting Guard",base:22},
-{name:"Mason",number:"35",position:"Point Guard / Shooting Guard",base:22},
-{name:"Carter",number:"13",position:"Small Forward",base:22},
-{name:"Weston",number:"23",position:"Point Guard / Shooting Guard",base:20},
-{name:"Myles",number:"33",position:"Power Forward / Center",base:20},
-{name:"Parker",number:"55",position:"Shooting Guard / Small Forward",base:19},
-{name:"Brooks",number:"20",position:"Shooting Guard / Small Forward",base:19}
+{name:"TK",number:"4",position:"Point Guard / Shooting Guard",base:25},
+{name:"Jaxson",number:"24",position:"Center / Power Forward",base:25},
+{name:"Christian",number:"40",position:"Point Guard / Shooting Guard",base:22.8571428571},
+{name:"Mason",number:"35",position:"Point Guard / Shooting Guard",base:22.8571428571},
+{name:"Carter",number:"13",position:"Small Forward",base:22.8571428571},
+{name:"Weston",number:"23",position:"Point Guard / Shooting Guard",base:20.8571428571},
+{name:"Myles",number:"33",position:"Power Forward / Center",base:20.8571428571},
+{name:"Parker",number:"55",position:"Shooting Guard / Small Forward",base:19.8571428571},
+{name:"Brooks",number:"20",position:"Shooting Guard / Small Forward",base:19.8571428571}
 ];
 const $=id=>document.getElementById(id);let roster=load("rc_roster",defaults),halfLen=Number(load("rc_half",20)),half=1,left=halfLen*60,running=false,last=null,active=new Set(roster.slice(0,5).map(p=>p.name)),played={},ticker=null,gameName="",gameSaved=false,undoSnapshot=null,undoNewSequence=true,wakeLock=null,keepAwake=false,rotationStints=[],rotationSubs=[],rotationNotes=[],ourScore=0,oppScore=0,currentStint=null,pendingOut=null,rotationUndoSnapshot=null;
 function load(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(d)}catch(e){return structuredClone(d)}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 // Sync saved devices with the published Team M jersey numbers while preserving positions and targets.
-roster.forEach(p=>{const canonical=p.name==="Jaxon"?"Jaxson":p.name;const official=defaults.find(d=>d.name===canonical);if(official){p.name=official.name;p.number=official.number;}});save("rc_roster",roster);
+roster.forEach(p=>{const canonical=p.name==="Jaxon"?"Jaxson":p.name;const official=defaults.find(d=>d.name===canonical);if(official){p.name=official.name;p.number=official.number;const oldBase={TK:28,Jaxson:28,Christian:22,Mason:22,Carter:22,Weston:20,Myles:20,Parker:19,Brooks:19}[official.name];if(Number(p.base)===oldBase)p.base=official.base;}});save("rc_roster",roster);
 function fmt(s){s=Math.ceil(Math.max(0,s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function initPlayed(){played=Object.fromEntries(roster.map(p=>[p.name,0]))}
 const gameArchiveKey="coachvision_saved_games_v1";
