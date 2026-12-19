@@ -277,9 +277,9 @@ function lineupAdvantageByJersey(){
 }
 function renderImpactReport(){
  const el=$("impactRows");if(!el)return;
- const mins=productionMinutes();
+ const mins=productionMinutes(),lineupImpact=lineupAdvantageByJersey();
  const rows=seasonPlayers.map(p=>{
-  const minutes=mins.totals[String(p.j)]||0,games=mins.games[String(p.j)]||0;
+  const minutes=mins.totals[String(p.j)]||0,games=mins.games[String(p.j)]||0,lineup=lineupImpact[String(p.j)]||{minutes:0,diff:0,stints:0};
   const fg=shootingParts(p.fg),three=shootingParts(p.three),ft=shootingParts(p.ft);
   const covered=minutes>0&&games>=Number(p.gp||0);
   const rate=v=>minutes?(Number(v)||0)/minutes*20:null;
