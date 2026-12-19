@@ -214,15 +214,16 @@ const seasonPlayers=[
 {n:"Christian",j:40,gp:10,gs:5,pts:14,ppg:1.4,pf:16,fg:"5-14",three:"0-1",ft:"4-8",reb:31,orb:4,drb:27,ast:6,stl:7,blk:0,to:0,fgp:"35.71%",threep:"0.00%",ftp:"50.00%"},
 {n:"Parker",j:55,gp:10,gs:2,pts:7,ppg:0.7,pf:5,fg:"3-15",three:"1-3",ft:"0-1",reb:13,orb:3,drb:10,ast:0,stl:2,blk:0,to:3,fgp:"20.00%",threep:"33.33%",ftp:"0.00%"}
 ];
+const savedSeasonImport=load("coachvision_gamechanger_season_v1",null);if(savedSeasonImport&&Array.isArray(savedSeasonImport.players)&&savedSeasonImport.players.length)seasonPlayers.splice(0,seasonPlayers.length,...savedSeasonImport.players);
 function renderSeasonPlayers(){const el=$("seasonPlayerRows");if(!el)return;el.innerHTML=[...seasonPlayers].sort((a,b)=>b.pts-a.pts).map(p=>"<tr><td><strong>#"+p.j+" "+esc(p.n)+"</strong></td><td>"+p.gp+"</td><td>"+p.gs+"</td><td>"+p.pts+"</td><td>"+p.ppg.toFixed(1)+"</td><td>"+p.pf+"</td><td>"+p.fg+"</td><td>"+p.three+"</td><td>"+p.ft+"</td><td>"+p.reb+"</td><td>"+p.orb+"</td><td>"+p.drb+"</td><td>"+p.ast+"</td><td>"+p.stl+"</td><td>"+p.blk+"</td><td>"+p.to+"</td><td>"+p.fgp+"</td><td>"+p.threep+"</td><td>"+p.ftp+"</td></tr>").join("")}
 renderSeasonPlayers();
-function productionMinutes(){const totals={};readGameArchive().forEach(g=>(g.players||[]).forEach(p=>{const k=String(p.number||"")+"|"+String(p.name||"").toLowerCase();totals[k]=(totals[k]||0)+(Number(p.minutes)||0)}));return totals}
+function productionMinutes(){const totals={},games={};readGameArchive().forEach(g=>(g.players||[]).forEach(p=>{const k=String(p.number||"")+"|"+String(p.name||"").toLowerCase();totals[k]=(totals[k]||0)+(Number(p.minutes)||0);if(Number(p.minutes)>0)games[k]=(games[k]||0)+1}));return {totals,games}}
 function renderProductionLines(){
  const el=$("productionRows");if(!el)return;
  const mins=productionMinutes();
- const rows=seasonPlayers.map(p=>{const k=String(p.j)+"|"+String(p.n).toLowerCase();const minutes=mins[k]||0;const rate=(Number(p.pts)||0)/(minutes||0)*20;return {...p,minutes,pts20:minutes?rate:null}});
+ const rows=seasonPlayers.map(p=>{const k=String(p.j)+"|"+String(p.n).toLowerCase();const minutes=mins.totals[k]||0;const matchedGames=mins.games[k]||0;const rate=(Number(p.pts)||0)/(minutes||0)*20;return {...p,minutes,matchedGames,pts20:minutes&&matchedGames>=Number(p.gp||0)?rate:null}});
  el.innerHTML=rows.sort((a,b)=>b.pts-a.pts).map(p=>"<tr><td><strong>#"+esc(p.j)+" "+esc(p.n)+"</strong></td><td>"+p.minutes.toFixed(1)+"</td><td>"+p.gp+"</td><td>"+p.pts+"</td><td>"+(p.pts20===null?"—":p.pts20.toFixed(1))+"</td><td>"+p.fgp+"</td><td>"+p.threep+"</td><td>"+p.ftp+"</td><td>"+p.reb+"</td><td>"+p.orb+"</td><td>"+p.drb+"</td><td>"+p.ast+"</td><td>"+p.stl+"</td><td>"+p.blk+"</td><td>"+p.to+"</td><td>"+p.pf+"</td></tr>").join("");
- const status=$("productionStatus");if(status)status.textContent="Minutes summed from "+readGameArchive().length+" saved games on this device. A dash means no saved minutes yet. Season stats are cumulative; per-20-minute points are a rate indicator, not a prediction.";
+ const status=$("productionStatus");if(status)status.textContent="Minutes summed from "+readGameArchive().length+" saved games on this device. Per-20-minute rates appear only when saved minutes cover the player’s imported GameChanger game count; otherwise the rate is withheld to avoid comparing mismatched samples.";
 }
 renderProductionLines();
 
@@ -242,7 +243,7 @@ $("importStatsButton").onclick=()=>$("statsFile").click();
 $("exportProduction").onclick=()=>{
  const mins=productionMinutes();
  const rows=[["Player","Jersey","Minutes","GP","PTS","PTS per 20 min","FG","3PT","FT","REB","ORB","DRB","AST","STL","BLK","TO","PF","FG%","3PT%","FT%"]];
- seasonPlayers.forEach(p=>{const m=mins[String(p.j)+"|"+String(p.n).toLowerCase()]||0;rows.push([p.n,p.j,m.toFixed(1),p.gp,p.pts,m?(p.pts/m*20).toFixed(2):"",p.fg,p.three,p.ft,p.reb,p.orb,p.drb,p.ast,p.stl,p.blk,p.to,p.pf,p.fgp,p.threep,p.ftp])});
+ seasonPlayers.forEach(p=>{const k=String(p.j)+"|"+String(p.n).toLowerCase(),m=mins.totals[k]||0,matched=mins.games[k]||0;rows.push([p.n,p.j,m.toFixed(1),p.gp,p.pts,m&&matched>=Number(p.gp||0)?(p.pts/m*20).toFixed(2):"",p.fg,p.three,p.ft,p.reb,p.orb,p.drb,p.ast,p.stl,p.blk,p.to,p.pf,p.fgp,p.threep,p.ftp])});
  const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="coach-vision-player-production.csv";a.click();URL.revokeObjectURL(u);
 };
