@@ -161,7 +161,10 @@ const $=id=>document.getElementById(id);let roster=load("rc_roster",defaults),ha
 function load(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):structuredClone(d)}catch(e){return structuredClone(d)}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 // Sync saved devices with the published Team M jersey numbers while preserving positions and targets.
-roster.forEach(p=>{const canonical=p.name==="Jaxon"?"Jaxson":p.name;const official=defaults.find(d=>d.name===canonical);if(official){p.name=official.name;p.number=official.number;const oldBase={TK:28,Jaxson:28,Christian:22,Mason:22,Carter:22,Weston:20,Myles:20,Parker:19,Brooks:19}[official.name];if(Number(p.base)===oldBase)p.base=official.base;}});save("rc_roster",roster);
+roster.forEach(p=>{const canonical=p.name==="Jaxon"?"Jaxson":p.name;const official=defaults.find(d=>d.name===canonical);if(official){p.name=official.name;p.number=official.number;const oldBase={TK:28,Jaxson:28,Christian:22,Mason:22,Carter:22,Weston:20,Myles:20,Parker:19,Brooks:19}[official.name];if(Number(p.base)===oldBase)p.base=official.base;}});
+// One-time correction for devices that retained the earlier 28-minute TK/Jaxson targets.
+if(!load("rc_tk_jaxson_25_target_migration",false)){roster.forEach(p=>{if(p.name==="TK"||p.name==="Jaxson")p.base=25;});save("rc_tk_jaxson_25_target_migration",true);}
+save("rc_roster",roster);
 function fmt(s){s=Math.ceil(Math.max(0,s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function initPlayed(){played=Object.fromEntries(roster.map(p=>[p.name,0]))}
 const gameArchiveKey="coachvision_saved_games_v1";
