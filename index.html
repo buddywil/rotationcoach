@@ -205,6 +205,8 @@ $("createCloudTeam").onclick=async()=>{
   await loadCloudTeams();
 };
 
+</script>
+</body></html>
 <script>
 const clipStoreKey="coachvision_game_review_clips_v1";
 function readClipNotes(){try{return JSON.parse(localStorage.getItem(clipStoreKey)||"[]")}catch(e){return []}}
@@ -225,8 +227,7 @@ if(saveClipButton)saveClipButton.addEventListener("click",()=>{
 });
 renderClipNotes();
 </script>
-</script>
-</body></html>
+
 <script>
 function driveFileId(value){try{const u=new URL(value);if(u.hostname!=="drive.google.com")return null;const m=u.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);return m?m[1]:null}catch(e){return null}}
 function loadDriveVideo(){const url=document.getElementById("reviewDriveUrl").value.trim(),id=driveFileId(url),status=document.getElementById("driveVideoStatus"),frame=document.getElementById("driveVideoFrame"),player=document.getElementById("drivePlayer");if(!id){status.textContent="That does not look like a Google Drive file link. Paste the full file link.";frame.style.display="none";player.src="";return}player.src="https://drive.google.com/file/d/"+encodeURIComponent(id)+"/preview";frame.style.display="block";status.textContent="Loading the Google Drive preview. If Google asks you to request access, the file is not shared with the account currently viewing Coach Vision."}
