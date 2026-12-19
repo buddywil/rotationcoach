@@ -166,11 +166,11 @@ function saveCurrentGame(){
  if(!players.some(p=>p.minutes>0)){$("saveGameStatus").textContent="No playing time recorded yet.";return}
  const games=readGameArchive();const totalSeconds=players.reduce((s,p)=>s+p.minutes*60,0);
  const now=new Date(),dateKey=$("gameDate").value||localDateKey(now);games.unshift({name:gameName.trim()||("Game "+(games.length+1)),dateKey,date:now.toLocaleString(),halfLength:halfLen,players,totalSeconds});
- save(gameArchiveKey,games);gameSaved=true;$("saveGameStatus").textContent="Game saved on this device. You can start the next game.";renderGameArchive();
+ save(gameArchiveKey,games);gameSaved=true;persist();$("saveGameStatus").textContent="Game saved on this device. You can start the next game.";renderGameArchive();
 }
 
 function persist(){save("rc_game",{half,left,played,active:[...active],halfLen,gameName,gameSaved,gameDate:$("gameDate")?.value||localDateKey(),undoSnapshot,undoNewSequence})}
-function restoreGame(){let g=load("rc_game",null);if(g){half=g.half||1;halfLen=g.halfLen||halfLen;left=Number.isFinite(g.left)?g.left:halfLen*60;played=g.played||{};if("Jaxon" in played && !("Jaxson" in played)){played.Jaxson=played.Jaxon;delete played.Jaxon;}active=new Set((g.active||[]).map(n=>n==="Jaxon"?"Jaxson":n));gameName=g.gameName||"";undoSnapshot=Array.isArray(g.undoSnapshot)?g.undoSnapshot:null;undoNewSequence=g.undoNewSequence!==false}roster.forEach(p=>{if(!(p.name in played))played[p.name]=0});$("halfLength").value=halfLen;$("rosterHalf").value=halfLen;$("gameName").value=gameName}
+function restoreGame(){let g=load("rc_game",null);if(g){half=g.half||1;halfLen=g.halfLen||halfLen;left=Number.isFinite(g.left)?g.left:halfLen*60;played=g.played||{};if("Jaxon" in played && !("Jaxson" in played)){played.Jaxson=played.Jaxon;delete played.Jaxon;}active=new Set((g.active||[]).map(n=>n==="Jaxon"?"Jaxson":n));gameName=g.gameName||"";gameSaved=!!g.gameSaved;undoSnapshot=Array.isArray(g.undoSnapshot)?g.undoSnapshot:null;undoNewSequence=g.undoNewSequence!==false}roster.forEach(p=>{if(!(p.name in played))played[p.name]=0});$("halfLength").value=halfLen;$("rosterHalf").value=halfLen;$("gameName").value=gameName}
 function scaled(p){return p.base*(halfLen*2/40)}
 function draw(){
 $("clock").textContent=fmt(left);$("halfLabel").textContent=(half===1?"FIRST":"SECOND")+" HALF · "+halfLen+" MINUTES";$("startPause").textContent=running?"PAUSE CLOCK":"START CLOCK";$("nextHalf").disabled=!(half===1&&left<=0&&!running);$("floorCount").textContent=active.size+" / 5";$("undoSub").disabled=!undoSnapshot;$("wakeToggle").textContent="KEEP SCREEN AWAKE: "+(keepAwake?"ON":"OFF");
