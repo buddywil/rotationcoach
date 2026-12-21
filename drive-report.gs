@@ -4,7 +4,7 @@
  * Never commit the generated private delivery key to GitHub.
  */
 const CV_ROOT = 'Jr Indians';
-const CV_ARCHIVE = 'Film Review Reports';
+const CV_ARCHIVE = '2026-2027 Game Report';
 function setupCoachVision(){
   const p=PropertiesService.getScriptProperties();
   recipients_();
@@ -138,11 +138,11 @@ function doPost(e){
     if(MailApp.getRemainingDailyQuota()<recipients.length)return response_('PDF saved; email not sent','Google’s daily email quota has been reached. Coach Buddy can retrieve the PDF from Drive.',saved);
     props.setProperties({[quotaKey]:day,[countKey]:String(count+1)});
     const subject='Coach’s Vision | Film review | '+report.game+' | '+report.coach;
-    const body='Coaches,\n\n'+report.coach+' completed a film review for '+report.game+' ('+report.date+'). The attached PDF contains coaching notes, video timestamps, player tags and any logged shot charts for both halves.\n\nFirst half: '+report.halves[0].url+'\nSecond half: '+report.halves[1].url+'\n\nThe report is also archived in Jr Indians / Film Review Reports.\n\nCoach’s Vision';
+    const body='Coaches,\n\n'+report.coach+' completed a film review for '+report.game+' ('+report.date+'). The attached PDF contains coaching notes, video timestamps, player tags and any logged shot charts for both halves.\n\nFirst half: '+report.halves[0].url+'\nSecond half: '+report.halves[1].url+'\n\nThe report is also archived in Jr Indians / 2026-2027 Game Report.\n\nCoach’s Vision';
     saved.setDescription('CV_SENDING');
     MailApp.sendEmail({to:recipients.join(','),subject,body,attachments:[saved.getBlob().setName(name)],name:'Coach’s Vision'});
     saved.setDescription('CV_SENT');
-    return response_('Report saved and emailed','Your final PDF is in Jr Indians / Film Review Reports and has been emailed to all configured coaches.',saved);
+    return response_('Report saved and emailed','Your final PDF is in Jr Indians / 2026-2027 Game Report and has been emailed to all configured coaches.',saved);
   }catch(err){
     console.error('Coach Vision report delivery failed: '+String(err.message||err));
     return response_(saved?'PDF saved; delivery not confirmed':'Report could not be saved',saved?'Coach Buddy should check Gmail Sent and the archived PDF. Your local notes have been retained.':'Ask Coach Buddy to verify the Drive setup and permissions. Your local notes have been retained.',saved);
