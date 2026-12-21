@@ -216,6 +216,47 @@ th{font-weight:800}
 #cvStatLog{max-height:220px;overflow:auto}
 #review #statReviewCard{scroll-margin-top:80px}
 @media(max-width:520px){.cv-review-tabs{position:sticky;top:0;z-index:4;background:var(--bg);padding:5px 0}}
+
+/* Finish game: oversized native slider handle for mouse and touch. */
+#finishGameSlider{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;height:68px;min-height:68px;margin:0;
+  padding:0;border:0;border-radius:0;background:transparent;
+  cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+}
+#finishGameSlider:active{cursor:grabbing}
+#finishGameSlider::-webkit-slider-runnable-track{
+  height:18px;border-radius:999px;background:#35455b;
+  box-shadow:inset 0 0 0 1px #73859a;
+}
+#finishGameSlider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:56px;height:56px;margin-top:-19px;border-radius:50%;
+  background:var(--gold);border:2px solid #fff0b8;
+  box-shadow:0 2px 7px #0007;cursor:grab;
+}
+#finishGameSlider::-moz-range-track{
+  height:18px;border-radius:999px;background:#35455b;
+  box-shadow:inset 0 0 0 1px #73859a;
+}
+#finishGameSlider::-moz-range-progress{
+  height:18px;border-radius:999px;background:#f2c44e77;
+}
+#finishGameSlider::-moz-range-thumb{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--gold);border:2px solid #fff0b8;
+  box-shadow:0 2px 7px #0007;cursor:grab;
+}
+#finishGameSlider:active::-webkit-slider-thumb{cursor:grabbing}
+#finishGameSlider:active::-moz-range-thumb{cursor:grabbing}
+#finishGameStatus[data-state="saved"]{
+  color:#8ce8bb;background:#102d25;border:1px solid #45c995;
+  border-radius:8px;padding:10px 12px;font-weight:800;
+}
+#finishGameStatus[data-state="error"]{
+  color:#f6cf77;background:#302717;border:1px solid #b88c37;
+  border-radius:8px;padding:10px 12px;font-weight:700;
+}
 </style>
 </head>
 <body>
@@ -226,7 +267,7 @@ th{font-weight:800}
 <div id="rotationLivePanel"><div class="layout">
 <div class="card">
 <div class="clockmeta" id="halfLabel">FIRST HALF · 20 MINUTES</div><div class="clock" id="clock">20:00</div>
-<div class="actions"><button class="primary" id="startPause">START CLOCK</button><button id="nextHalf" disabled>2ND HALF</button><button id="reset">RESET</button></div><div class="field" style="margin-top:12px;padding:10px 12px;border:1px solid #3b506a;border-radius:12px;background:#0d1725"><label for="finishGameSlider" style="display:block;color:var(--gold);font-weight:900;margin-bottom:6px">FINISH GAME · SLIDE TO SAVE</label><input id="finishGameSlider" type="range" min="0" max="100" value="0" step="1" style="width:100%;accent-color:var(--gold);min-height:58px;height:58px;touch-action:pan-y"><div class="hint" id="finishGameStatus">Slide all the way right to finish, save, and reset for the next game.</div></div><div class="actions" style="margin-top:8px"><button id="undoSub" disabled>UNDO LAST SUBSTITUTION</button><button id="wakeToggle">KEEP SCREEN AWAKE: OFF</button></div><div class="status" id="status">Paused · choose your five.</div><div class="status" id="wakeStatus">Screen wake lock is off.</div>
+<div class="actions"><button class="primary" id="startPause">START CLOCK</button><button id="nextHalf" disabled>2ND HALF</button><button id="reset">RESET</button></div><div class="field" style="margin-top:12px;padding:10px 12px;border:1px solid #3b506a;border-radius:12px;background:#0d1725"><label for="finishGameSlider" style="display:block;color:var(--gold);font-weight:900;margin-bottom:6px">FINISH GAME · SLIDE TO SAVE</label><input id="finishGameSlider" type="range" min="0" max="100" value="0" step="1" aria-describedby="finishGameStatus"><div class="hint" id="finishGameStatus" role="status" aria-live="polite">Slide all the way right to finish, save, and reset for the next game.</div></div><div class="actions" style="margin-top:8px"><button id="undoSub" disabled>UNDO LAST SUBSTITUTION</button><button id="wakeToggle">KEEP SCREEN AWAKE: OFF</button></div><div class="status" id="status">Paused · choose your five.</div><div class="status" id="wakeStatus">Screen wake lock is off.</div>
 <div class="row" style="margin-top:14px"><div class="field"><label>MINUTES PER HALF</label><input id="halfLength" type="number" min="1" max="60" value="20"></div><div class="field"><label>GAME</label><input id="gameName" maxlength="40" placeholder="e.g. vs. Eagles"></div><div class="field"><label>GAME DATE</label><input id="gameDate" type="date"></div></div>
 </div>
 <div class="card"><h2>ON THE FLOOR <span class="tag" id="floorCount">0 / 5</span></h2><p class="hint">Running clock: make substitutions without stopping time. In the final 2:00 of the second half, the clock pauses automatically when you begin a substitution.</p><div class="players" id="players"></div><div class="eyebrow" style="margin-top:14px">ON-COURT PLAYER STATS</div><p class="hint">Stats controls appear only for players highlighted on the floor.</p><div class="player-stat-grid" id="playerStatControls" aria-label="On-court player points and fouls"></div></div>
@@ -353,7 +394,7 @@ $("exportCsv").onclick=()=>{let rows=[["Player","Jersey","Position","Target minu
 async function acquireWakeLock(){if(!keepAwake||document.visibilityState!=="visible")return;if(!("wakeLock" in navigator)){keepAwake=false;$("wakeStatus").textContent="This browser does not support screen wake lock. Set Auto-Lock to Never for the game.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF";return}try{wakeLock=await navigator.wakeLock.request("screen");$("wakeStatus").textContent="Screen will stay awake while this page is visible.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: ON";wakeLock.addEventListener("release",()=>{wakeLock=null;if(keepAwake&&document.visibilityState==="visible")$("wakeStatus").textContent="Screen wake lock was released. Tap ON to retry."})}catch(e){keepAwake=false;wakeLock=null;$("wakeStatus").textContent="Could not keep screen awake. Set Auto-Lock to Never for the game.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF"}}
 $("wakeToggle").onclick=async()=>{if(keepAwake){keepAwake=false;if(wakeLock){await wakeLock.release();wakeLock=null}$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF";$("wakeStatus").textContent="Screen wake lock is off."}else{keepAwake=true;await acquireWakeLock()}};
 document.addEventListener("visibilitychange",()=>{if(keepAwake&&document.visibilityState==="visible"&&!wakeLock)acquireWakeLock()});
-$("saveGame").onclick=saveCurrentGame;const finishSlider=$("finishGameSlider");finishSlider.oninput=()=>{if(Number(finishSlider.value)>=100){pause();if(!gameSaved&&Object.values(played).some(v=>v>0))saveCurrentGame();if(gameSaved){resetGameNow();$("finishGameStatus").textContent="✓ GAME SAVED SUCCESSFULLY · RESET COMPLETE · READY FOR THE NEXT GAME."; }else{$("finishGameStatus").textContent=$("saveGameStatus").textContent;}finishSlider.value=0;}};renderGameArchive();renderKimberlyInsights();restoreGame();if(!Object.keys(played).length)initPlayed();editor();if(!$("gameDate").value)$("gameDate").value=localDateKey();$("summaryDate").value=$("gameDate").value;compileDailySummary();draw();showSection(location.hash.startsWith("#review")?"review":location.hash.startsWith("#rotation")?"game":"home");if(location.hash.startsWith("#rotation-recap"))setRotationView(true);
+$("saveGame").onclick=saveCurrentGame;const finishSlider=$("finishGameSlider");finishSlider.oninput=()=>{if(Number(finishSlider.value)>=100){pause();if(!gameSaved&&Object.values(played).some(v=>v>0))saveCurrentGame();if(gameSaved){resetGameNow();$("finishGameStatus").textContent="✓ GAME SAVED SUCCESSFULLY · RESET COMPLETE · READY FOR THE NEXT GAME."; $("finishGameStatus").dataset.state="saved"; }else{$("finishGameStatus").textContent=$("saveGameStatus").textContent;$("finishGameStatus").dataset.state="error";}finishSlider.value=0;}};renderGameArchive();renderKimberlyInsights();restoreGame();if(!Object.keys(played).length)initPlayed();editor();if(!$("gameDate").value)$("gameDate").value=localDateKey();$("summaryDate").value=$("gameDate").value;compileDailySummary();draw();showSection(location.hash.startsWith("#review")?"review":location.hash.startsWith("#rotation")?"game":"home");if(location.hash.startsWith("#rotation-recap"))setRotationView(true);
 
 
 // Imported GameChanger season snapshot. Jersey number is the stable player match key; roster display names are preserved.
