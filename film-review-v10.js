@@ -585,7 +585,7 @@ function makeInvite(a,b,title,date,recipients,which="",p1="",p2=""){
  if(b&&endpointOK(config.endpoint||"")&&tokenOK(config.token||"")){p.set("delivery",config.endpoint);p.set("key",config.token)}
  if(recipients)p.set("emails",recipients);
  if(which)p.set("half",which);
- return location.origin+location.pathname+"?v=54#review&"+p.toString();
+ return location.origin+location.pathname+"?v=55#review&"+p.toString();
 }
 const dialog=el("cvNewGameDialog"),newLink=el("cvNewGameLink"),newStatus=el("cvNewGameStatus"),newOpen=el("cvOpenNewReview");
 function openNewGame(){
