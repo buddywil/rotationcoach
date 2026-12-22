@@ -228,7 +228,7 @@ window.cvConfirmFilmStat=function(s,allowNearDuplicate=false){
  if(events.some(e=>e.id===id))return "already";
  if(events.filter(e=>e.fileKey===s.filmId).length>=1500)throw Error("This video has reached 1,500 stat tags.");
  if(!allowNearDuplicate&&events.some(e=>e.fileKey===s.filmId&&e.player===player.name&&e.type===s.type&&validTime(e.time)&&Math.abs(cvSeconds(e.time)-cvSeconds(s.time))<=3))return "duplicate";
- statWrite([...events,{id,fileKey:s.filmId,player:player.name,type:s.type,time:s.time}]);
+ statWrite([...events,{id,fileKey:s.filmId,player:player.name,type:s.type,time:s.time,reviewer:String(s.reviewer||"").slice(0,80)}]);
  updateTotals();window.cvRefreshMarkers?.();return "saved";
 };
 function parseCSV(text){
@@ -253,7 +253,7 @@ function ownStatEventRows(shots,stats,pending,meta,ids){
  const playerName=jersey=>roster.find(p=>String(p.number)===String(jersey))?.name||'';
  const rows=[
  ...shots.map(s=>[...meta,filmLabel(s.fileKey),s.time||'',s.player||'','Shot',s.result,s.zone||'','verified',s.note||'','Coach verified']),
- ...stats.map(e=>[...meta,filmLabel(e.fileKey),e.time||'',e.player||'',statTypes[e.type]||e.type,'','','verified','','Coach verified']),
+ ...stats.map(e=>[...meta,filmLabel(e.fileKey),e.time||'',e.player||'',statTypes[e.type]||e.type,'','','verified','',e.reviewer?'Coach verified: '+e.reviewer:'Coach verified']),
  ...pending.map(e=>[...meta,filmLabel(e.filmId),e.time||'',playerName(e.jersey),e.type,e.result||'','','review needed',e.note||'',e.source==='coach'?'Coach flagged':'AI suggestion'])
  ];
  return [['Game','Date','Film','Video time','Player','Event','Outcome','Zone','Status','Evidence / note','Source'],...rows];

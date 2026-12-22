@@ -1,4 +1,4 @@
-/* Coach's Vision V60.5 — live provisional shot chart, player shooting lines and independent local film scan. */
+/* Coach's Vision V60.6 — live provisional shot chart, player shooting lines and independent local film scan. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), text=(v,n=100)=>String(v??'').trim().slice(0,n), validTime=t=>/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(t), secs=t=>validTime(t)?t.split(':').reduce((a,b)=>a*60+Number(b),0):NaN;
@@ -52,7 +52,7 @@ function appendStatCandidates(d,items){
  }
  d.statSuggestions=list;return count;
 }
-$('cvLivePlayerPanel').insertAdjacentHTML('afterend','<section id="cvAssistStatPanel" hidden style="border:1px solid #597895;border-radius:8px;padding:10px;margin:8px 0"><h3>AI stat suggestions · unverified</h3><p class="hint">Review timestamped possible rebounds, steals and other plays. Unclear player or action stays in this queue until a coach verifies it. Only confirmed tags count in the film box score.</p><div id="cvAssistStatCounts"></div><button id="cvFlagStatMoment" type="button">FLAG UNCLEAR MOMENT</button><div id="cvAssistStatLines" style="overflow:auto"></div><div id="cvAssistStatQueue"></div><p id="cvAssistStatStatus" class="hint" aria-live="polite"></p></section>');
+$('cvLivePlayerPanel').insertAdjacentHTML('afterend','<section id="cvAssistStatPanel" hidden style="border:1px solid #597895;border-radius:8px;padding:10px;margin:8px 0"><h3>AI stat suggestions · unverified</h3><p class="hint">Review timestamped possible rebounds, steals and other plays. Unclear player or action stays in this queue until a coach verifies it. Only confirmed tags count in the film box score.</p><div id="cvAssistStatCounts"></div><label style="display:flex;align-items:center;gap:7px;margin:8px 0"><input id="cvAccuracyCheck" type="checkbox" checked style="width:auto;min-height:0"> Accuracy Check · review and confirm plays</label><button id="cvFlagStatMoment" type="button">FLAG UNCLEAR MOMENT</button><div id="cvAssistStatLines" style="overflow:auto"></div><div id="cvAssistStatQueue"></div><details id="cvVerifiedStatMoments"><summary>Verified stat moments</summary><div id="cvVerifiedStatList"></div></details><p id="cvAssistStatStatus" class="hint" aria-live="polite"></p></section>');
 window.cvReviewMomentRows=()=>{
  const d=read();
  return [
@@ -75,10 +75,20 @@ $('cvFlagStatMoment').onclick=()=>{
  list.push({id:uid(),filmId:film,time:stamp,jersey:'',type:'POSSESSION',certainty:'possible',source:'coach',evidence:'Coach flagged this moment for review.',state:'pending'});d.statSuggestions=list;
  if(write(d)){document.activeElement?.blur();queueRender();$('cvAssistStatStatus').textContent='Review moment saved at '+stamp+'. Playback not paused.'}
 };
+$('cvAccuracyCheck').onchange=()=>{
+ const data=read();data.accuracyCheck=$('cvAccuracyCheck').checked;
+ if(write(data))renderStatSuggestions(data);
+};
 function renderStatSuggestions(d){
  const list=Array.isArray(d.statSuggestions)?d.statSuggestions:[],pending=list.filter(e=>e.state==='pending');
  const panel=$('cvAssistStatPanel');panel.hidden=false;
+ const check=d.accuracyCheck!==false;$('cvAccuracyCheck').checked=check;
+ $('cvAssistStatQueue').hidden=!check;$('cvAssistStatLines').hidden=!check;
+ $('cvVerifiedStatMoments').hidden=!check;
+ const verified=list.filter(e=>e.state==='confirmed');
+ $('cvVerifiedStatList').innerHTML=verified.length?verified.slice().reverse().map(e=>'<p class="hint">'+esc(e.time)+' · '+esc(assistStatTypes[e.type]||e.type)+' · '+esc(rosterPlayer(e.jersey)?.name||'Unidentified')+(e.reviewer?' · Checked by '+esc(e.reviewer):'')+'</p>').join(''):'<p class="hint">No confirmed stat moments yet.</p>';
  $('cvAssistStatCounts').textContent=pending.length+' to review · '+list.filter(e=>e.state==='confirmed').length+' confirmed';
+ if(!check)return;
  const columns=Object.keys(assistReviewTypes);
  $('cvAssistStatLines').innerHTML='<table><thead><tr><th>Pending</th>'+columns.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+[...roster.map(p=>({jersey:String(p.number),label:'#'+p.number+' '+p.name})),{jersey:'',label:'Unidentified'}].map(p=>'<tr><td>'+esc(p.label)+'</td>'+columns.map(t=>{const n=pending.filter(e=>e.jersey===p.jersey&&e.type===t).length;return '<td>'+(n||'—')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
  const box=$('cvAssistStatQueue');if(box.contains(document.activeElement))return;box.replaceChildren();
@@ -98,7 +108,7 @@ function renderStatSuggestions(d){
    try{
     if(confirm){
      if(!Object.hasOwn(assistStatTypes,type.value)||!player.value)throw Error('Choose the actual stat type and player after reviewing the play.');
-     const edited={...item,jersey:player.value,type:type.value};
+     const edited={...item,jersey:player.value,type:type.value,reviewer:text($('reviewCoach').value,80)};
      let result=window.cvConfirmFilmStat(edited);
      if(result==='duplicate'){if(!window.confirm('A matching stat exists within 3 seconds. Confirm a distinct event?'))return;result=window.cvConfirmFilmStat(edited,true)}
      Object.assign(item,edited,{state:'confirmed'});
