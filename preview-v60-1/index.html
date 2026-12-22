@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d15"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><title>COACH'S VISION · Jr Indians Blue</title>
+<style>
+:root{--bg:#080d16;--panel:#111b2a;--panel2:#19283b;--blue:#236bb8;--gold:#f2c44e;--white:#f7f6f1;--muted:#aab6c5;--line:#30445b;--green:#45c995;--ink:#080d16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;padding:clamp(12px,2vw,28px);max-width:1480px;margin:0 auto}
+header{display:flex;align-items:center;gap:13px;margin:4px 0 18px;padding:4px 0 15px;border-bottom:1px solid rgba(242,196,78,.25)}.mark{width:58px;height:58px;display:grid;place-items:center;color:#08258f;font-family:"Arial Black",Impact,sans-serif;font-size:43px;font-style:italic;font-weight:1000;letter-spacing:-5px;line-height:1;transform:skew(-9deg);background:linear-gradient(145deg,#f5c64f,#e9a92e);border:2px solid #fff0bd;border-radius:2px;box-shadow:4px 4px 0 #08258f;text-shadow:1px 1px 0 #fff0bd}.brand{font-family:"Arial Narrow","Roboto Condensed",Impact,sans-serif;font-size:23px;font-weight:950;letter-spacing:2.8px;line-height:1}.brand{font-family:"Arial Narrow","Roboto Condensed",Impact,sans-serif;font-size:23px;font-weight:950;letter-spacing:2.8px;line-height:1}.sub{font-size:10px;color:var(--muted);letter-spacing:2.1px;margin-top:6px;text-transform:uppercase}
+nav{display:flex;gap:6px;margin:10px 0 18px;flex-wrap:wrap;padding:5px;background:rgba(12,22,36,.8);border:1px solid var(--line);border-radius:5px}nav button{flex:1;min-width:90px;border-radius:3px;background:transparent;border-color:transparent;font-size:11px;letter-spacing:1.25px;padding:12px 9px}nav button.active{background:var(--gold);color:var(--ink);border-color:var(--gold);box-shadow:2px 2px 0 var(--blue)}
+button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:4px;background:var(--panel2);color:var(--white);padding:12px 14px;font-weight:800;letter-spacing:.045em;cursor:pointer;touch-action:manipulation;transition:transform .12s ease,background .12s ease}button:active{transform:translateY(1px)}.card{border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.16)}.dashcard{border-radius:5px;position:relative;overflow:hidden}.dashcard:after{content:"";position:absolute;right:-24px;top:-32px;width:95px;height:95px;border:1px solid rgba(242,196,78,.18);transform:rotate(35deg)}.statbox{border-radius:5px}button:disabled{opacity:.35}.tab.active,.primary{background:var(--blue);border-color:var(--blue);color:white}.gold{background:var(--gold);color:#101722;border-color:var(--gold)}.danger{background:#51242b;border-color:#71323d}.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px;margin:12px 0}.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px}.clock{font-size:clamp(56px,14vw,88px);font-weight:950;letter-spacing:-3px;text-align:center;font-variant-numeric:tabular-nums;line-height:1.05;margin:9px}.clockmeta{text-align:center;color:var(--muted);font-weight:800;font-size:12px;letter-spacing:1.3px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.actions button{min-width:110px}.status{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:10px}
+h1,h2,.eyebrow,.brand,nav button,.dashcard strong{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif}h1{font-family:"Arial Narrow",Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase}h2{font-size:17px;margin:0 0 10px;letter-spacing:.035em;text-transform:uppercase;font-weight:900}.eyebrow{letter-spacing:2.1px;text-transform:uppercase}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 12px}.players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.player{min-height:78px;padding:10px 5px;background:#1b2636;border:2px solid transparent;text-align:center}.player.active{border-color:var(--green);background:#102d2b}.player .num{color:var(--gold);font-size:12px;font-weight:900}.player strong{display:block;font-size:14px;margin:3px 0}.player small{display:block;color:var(--muted);font-size:10px}.player.active small{color:#a8efd0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:10px;letter-spacing:1px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.tag{color:var(--gold);font-weight:800}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.field{display:flex;flex-direction:column;gap:5px;min-width:90px}.field label{font-size:11px;color:var(--muted);font-weight:800}.field input,.field select{width:100%;background:#0d1420;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;min-width:0}.editgrid{display:grid;grid-template-columns:1.4fr .6fr 1fr .7fr;gap:7px;align-items:center;margin:8px 0}.editgrid input{width:100%;min-width:0;background:#0d1420;border:1px solid var(--line);border-radius:8px;padding:9px;color:white}.editgrid label{font-size:10px;color:var(--muted)}.hidden{display:none!important}.notice{background:#172b42;border-left:3px solid var(--gold);padding:10px;border-radius:8px;color:#dce7f5;font-size:12px;line-height:1.5}.footer{color:#8090a5;font-size:10px;text-align:center;margin:18px 0 8px}
+@media(min-width:650px){.players{grid-template-columns:repeat(5,minmax(0,1fr))}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.layout .card{margin:8px 0}}
+ .dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashcard{min-height:150px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:14px;background:linear-gradient(145deg,#1b2a3e,#121b28);border-color:#30435b}.dashcard strong{font-size:13px;letter-spacing:.6px}.dashcard small{font-size:11px;color:var(--muted);line-height:1.4;font-weight:500}.dashicon{font-size:24px;color:var(--gold);font-weight:900}.dashlink{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.6px;margin-top:auto}.mutedcard{background:#121a26}.mutedcard .dashlink{color:#93a7bf}#stats table{min-width:560px}#stats td,#stats th{white-space:nowrap}.statsgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}.statbox{background:#111b29;border:1px solid #29394d;border-radius:12px;padding:12px;min-width:0}.statbox small{display:block;color:#9db0c5;font-size:9px;font-weight:900;letter-spacing:.8px}.statbox strong{display:block;font-size:25px;line-height:1.2;margin:5px 0;color:#f5c85a}.statbox span{font-size:10px;color:#9db0c5}@media(max-width:520px){.statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.statbox{padding:10px}.statbox strong{font-size:23px}}@media(max-width:420px){.dashboard{grid-template-columns:1fr}.dashcard{min-height:125px}header{gap:11px}.mark{width:50px;height:50px;font-size:38px}.brand{font-size:20px}.sub{font-size:9px;letter-spacing:1.4px}nav button{min-width:calc(33.33% - 6px);padding:11px 5px;font-size:10px}}
+/* Responsive layout: phone, tablet and desktop */
+html{min-height:100%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{width:100%;min-height:100vh;overflow-x:hidden}
+button{min-height:44px}
+input,select,textarea{font-size:16px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{max-width:100%;align-items:center}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav button{min-height:44px}
+.card{min-width:0}
+.layout>*{min-width:0}
+#stats .card>div[style*="overflow-x:auto"],#gameArchive [style*="overflow-x:auto"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#stats table{min-width:760px}
+#review iframe{max-width:100%}
+.field input,.field select,textarea{min-height:44px}
+.editgrid{grid-template-columns:minmax(110px,1.4fr) minmax(62px,.55fr) minmax(110px,1fr) minmax(72px,.65fr)}
+.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){
+ body{padding:24px clamp(22px,3vw,48px)}
+ header{margin-bottom:22px}
+ nav{gap:8px}
+ nav button{font-size:12px;padding:13px 14px}
+ .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+ .layout .card{margin:8px 0}
+ .players{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dashboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .dashcard{min-height:170px;padding:18px}
+ .card{padding:20px;margin:16px 0}
+ .clock{font-size:clamp(76px,8vw,112px)}
+ #game> .card{margin-top:16px}
+}
+@media(min-width:1100px){
+ body{padding:30px 44px}
+ header{margin-bottom:26px}
+ nav{margin-bottom:24px}
+ .layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px}
+ .layout .card{padding:24px}
+ .players{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .player{min-height:96px;padding:14px 8px}
+ .player strong{font-size:16px}
+ .player small{font-size:11px}
+ .dashboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .dashcard{min-height:185px;padding:20px}
+ #stats .card:first-child{max-width:none}
+ .statsgrid{gap:14px}
+}
+@media(max-width:759px){
+ body{padding:12px 10px calc(18px + env(safe-area-inset-bottom))}
+ header{padding-bottom:12px}
+ nav{margin:10px 0 14px;gap:4px;padding:4px}
+ nav button{min-width:calc(33.333% - 4px);flex:1 1 calc(33.333% - 4px);padding:10px 4px;font-size:10px;letter-spacing:.7px}
+ .layout{display:block}
+ .layout .card{margin:10px 0}
+ .players{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .player{min-height:78px}
+ .actions{gap:7px}
+ .actions button{flex:1 1 135px;min-width:0}
+ .row{gap:7px}
+ .row>*{min-width:0}
+ .editgrid{grid-template-columns:minmax(0,1.2fr) minmax(54px,.55fr) minmax(0,1fr) minmax(60px,.6fr);gap:5px}
+ .editgrid input{padding:8px 5px}
+ .card{padding:14px}
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashcard{min-height:142px}
+}
+@media(max-width:420px){
+ .dashboard{grid-template-columns:1fr}
+ .dashcard{min-height:112px}
+ .clock{font-size:clamp(58px,18vw,76px);margin:8px 0}
+ .actions button{flex:1 1 100%}
+ .editgrid{grid-template-columns:minmax(0,1.2fr) 58px minmax(0,1fr) 62px}
+ .editgrid label{font-size:9px}
+ h2{font-size:15px}
+ .statsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(hover:none){button:hover{transform:none}}
+
+/* Modern athletic typography */
+body{font-family:"Inter",Arial,sans-serif;font-weight:500;letter-spacing:-.015em}
+h1,h2,.eyebrow,.brand,nav button,.dashcard strong,.clockmeta,.tag,.player .num,.field label,th,.sub,.footer{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+.brand{font-size:27px;font-weight:800;letter-spacing:2.2px}
+.sub{font-weight:700;letter-spacing:1.7px}
+h1{font-weight:900;letter-spacing:-.025em}
+h2{font-size:20px;font-weight:800;letter-spacing:.045em}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:1.8px}
+nav button{font-weight:800;letter-spacing:1.1px}
+.dashcard strong{font-size:16px;font-weight:800;letter-spacing:.7px}
+.clock{font-family:"Inter",Arial,sans-serif;font-weight:800;letter-spacing:-.065em}
+button{font-family:"Inter",Arial,sans-serif;font-weight:750;letter-spacing:.015em}
+.player strong{font-family:"Inter",Arial,sans-serif;font-weight:800;letter-spacing:-.025em}
+td{font-family:"Inter",Arial,sans-serif;font-weight:500}
+th{font-weight:800}
+\n/* Simple, touch-friendly player game stats */
+.player-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.player-stat-card{background:#101b2a;border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}.player-stat-name{font-weight:800;margin-bottom:9px}.player-stat-line{display:grid;grid-template-columns:42px 1fr 1fr 1fr;gap:6px;align-items:center;margin-top:7px}.player-stat-line span{font-size:11px;font-weight:800;color:var(--muted)}.player-stat-line button{padding:7px 0;min-height:42px;font-size:18px}.player-stat-line strong{text-align:center;font-size:17px;font-variant-numeric:tabular-nums}@media(min-width:760px){.player-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){.player-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Game Review shot chart */\n.shot-entry-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(190px,.75fr);gap:14px;align-items:start}.shot-court-wrap{background:#0b1421;border:1px solid var(--line);border-radius:8px;padding:8px}.shot-court{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}.court-floor{fill:#bd8a50}.court-line{fill:none;stroke:#fff4df;stroke-width:3}.court-label{fill:#fff4df;font:700 13px Inter,Arial,sans-serif;letter-spacing:1px}.shot-cursor{fill:#f2c44e;stroke:#101722;stroke-width:4}.shot-marker{stroke:#08101b;stroke-width:3}.shot-marker.made{fill:#45c995}.shot-marker.missed{fill:#f06a72}.shot-legend{display:flex;gap:16px;justify-content:center;color:var(--muted);font-size:11px;padding:5px}.shot-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.made-dot{background:#45c995}.miss-dot{background:#f06a72}.shot-controls{display:flex;flex-direction:column;gap:10px}.shot-controls .row>*{min-width:0}.shot-controls .field{min-width:0}.shot-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}.shot-stat{background:#111b29;border:1px solid var(--line);border-radius:7px;padding:9px}.shot-stat strong{display:block;color:var(--gold);font-size:20px}.shot-stat small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.6px}.shot-log-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px;border-bottom:1px solid var(--line);font-size:12px}.shot-log-row button{padding:5px 8px;min-height:34px}@media(max-width:650px){.shot-entry-grid{grid-template-columns:1fr}.shot-court-wrap{max-width:440px;margin:auto;width:100%}.shot-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}\n\n@media(min-width:900px){#review:not(.hidden){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.8fr);gap:14px;align-items:start}#review>.card{margin:8px 0}#review>.card:nth-child(3){grid-column:1/-1}}@media(max-width:899px){#review:not(.hidden){display:block}}\n/* Game review workspace: video and shot chart side by side */
+.review-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,.85fr);gap:14px;align-items:start}
+.review-layout>.card{margin:10px 0;min-width:0}#shotChartCard{position:sticky;top:82px}
+.shot-entry-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.shot-court-wrap{background:#0b1421;border:1px solid var(--line);border-radius:8px;padding:7px}
+.shot-court{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}.court-floor{fill:#c99a61;stroke:#f3dfbd;stroke-width:3}
+.court-line{fill:none;stroke:#fff1d9;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.court-label{fill:#fff1d9;font:800 11px Inter,Arial,sans-serif;letter-spacing:1px}
+.shot-cursor{fill:var(--gold);stroke:#101722;stroke-width:4;pointer-events:none}.shot-marker{stroke:#fff;stroke-width:3}.shot-marker.made{fill:#35c98b}.shot-marker.missed{fill:#ed626c}
+.shot-legend{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:11px;padding:6px}.shot-legend span{display:flex;align-items:center;gap:6px}
+.shot-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.made-dot{background:#35c98b}.miss-dot{background:#ed626c}
+.shot-controls{display:flex;flex-direction:column;gap:8px}.shot-controls button{padding:10px 8px;font-size:11px}
+.shot-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.shot-stat{background:#101b2a;border:1px solid var(--line);border-radius:7px;padding:9px;min-width:0}
+.shot-stat small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.7px}.shot-stat strong{display:block;color:var(--gold);font-size:21px;margin-top:3px}
+.shot-log-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:11px}.shot-log-row button{padding:5px 8px;min-height:32px;font-size:10px}
+@media(max-width:850px){.review-layout{grid-template-columns:1fr}#shotChartCard{position:static}.shot-entry-grid{grid-template-columns:minmax(0,1fr) minmax(180px,.9fr)}}
+@media(max-width:520px){.shot-entry-grid{grid-template-columns:1fr}.shot-court-wrap{max-width:420px;margin:0 auto;width:100%}}
+/* Film-first workspace: desktop and landscape tablet */
+#review:not(.hidden){display:block!important}#review .review-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:16px;align-items:start}#review .review-tools{min-width:0}#review .review-tools>.card,#reviewVideoCard,#filmReportPanel{margin:0 0 14px;min-width:0}#review #shotChartCard{position:static}#reviewVideoCard{position:sticky;top:78px}#review .review-half-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#review .review-half-buttons button{min-height:48px;font-size:14px}#review #driveVideoFrame{min-height:0}#review .review-tools input,#review .review-tools textarea,#review .review-tools select{font-size:16px}#review .review-tools button,#reviewVideoCard .actions button{min-height:44px}#review #clipReviewCard,#review #shotChartCard,#review #filmReportPanel{scroll-margin-top:100px}#review #clipList,#review #shotLog{max-height:280px;overflow-y:auto;overscroll-behavior:contain}#review .review-tools .shot-entry-grid{grid-template-columns:1fr}#review .review-tools .shot-court-wrap{max-width:420px;width:100%;margin:auto}#review #filmReportPanel{margin-top:14px!important} @media(max-width:880px){#review .review-layout{grid-template-columns:1fr}#reviewVideoCard{position:static}#review .review-tools .shot-entry-grid{grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr)}} @media(max-width:580px){#review .review-tools .shot-entry-grid{grid-template-columns:1fr}#review .review-half-buttons button{font-size:12px}#reviewVideoCard .actions button{font-size:11px}}
+
+#review .cv-film-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:8px}#review .cv-film-heading>.field{min-width:160px;max-width:240px;flex:1}#review .cv-film-heading input{font-size:16px}#review .cv-playback-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#review .cv-playback-controls button{min-height:46px;flex:1 1 120px;font-size:12px;padding:9px}#review .cv-time-row{align-items:end;margin-top:10px;gap:10px}#review .cv-time-row .field{max-width:185px}#review .cv-time-row .hint{margin:0;font-size:12px}#review .cv-marker-list{display:flex;gap:7px;overflow-x:auto;align-items:center;max-width:100%;padding:7px 0 3px}#review .cv-marker{flex:0 0 auto;min-height:40px;padding:8px 12px;border-radius:6px;font-size:12px;white-space:nowrap}#review .cv-marker-clip{border-color:#dcb149;color:#f2c44e;background:#2a2519}#review .cv-marker-made{border-color:#45c995;color:#45c995;background:#10291f}#review .cv-marker-missed{border-color:#ed626c;color:#ed626c;background:#321b25}#review #driveVideoFrame:fullscreen{width:100vw!important;height:100vh!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important}#review #driveVideoFrame:-webkit-full-screen{width:100vw!important;height:100vh!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important}@media(max-width:580px){#review .cv-film-heading{display:block}#review .cv-film-heading>.field{max-width:none}#review .cv-time-row{display:block}#review .cv-time-row .field{max-width:none}}
+ 
+/* Compact laptop review workspace */
+#review .cv-review-top,.cv-review-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#review #cvNewGame{padding:7px 10px;min-height:33px;font-size:11px;color:var(--gold);white-space:nowrap}
+#review .cv-player-options{margin-top:10px;color:var(--muted);font-size:12px}
+#review .cv-player-options summary{cursor:pointer;padding:5px 0}
+#cvNewGameDialog{background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:10px;width:min(560px,calc(100vw - 28px));max-height:90dvh;padding:20px;overflow:auto}
+#cvNewGameDialog::backdrop{background:#04080dcc}
+#cvNewGameDialog h2{margin:0}
+#cvNewGameDialog .field{margin-top:10px}
+#cvNewGameDialog input{font-size:16px;width:100%}
+#cvNewGameDialog button{min-height:42px}
+#cvNewGameDialog #cvCloseNewGame{padding:4px 12px;font-size:20px;min-height:36px}
+#cvNewGameDialog #cvNewGameLink{width:100%;font-size:13px}
+#cvNewGameDialog [hidden]{display:none!important}
+@media(min-width:881px) and (max-height:900px){
+ body:has(#review:not(.hidden)){padding:10px 16px}
+ body:has(#review:not(.hidden)) header{margin:0 0 5px;padding:0 0 6px;gap:9px}
+ body:has(#review:not(.hidden)) header .mark{width:36px;height:36px;font-size:29px}
+ body:has(#review:not(.hidden)) nav{margin:5px 0 10px;padding:3px}
+ body:has(#review:not(.hidden)) nav button{padding:8px 6px;min-height:32px}
+ #review .review-layout{grid-template-columns:minmax(0,1.95fr) minmax(310px,1fr);gap:12px}
+ #review #reviewVideoCard{top:12px;padding:10px}
+ #review .cv-film-heading{margin:5px 0;gap:8px}
+ #review .cv-film-heading h2{margin:2px 0!important}
+ #review .cv-film-heading input{padding:6px 8px}
+ #review .review-half-buttons{margin-top:4px}
+ #review .review-half-buttons button{min-height:36px;padding:6px;font-size:12px}
+ #review #driveVideoFrame:not(:fullscreen){max-height:clamp(220px,calc(100dvh - 310px),550px);margin-top:6px!important}
+ #review .cv-playback-controls{margin-top:6px;gap:5px}
+ #review .cv-playback-controls button{min-height:37px;padding:6px;font-size:11px;flex-basis:85px}
+ #review .cv-time-row{margin-top:6px}
+ #review .cv-time-row input{padding:6px 8px}
+ #review #cvTimelineArea{margin-top:6px!important}
+ #review .cv-marker-list{padding:3px 0}
+ #review .cv-marker{min-height:31px;padding:5px 8px}
+ #review #jumpReviewDone{min-height:36px;padding:7px 10px}
+ #review .review-tools>.card{padding:12px}
+}
+
+.rotation-subnav{display:flex;gap:8px;margin:0 0 12px}.rotation-subnav button{flex:1;min-height:44px}
+#rotationLivePanel[hidden],#rotationRecapPanel[hidden]{display:none!important}
+.recap-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.recap-kpis>div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px}
+.recap-kpis small{display:block;font-size:10px;color:var(--muted);font-weight:800}.recap-kpis strong{font-size:clamp(18px,3vw,28px);color:var(--gold);font-variant-numeric:tabular-nums}
+.recap-scroll{overflow:auto;-webkit-overflow-scrolling:touch}.recap-table{width:100%;min-width:600px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.recap-table th small{color:var(--muted);font-weight:500;white-space:normal;display:block;max-width:180px}.recap-table th:first-child,.recap-table td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+.recap-total{background:#1b3448;color:var(--gold);font-weight:900}.recap-table tfoot th{border-top:2px solid var(--line)}
+#review .cv-source-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:7px 0 0}
+#review .cv-source-row button{min-height:33px;padding:5px 8px;font-size:11px}#review #cvSourceLabel{color:var(--muted);font-size:12px}
+@media(max-width:520px){.recap-kpis>div{padding:7px}.recap-kpis small{font-size:9px}}
+
+@media(max-width:880px){
+ #review .review-layout{gap:10px}
+ #review #reviewVideoCard{padding:10px}
+ #review .cv-film-heading{align-items:stretch;gap:6px}
+ #review .cv-film-heading h2{font-size:16px}
+ #review #driveVideoFrame:not(:fullscreen){max-height:42dvh}
+ #review .review-tools>.card{padding:12px}
+ #review .cv-playback-controls button{min-height:44px}
+ #review .cv-source-row button{min-height:38px}
+ #review .review-tools #shotCourt{max-height:58dvh}
+}
+@media(max-width:520px){
+ #review .cv-film-heading{display:block}
+ #review .cv-film-heading>.field{max-width:none;width:100%}
+ #review .cv-review-top button{min-height:38px}
+ #review .cv-time-row{align-items:flex-start}
+ #review .cv-time-row .field{max-width:155px}
+ #review #driveVideoFrame:not(:fullscreen){max-height:38dvh}
+ #review .cv-source-row{gap:5px}
+ #review .cv-source-row button{font-size:10px;padding:7px}
+}
+@media(max-width:880px) and (orientation:landscape){
+ #review .review-layout{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}
+ #review #reviewVideoCard{position:sticky;top:6px}
+ #review #driveVideoFrame:not(:fullscreen){max-height:48dvh}
+ #review .cv-film-heading{display:block}
+}
+#review .cv-back-film{display:none}@media(max-width:880px){#review .cv-back-film{display:inline-block;margin-top:5px;min-height:42px}#review #reviewVideoCard{scroll-margin-top:8px}}
+.cv-review-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.cv-review-tabs button{min-height:42px;padding:8px 6px;font-size:11px}
+#review .cv-tool-hidden{display:none!important}
+.cv-manual-box{border:1px solid var(--line,#33465b);border-radius:12px;padding:12px;margin:8px 0 18px}.cv-manual-box summary{cursor:pointer;font-weight:700;font-size:15px}.cv-manual-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.cv-manual-fields label{font-size:11px;display:block;margin-bottom:4px}.cv-manual-fields input{min-height:44px;width:100%;box-sizing:border-box}.cv-manual-fields .cv-shot-pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.cv-manual-fields .cv-shot-pair strong{grid-column:1/-1;font-size:12px}.cv-manual-fields input:disabled{opacity:.45}.cv-manual-box .actions button{min-height:42px}.cv-manual-box .recap-scroll{margin-top:10px;max-width:100%;overflow:auto}@media(max-width:520px){.cv-manual-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}.cv-ai-summary,.cv-ai-import,.cv-ai-item{border:1px solid var(--line,#33465b);border-radius:10px;padding:12px;margin:10px 0}.cv-ai-import summary{cursor:pointer;font-weight:bold}.cv-ai-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.cv-ai-counts>div{border:1px solid var(--line);padding:8px;border-radius:7px;text-align:center;font-size:11px}.cv-ai-counts strong{display:block;font-size:20px}.cv-ai-item-header{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:8px}.cv-ai-item .field textarea{min-height:80px}.cv-ai-item .actions button,.cv-ai-summary .actions button{min-height:42px}.cv-ai-item[data-state="confirmed"]{border-color:#3aa876}.cv-ai-item[data-state="rejected"]{opacity:.65}.cv-ai-item .cv-ai-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.cv-ai-item .cv-ai-state{font-weight:bold;font-size:12px}.cv-ai-item textarea{width:100%}.cv-stat-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cv-stat-buttons button{min-height:44px;text-align:left;padding:9px;font-size:12px}
+#cvStatBox table{min-width:575px;font-size:11px}#cvStatBox td:first-child,#cvStatBox th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+#cvStatBox .cv-official{font-size:10px;color:var(--muted);display:block}
+#cvStatLog{max-height:220px;overflow:auto}
+#review #statReviewCard{scroll-margin-top:80px}
+@media(max-width:520px){.cv-review-tabs{position:sticky;top:0;z-index:4;background:var(--bg);padding:5px 0}}
+
+
+
+/* Bench rotation nudges: keep positions fixed so sideline muscle memory is preserved. */
+#rotationNudge{display:flex;align-items:center;gap:9px;padding:10px 12px;margin:9px 0 12px;border:1px solid #38546a;border-radius:8px;background:#101d2b}
+#rotationNudge[data-level="urgent"]{border-color:#ed6674;background:#351d28}
+#rotationNudge[data-level="watch"]{border-color:#d3a43a;background:#2e281b}
+#rotationNudge .nudge-title{font-size:12px;white-space:nowrap;font-weight:900;letter-spacing:.035em;color:#aab6c5}
+#rotationNudge[data-level="urgent"] .nudge-title{color:#ff9ba5}
+#rotationNudge[data-level="watch"] .nudge-title{color:var(--gold)}
+#nudgeNames{font-size:14px;font-weight:800;overflow-wrap:anywhere}
+#players .player{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:103px;gap:3px}
+#players .player strong{margin:0}
+#players .bench-wait{font-size:10px;color:#c2cbd8;line-height:1.2}
+#players .nudge-badge{font-size:10px;font-weight:900;line-height:1.2;letter-spacing:.02em;padding:3px 5px;border-radius:4px;max-width:100%;white-space:normal}
+#players .player.nudge-urgent:not(.active){background:#38202c;border-color:#f16b79}
+#players .player.nudge-urgent:not(.active) .nudge-badge{color:#ffe3e6;background:#682e3b}
+#players .player.nudge-watch:not(.active){border-color:#c6a049;background:#302b20}
+#players .player.nudge-watch:not(.active) .nudge-badge{background:#4d3b19;color:#ffda7a}
+#players .player.active .nudge-badge{color:#ffdb83;background:#394325}
+#rotationNudgeSettings{margin:8px 0 12px}
+#rotationNudgeSettings summary,#optionalScore summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:800;padding:7px 0}
+#rotationNudgeSettings .nudge-settings-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+#rotationNudgeSettings .nudge-settings-row input{width:100%;padding:8px 6px}
+#rotationNudgeSettings .nudge-toggle{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:8px}
+#rotationNudgeSettings input[type="checkbox"]{accent-color:var(--gold);width:20px;height:20px}
+#rotationNudgeSettings .hint{margin:4px 0 8px}
+#optionalScore:not([open]){margin:6px 0 10px}
+#optionalScore[open] .statsgrid{margin-top:6px}
+#nudgeAnnouncement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:420px){#players .player{min-height:98px;padding:8px 3px}#rotationNudge{flex-wrap:wrap;gap:5px}#rotationNudge .nudge-title{font-size:11px}#nudgeNames{font-size:13px}}
+
+/* Clock correction and optional overtime, separate from the running clock. */
+#clockTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px;align-items:end}
+#clockTools button{width:100%;min-height:46px;padding:8px}
+#clockTools .field{min-width:0}
+#clockTools .ot-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:6px;align-items:end}
+#clockTools #overtimeMinutes{padding:8px 6px;min-height:46px;text-align:center}
+#clockEditPanel{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1725}
+#clockEditPanel[hidden]{display:none}
+#clockEditPanel .clock-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#clockEditPanel .actions{margin-top:10px}
+#clockEditPanel .actions button{flex:1 1 145px;min-width:0}
+#clockEditStatus{margin:8px 0 0;min-height:1.5em;color:var(--muted)}
+#clockEditStatus[data-state="saved"]{color:#8ce8bb}
+#clockEditStatus[data-state="error"]{color:#f6cf77}
+@media(max-width:540px){#clockTools{grid-template-columns:1fr}#clockTools .ot-controls{grid-template-columns:1fr 1.4fr}}
+
+/* Finish game: oversized native slider handle for mouse and touch. */
+#finishGameSlider{
+  -webkit-appearance:none;appearance:none;
+  display:block;width:100%;height:68px;min-height:68px;margin:0;
+  padding:0;border:0;border-radius:0;background:transparent;
+  cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+}
+#finishGameSlider:active{cursor:grabbing}
+#finishGameSlider::-webkit-slider-runnable-track{
+  height:18px;border-radius:999px;background:#35455b;
+  box-shadow:inset 0 0 0 1px #73859a;
+}
+#finishGameSlider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:56px;height:56px;margin-top:-19px;border-radius:50%;
+  background:var(--gold);border:2px solid #fff0b8;
+  box-shadow:0 2px 7px #0007;cursor:grab;
+}
+#finishGameSlider::-moz-range-track{
+  height:18px;border-radius:999px;background:#35455b;
+  box-shadow:inset 0 0 0 1px #73859a;
+}
+#finishGameSlider::-moz-range-progress{
+  height:18px;border-radius:999px;background:#f2c44e77;
+}
+#finishGameSlider::-moz-range-thumb{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--gold);border:2px solid #fff0b8;
+  box-shadow:0 2px 7px #0007;cursor:grab;
+}
+#finishGameSlider:active::-webkit-slider-thumb{cursor:grabbing}
+#finishGameSlider:active::-moz-range-thumb{cursor:grabbing}
+#finishGameStatus[data-state="saved"]{
+  color:#8ce8bb;background:#102d25;border:1px solid #45c995;
+  border-radius:8px;padding:10px 12px;font-weight:800;
+}
+#finishGameStatus[data-state="error"]{
+  color:#f6cf77;background:#302717;border:1px solid #b88c37;
+  border-radius:8px;padding:10px 12px;font-weight:700;
+}
+</style>
+<style>
+#review .cv-video-utils{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#review .cv-video-utils span{font-size:12px;color:var(--muted);margin-right:auto}
+#review .cv-video-utils button{font-size:12px;min-height:40px;padding:7px 10px}
+#review #openDriveVideo{border-color:#8096b4;color:var(--white);background:#1c2b40}
+#review .cv-time-row{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:10px}
+#review #cvHalfChooser[hidden],#review #cvSeparateHalfLinks[hidden]{display:none!important}
+#review .cv-playback-controls button{font-size:13px;min-height:46px}
+#review #reviewOverview,#review #clipNote{background:#0c1522;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;width:100%}
+.cv-settings-nested{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+.cv-settings-nested summary{font-weight:700;cursor:pointer;color:var(--muted);padding:5px 0}
+.cv-settings-nested[open]>summary{color:var(--white)}
+@media(max-width:520px){#review .cv-video-utils span{width:100%;margin:0}#review .cv-video-utils button{flex:1 1 140px;min-height:44px}#review .cv-playback-controls button{flex:1 1 95px;font-size:12px}}
+</style><style>
+#shotChartCard .shot-result-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+#shotChartCard .shot-result-picker button{padding:12px 8px;min-height:52px;font-size:clamp(14px,2vw,18px);font-weight:850;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center;gap:7px;border:2px solid transparent;border-radius:9px;color:white}
+#shotChartCard .shot-result-picker button span{font-size:25px;line-height:1}
+#shotChartCard #shotMade{background:#144c3b;border-color:#3cae82}
+#shotChartCard #shotMissed{background:#601f2d;border-color:#e07683}
+#shotChartCard #shotMade[aria-pressed=true]{background:#128457;border-color:#bdf6d9;box-shadow:0 0 0 2px #128457}
+#shotChartCard #shotMissed[aria-pressed=true]{background:#b52c42;border-color:#ffd4d8;box-shadow:0 0 0 2px #b52c42}
+#shotChartCard .shot-court{touch-action:none;user-select:none;cursor:crosshair}
+#shotChartCard .cv-shot-glyph{fill:none;stroke:white;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#shotChartCard #shotCursor,#shotChartCard #shotMarkers{pointer-events:none}
+#shotChartCard .shot-legend{font-size:13px;font-weight:700}
+#shotChartCard .shot-legend-make{color:#69dfaa}
+#shotChartCard .shot-legend-miss{color:#ff8c9d}
+#shotChartCard #saveShot{font-size:16px;min-height:52px}
+#shotChartCard #shotClearDraft[hidden]{display:none!important}
+#shotChartCard #shotStatus{min-height:48px;padding:10px;font-size:13px}
+</style><style>
+#shotChartCard .cv-shot-halves{display:flex;gap:8px;margin:10px 0}
+#shotChartCard .cv-shot-halves button{flex:1;min-width:0;min-height:57px;padding:8px 5px;background:#192739;border:2px solid #40536b;color:#f2f5f9;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px}
+#shotChartCard .cv-shot-halves button[aria-pressed=true]{background:#f2c44e;border-color:#f2c44e;color:#101722}
+#shotChartCard .cv-shot-halves button small{font-size:11px;color:inherit;font-weight:700;white-space:normal}
+#shotChartCard .cv-shot-halves button[hidden]{display:none!important}
+#shotChartCard .cv-shot-log-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+#shotChartCard .cv-shot-log-actions button{min-height:40px}
+#shotChartCard .shot-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+</style><style>
+#shotChartCard .cv-shot-quick-actions{display:flex;gap:7px;margin-top:8px}
+#shotChartCard .cv-shot-quick-actions button{min-height:43px;font-size:12px;flex:1;padding:8px}
+#shotChartCard #saveShot{width:100%;margin-top:8px}
+#shotChartCard #saveShot[hidden]{display:none!important}
+#shotChartCard #shotStatus{margin-top:6px;min-height:55px}
+#shotChartCard .cv-shot-detail-hint{margin:0 0 4px;font-size:12px}
+</style><style>
+/* V56: independent film and review-tool scroll panes in the two-column workspace. */
+@media (min-width:881px) and (min-height:420px), (min-width:760px) and (max-width:880px) and (orientation:landscape) and (min-height:480px){
+ body:has(#review:not(.hidden)){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;padding-bottom:12px}
+ body:has(#review:not(.hidden))>header,body:has(#review:not(.hidden))>nav{flex:none}
+ body:has(#review:not(.hidden))>.footer{display:none}
+ #review:not(.hidden){flex:1;min-height:0;min-width:0}
+ #review .review-layout{height:100%;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}
+ #review #reviewVideoCard,#review .review-tools{position:relative;top:auto;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#506680 #111b2a;scroll-padding-block:8px;margin:0}
+ #review .review-tools{padding-right:4px;scroll-padding-top:56px}
+ #review .review-tools>.card{margin:0 0 12px}
+ #review .review-tools .cv-review-tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 8px;margin:0}
+ #review #filmReportPanel{margin:0 0 0!important}
+ #review #clipReviewCard,#review #shotChartCard,#review #statReviewCard,#review #filmReportPanel{scroll-margin-top:0}
+ #review #driveVideoFrame:not(:fullscreen){max-height:clamp(165px,calc(100dvh - 335px),550px)}
+ #review .cv-back-film{display:inline-block}
+}
+@media (max-width:759px),(max-height:419px){#review #reviewVideoCard{position:static}}
+</style><style>
+/* V58: film-first review. Keep the navigation, but reclaim the large masthead. */
+#review #reviewVideoCard .cv-film-heading h2{min-width:0;flex:1;font-size:18px;line-height:1.05;margin:0!important}
+#review #reviewVideoCard .cv-film-heading #cvNewGame{flex:none;min-height:34px;font-size:11px;padding:7px 9px;white-space:nowrap}
+#review #reviewVideoCard .cv-film-heading .field{min-width:120px;max-width:210px}
+#review #reviewVideoCard .cv-film-heading .field input{font-size:14px;padding:6px 8px;min-height:34px}
+#review #reviewVideoCard .cv-film-heading .field label{font-size:10px}
+#review #reviewVideoCard .cv-film-heading{margin:0 0 5px;align-items:center;gap:8px}
+@media(min-width:881px) and (min-height:420px), (min-width:760px) and (max-width:880px) and (orientation:landscape) and (min-height:480px){
+ body:has(#review:not(.hidden)){max-width:none;padding:7px 12px 8px}
+ body:has(#review:not(.hidden))>header{margin:0 0 3px;padding:0 0 5px;gap:9px;min-height:0}
+ body:has(#review:not(.hidden))>header .mark{width:36px;height:36px;font-size:27px;letter-spacing:-3px}
+ body:has(#review:not(.hidden))>header .brand{font-size:20px;line-height:1;letter-spacing:1.4px}
+ body:has(#review:not(.hidden))>header .sub{font-size:9px;line-height:1.05;margin:3px 0 0;letter-spacing:1px}
+ body:has(#review:not(.hidden))>header .sub:last-child{display:none}
+ body:has(#review:not(.hidden))>nav{margin:4px 0 8px;padding:3px;gap:4px;flex-wrap:nowrap}
+ body:has(#review:not(.hidden))>nav button{min-width:0;min-height:32px;padding:6px 4px;font-size:10px;letter-spacing:.5px}
+ #review .review-layout{grid-template-columns:minmax(0,2.28fr) minmax(310px,1fr);gap:10px}
+ #review #reviewVideoCard{padding:9px 10px}
+ #review .review-tools .cv-review-tabs{padding:2px 0 5px}
+ #review .review-tools>.card{padding:10px}
+ #review #reviewVideoCard .review-half-buttons{margin:3px 0 4px}
+ #review #reviewVideoCard .review-half-buttons button{min-height:32px;font-size:11px;padding:5px 8px}
+}
+@media(max-width:880px){#review #reviewVideoCard .cv-film-heading{display:flex;flex-wrap:wrap}#review #reviewVideoCard .cv-film-heading h2{flex:1 1 190px}#review #reviewVideoCard .cv-film-heading>.field{flex:1 1 130px;max-width:210px}}
+@media(max-width:580px){#review #reviewVideoCard .cv-film-heading h2{flex-basis:100%}#review #reviewVideoCard .cv-film-heading>.field{max-width:none}}
+</style></head>
+<body><div role="status" style="background:#f5d367;color:#172238;padding:9px 14px;text-align:center;font:700 14px system-ui">V60.1 TEST PREVIEW · Separate test data · Live game records unchanged</div><script>const cvPreviewStorage=Object.freeze({getItem:k=>localStorage.getItem("cv_v601_preview:"+k),setItem:(k,v)=>localStorage.setItem("cv_v601_preview:"+k,v),removeItem:k=>localStorage.removeItem("cv_v601_preview:"+k)});</script>
+<header><div class="mark" aria-label="Mukwonago M">M</div><div><div class="brand">COACH'S VISION</div><div class="sub">MUKWONAGO · JR INDIANS BLUE</div><div class="sub" style="color:var(--gold);letter-spacing:1.4px;margin-top:3px">BASKETBALL OPERATIONS</div></div></header>
+<nav><button class="tab active" data-tab="home">HOME</button><button class="tab" data-tab="game">ROTATION</button><button class="tab" data-tab="stats">TEAM STATS</button><button class="tab" data-tab="insights">GAME INSIGHTS</button><button class="tab" data-tab="roster">ROSTER</button><button class="tab" data-tab="review">GAME REVIEW</button><button class="tab" data-tab="playbook">PLAYBOOK</button></nav>
+<section id="home"><div class="card" style="background:linear-gradient(135deg,#10264a,#141c29 72%);border-color:#355274"><div class="eyebrow">MUKWONAGO · GAME DAY</div><h1 style="font-size:28px;line-height:1.05;margin:8px 0">THREE GAMES. ONE FOCUS.</h1><p class="hint">A smarter sideline. One home for rotations, player development, film, and team performance. Good luck tomorrow, Jr Indians Blue.</p><div class="row" style="gap:7px;margin:10px 0 14px"><span class="tag">GAME 1</span><span class="tag">GAME 2</span><span class="tag">GAME 3</span></div><div class="row"><div><div class="eyebrow">TEAM</div><div style="font-size:19px;font-weight:900">JR INDIANS BLUE</div></div><div><div class="eyebrow">ROSTER</div><div style="font-size:19px;font-weight:900">9 PLAYERS</div></div></div></div><div class="dashboard"><button class="dashcard" data-go="game"><span class="dashicon">⏱</span><strong>ROTATION TRACKER</strong><small>Game clock, substitutions and playing time</small><span class="dashlink">OPEN WORKSPACE →</span></button><button class="dashcard" data-go="stats"><span class="dashicon">▥</span><strong>TEAM STATS</strong><small>GameChanger imports and player performance</small><span class="dashlink">VIEW STATS →</span></button><button class="dashcard" data-go="roster"><span class="dashicon">♟</span><strong>ROSTER</strong><small>Players, jersey numbers and minute targets</small><span class="dashlink">MANAGE ROSTER →</span></button><button class="dashcard mutedcard" data-go="review"><span class="dashicon">▶</span><strong>GAME REVIEW</strong><small>Video review and timestamped coaching notes</small><span class="dashlink">OPEN WORKSPACE →</span></button><button class="dashcard mutedcard" data-go="playbook"><span class="dashicon">▤</span><strong>PLAYBOOK</strong><small>Draw plays, save diagrams and share practice videos</small><span class="dashlink">OPEN WORKSPACE →</span></button></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button data-go="cloud">☁ TEAM CLOUD · COACH SIGN-IN</button></div><div class="card"><div class="eyebrow">NEXT PRIORITY</div><h2 style="margin-top:6px">GAMECHANGER STATS</h2><p class="hint">Current season snapshot is loaded and ready for game day. After tomorrow’s three games, export the new GameChanger season stats and we’ll update the team snapshot.</p><button class="gold" data-go="stats">OPEN TEAM STATS</button></div></section><section id="game" class="hidden">
+<div class="rotation-subnav" aria-label="Rotation workspace"><button type="button" id="rotationLiveTab" class="gold" aria-pressed="true">LIVE ROTATION</button><button type="button" id="rotationRecapTab" aria-pressed="false">GAME DAY RECAP</button></div>
+<div id="rotationLivePanel"><div class="layout">
+<div class="card">
+<div class="clockmeta" id="halfLabel">FIRST HALF · 18 MINUTES</div><div class="clock" id="clock">18:00</div>
+<div class="actions"><button class="primary" id="startPause">START CLOCK</button><button id="nextHalf" disabled>2ND HALF</button><button id="reset">RESET</button></div><div id="clockTools"><button id="editClock" type="button" aria-expanded="false" aria-controls="clockEditPanel">EDIT CLOCK</button><div class="ot-controls"><div class="field"><label for="overtimeMinutes">OT MINUTES</label><input id="overtimeMinutes" type="number" min="0.5" max="30" step="0.5" value="3" inputmode="decimal"></div><button id="nextOvertime" type="button" disabled>OVERTIME</button></div></div><div id="clockEditPanel" hidden><div class="eyebrow">CORRECT REMAINING CLOCK</div><p class="hint" id="clockEditHelp">Enter the scoreboard time. Credit missed time only if the current five played the entire missed stretch.</p><div class="clock-entry"><div class="field"><label for="clockEditMinutes">MINUTES LEFT</label><input id="clockEditMinutes" type="number" min="0" max="60" step="1" inputmode="numeric"></div><div class="field"><label for="clockEditSeconds">SECONDS LEFT</label><input id="clockEditSeconds" type="number" min="0" max="59" step="1" inputmode="numeric"></div></div><div class="actions"><button type="button" id="applyClockOnly">SET CLOCK ONLY</button><button type="button" class="gold" id="applyClockCredit">CREDIT CURRENT FIVE</button><button type="button" id="cancelClockEdit">CANCEL</button></div></div><p id="clockEditStatus" class="hint" role="status" aria-live="polite"></p><div class="field" style="margin-top:12px;padding:10px 12px;border:1px solid #3b506a;border-radius:12px;background:#0d1725"><label for="finishGameSlider" style="display:block;color:var(--gold);font-weight:900;margin-bottom:6px">FINISH GAME · SLIDE TO SAVE</label><input id="finishGameSlider" type="range" min="0" max="100" value="0" step="1" aria-describedby="finishGameStatus"><div class="hint" id="finishGameStatus" role="status" aria-live="polite">Slide all the way right to finish, save, and reset for the next game.</div></div><div class="actions" style="margin-top:8px"><button id="undoSub" disabled>UNDO LAST SUBSTITUTION</button><button id="wakeToggle">KEEP SCREEN AWAKE: OFF</button></div><div class="status" id="status">Paused · choose your five.</div><div class="status" id="wakeStatus">Screen wake lock is off.</div>
+<div class="row" style="margin-top:14px"><div class="field"><label>MINUTES PER HALF</label><input id="halfLength" type="number" min="1" max="60" value="18"></div><div class="field"><label>GAME</label><input id="gameName" maxlength="40" placeholder="e.g. vs. Eagles"></div><div class="field"><label>GAME DATE</label><input id="gameDate" type="date"></div></div>
+</div>
+<div class="card"><h2>ON THE FLOOR <span class="tag" id="floorCount">0 / 5</span></h2><p class="hint">Running clock: make substitutions without stopping time. In the final 2:00 of the second half, the clock pauses automatically when you begin a substitution.</p><div id="rotationNudge" data-level="none"><span class="nudge-title" id="nudgeHeading">ROTATION NUDGE</span><span id="nudgeNames">Tracking bench time and minute targets.</span></div><div id="nudgeAnnouncement" role="status" aria-live="polite"></div><div class="players" id="players"></div><details id="rotationNudgeSettings"><summary>NUDGE SETTINGS</summary><div class="nudge-settings-row"><div class="field"><label for="benchNudgeLimit">BENCH ALERT (MIN)</label><input id="benchNudgeLimit" type="number" min="1" max="15" step="0.5" value="5" inputmode="decimal"></div><div class="field"><label for="paceNudgeLimit">BEHIND TARGET (MIN)</label><input id="paceNudgeLimit" type="number" min="0.5" max="10" step="0.5" value="2" inputmode="decimal"></div></div><label class="nudge-toggle"><input id="nudgeEnabled" type="checkbox" checked> Show rotation nudges</label><p class="hint">Amber bench warning starts one minute before the red alert (4 / 5 minutes by default). Minute-target alerts are separate. Bench time counts only during recorded game time. Targets are paced across regulation; alerts do not pause the clock or change the lineup.</p></details><div class="eyebrow" style="margin-top:14px">ON-COURT FOULS</div><div class="player-stat-grid" id="playerStatControls" aria-label="On-court player fouls"></div></div>
+</div>
+<div class="card"><h2>ROTATION &amp; LINEUP NOTES</h2><details id="optionalScore"><summary>OPTIONAL LIVE TEAM SCORES / LINEUP +/−</summary><p class="hint">Leave this closed if GameChanger is tracking scores. Optional team score changes are assigned to the lineup on the floor.</p><div class="statsgrid"><div class="statbox"><small>OUR SCORE</small><strong id="ourScore">0</strong><div class="actions"><button id="our1" class="gold">+1</button><button id="our2" class="gold">+2</button><button id="our3" class="gold">+3</button><button id="ourMinus">−1</button></div></div><div class="statbox"><small>OPPONENT SCORE</small><strong id="oppScore">0</strong><div class="actions"><button id="opp1">+1</button><button id="opp2">+2</button><button id="opp3">+3</button><button id="oppMinus">−1</button></div></div><div class="statbox"><small>LINEUP +/-</small><strong id="lineupDiff">0</strong><span>Current stint</span></div><div class="statbox"><small>SUBSTITUTIONS</small><strong id="subCount">0</strong><span>This game</span></div></div></details><div class="field" style="margin-top:12px"><label>COACHING OBSERVATION</label><select id="rotationNote"><option value="">Choose an observation…</option><option>Good ball movement</option><option>Strong defensive pressure</option><option>Won the rebound battle</option><option>Created quality shots</option><option>Turnovers hurt us</option><option>Defensive breakdowns</option><option>Struggled to rebound</option><option>Offense became stagnant</option><option>Great energy / hustle</option><option>Other observation</option></select><button id="saveRotationNote" class="gold" style="margin-top:8px;width:100%">SAVE LINEUP NOTE</button></div><div id="rotationReport" style="margin-top:12px"></div></div><div class="card"><h2>LIVE PLAYING TIME</h2><p class="hint">Minutes update while the clock runs. Minutes update live. Save each game to this device with one tap; you can review the archive after the games. Targets scale automatically when you change half length.</p><div id="liveTotals"></div></div><div id="summary" class="card"><h2>GAME MINUTES</h2><p class="hint" id="summaryMeta">Current game · actual time on court</p><div id="summaryTable"></div><div class="actions" style="margin-top:12px"><button class="gold" id="saveGame">SAVE GAME TO ARCHIVE</button><button id="exportCsv">EXPORT CSV</button></div><p class="hint" id="saveGameStatus">Saved games stay on this device in this browser.</p></div></div><div id="rotationRecapPanel" hidden><div class="card"><div class="eyebrow">ROTATION · SAVED GAMES</div><h2>GAME DAY RECAP</h2><p class="hint">Compare actual minutes for each saved game, total playing time, and average minutes per appearance. The live clock is unaffected.</p><div class="row"><div class="field"><label>SUMMARY DATE</label><input id="summaryDate" type="date"></div><button class="gold" id="compileDay">COMPILE DAY</button><button id="exportDay">EXPORT CSV</button><button id="printDay">PRINT / SAVE PDF</button></div><div id="dailySummary" style="margin-top:12px"></div></div><div class="card"><h2>ROTATION ARCHIVE BACKUP</h2><p class="hint">Back up all saved game minutes and rotation logs as a JSON file. Upload it to your designated private Google Drive folder, or import a backup here on another device. Import adds missing games without replacing existing saved games.</p><div class="actions"><button id="backupRotation" class="gold">DOWNLOAD ARCHIVE BACKUP</button><button id="importRotation">IMPORT BACKUP</button><input type="file" id="rotationBackupFile" accept=".json,application/json" hidden></div><div id="rotationBackupStatus" class="hint" aria-live="polite"></div></div><details class="card"><summary style="cursor:pointer;font-weight:800;color:var(--gold)">ALL SAVED GAMES</summary><div id="gameArchive"></div></details></div>
+</section>
+<section id="stats" class="hidden"><div class="card"><div class="eyebrow">JR INDIANS BLUE · WINTER 2026–27</div><h2 style="margin-top:6px">TEAM SEASON SNAPSHOT</h2><p class="hint">GameChanger season totals · 10 games recorded · current imported snapshot</p><div class="statsgrid"><div class="statbox"><small>POINTS</small><strong>349</strong><span>34.9 per game</span></div><div class="statbox"><small>REBOUNDS</small><strong>216</strong><span>21.6 per game</span></div><div class="statbox"><small>STEALS</small><strong>84</strong><span>8.4 per game</span></div><div class="statbox"><small>ASSISTS</small><strong>38</strong><span>3.8 per game</span></div></div><div class="statsgrid" style="margin-top:9px"><div class="statbox"><small>FIELD GOALS</small><strong>43.2%</strong><span>134 / 310</span></div><div class="statbox"><small>3-POINTERS</small><strong>37.9%</strong><span>36 / 95</span></div><div class="statbox"><small>FREE THROWS</small><strong>47.7%</strong><span>42 / 88</span></div><div class="statbox"><small>TURNOVERS</small><strong>13</strong><span>1.3 per game</span></div></div></div><div class="card"><div class="eyebrow">PLAYER LEADERBOARD</div><h2 style="margin-top:6px">SEASON PERFORMANCE</h2><div style="overflow-x:auto"><table><thead><tr><th>PLAYER</th><th>GP</th><th>GS</th><th>PTS</th><th>PPG</th><th>PF</th><th>FG</th><th>3PT</th><th>FT</th><th>REB</th><th>ORB</th><th>DRB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG%</th><th>3PT%</th><th>FT%</th></tr></thead><tbody id="seasonPlayerRows"></tbody></table></div><p class="hint">Season totals, not individual game logs. Three team points remain unassigned in the source export and are included in the team total, not credited to a player.</p></div><div class="card"><div class="eyebrow">PLAYER DEVELOPMENT</div><h2 style="margin-top:6px">PLAYER IMPACT + MINUTES</h2><p class="hint">PLAYER IMPACT · GameChanger production paired with Coach's Vision minutes. Minutes stay front and center; per-20 rates show what each player contributed relative to time on court. Import the latest GameChanger season CSV after updating the saved game minutes.</p><div style="overflow-x:auto"><table><thead><tr><th>PLAYER</th><th>MINUTES</th><th>GAMES TRACKED</th><th>MIN/GAME</th><th>PTS/20</th><th>REB/20</th><th>AST/20</th><th>STL/20</th><th>BLK/20</th><th>TO/20</th><th>FG%</th><th>3P%</th><th>FT%</th><th>eFG%</th><th>TS%</th><th>MIN SHARE</th><th>PTS</th><th>REB</th><th>ORB</th><th>DRB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>PF</th></tr></thead><tbody id="productionRows"></tbody></table></div><p class="hint" id="productionStatus">Production uses the loaded season snapshot. Import a newer GameChanger season CSV to refresh it.</p><div class="card" style="background:#0d1725;border-color:#42536b;margin-top:14px"><div class="eyebrow">COACHING DECISION SUPPORT</div><h2 style="margin-top:5px">HUSTLE / OPPORTUNITY IMPACT</h2><p class="hint">Impact Index compares weighted box-score production per 20 minutes with the team average (100 = team average). Assists receive equal weight to points, recognizing players who create scoring chances for teammates. Minutes remain the anchor. Scores are provisional until tracked games cover the imported games played.</p><div style="overflow-x:auto"><table><thead><tr><th>PLAYER</th><th>ACTUAL MIN</th><th>GAMES</th><th>IMPACT %</th><th>LINEUP +/- /20</th><th>STINT MIN</th><th>PTS/20</th><th>REB/20</th><th>AST/20</th><th>STL/20</th><th>BLK/20</th><th>TO/20</th><th>STATUS</th></tr></thead><tbody id="impactRows"></tbody></table></div><p class="hint" id="impactStatus">Import GameChanger stats and save game minutes to calculate this report.</p></div><div class="row"><button class="gold" id="importStatsButton">IMPORT GAMECHANGER CSV</button><button id="exportProduction">EXPORT PLAYER IMPACT CSV</button></div></div><div class="card"><div class="eyebrow">CURRENT IMPORT</div><h2 style="margin-top:6px">GAMECHANGER SEASON SNAPSHOT LOADED</h2><p class="hint">Source: Mukwonago (5th) Winter 2026–2027 Stats.csv · 10 games. All coaches can view these numbers immediately—no one else needs to upload the file. We'll replace this snapshot after the next GameChanger export is available.</p><div class="notice">Last loaded snapshot: Winter 2026–27 · Team totals reconcile to 349 points, including 3 unassigned points, and 216 rebounds.</div><input id="statsFile" type="file" accept=".csv,text/csv" style="display:none"><div id="statsStatus" class="hint"></div><div id="statsPreview" style="overflow-x:auto"></div><div id="statsValidation" class="notice"></div></div></section><section id="insights" class="hidden">
+<div class="card"><div class="eyebrow">GAME 1 · DECEMBER 19, 2026</div><h2 style="margin-top:6px">KIMBERLY GAME INSIGHTS</h2><p class="hint">GameChanger box score · Mukwonago (5th) won 33–22.</p><div class="statsgrid"><div class="statbox"><small>FINAL SCORE</small><strong>33–22</strong><span>Win by 11</span></div><div class="statbox"><small>SECOND HALF</small><strong>12–4</strong><span>Won the half by 8</span></div><div class="statbox"><small>TURNOVERS</small><strong>3</strong><span>Kimberly had 7</span></div><div class="statbox"><small>STEALS</small><strong>7</strong><span>Team total</span></div></div></div>
+<div class="card"><h2>PLAYER MINUTES + PRODUCTION</h2><p class="hint">Box-score production is loaded below. Minutes will appear when the matching Game 1 rotation is saved in Coach’s Vision; they are not included in the GameChanger screenshot.</p><div id="kimberlyMinutesStatus" class="notice">Minutes not matched yet. Save the Kimberly rotation game in the Rotation tab to connect playing time.</div><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>PLAYER</th><th>MIN</th><th>PTS</th><th>FG</th><th>3PT</th><th>FT</th><th>REB</th><th>AST</th><th>STL</th><th>TO</th><th>+/-</th></tr></thead><tbody id="kimberlyPlayerRows"></tbody></table></div></div>
+<div class="card"><h2>COACHING TAKEAWAYS</h2><div class="notice"><strong>Scoring leader:</strong> T. Bolden scored 21 points and added 5 steals.</div><div class="notice"><strong>Defensive impact:</strong> 7 team steals and only 3 turnovers.</div><div class="notice"><strong>Rebounding:</strong> M. Ryerson led with 5; J. Markee and P. Knurr had 4 each.</div><div class="notice"><strong>Next opportunity:</strong> Build more assisted baskets — the team recorded 2 assists.</div><p class="hint">Use this page as the game-by-game review. Add the next GameChanger box score after each game to build the day’s comparison.</p></div>
+</section>
+<section id="roster" class="hidden">
+<div class="card"><h2>EDIT YOUR ROSTER</h2><p class="hint">Change names, jersey numbers, positions and target minutes. Changes save on this device automatically.</p>
+<div class="row"><div class="field"><label>MINUTES PER HALF</label><input id="rosterHalf" type="number" min="1" max="60" value="18"></div><div class="field"><label>REGULATION GAME LENGTH</label><input id="regulationGameLength" value="36 minutes (18 × 2)" disabled></div></div>
+<div class="editgrid" style="font-weight:900"><label>PLAYER</label><label>NUMBER</label><label>POSITION</label><label>TARGET*</label></div><div id="rosterEditor"></div>
+<p class="hint">*Targets are based on a 40-minute game and scale proportionally to the selected game length. Targets are guides, not limits.</p><div class="actions"><button class="gold" id="saveRoster">SAVE ROSTER</button><button id="restoreRoster">RESTORE DEFAULTS</button></div>
+</div>
+</section>
+<section id="review" class="hidden"><div class="review-layout"><div class="card" id="reviewVideoCard" tabindex="0" role="region" aria-label="Game film and playback controls"><div class="cv-review-top"><div class="eyebrow">GAME FILM</div><button type="button" id="cvNewGame">＋ NEW GAME</button></div><div class="cv-film-heading"><h2 id="reviewFilmHeading" style="margin:6px 0 10px">Game review</h2><div class="field" style="margin:0"><label for="reviewCoach">COACH NAME</label><input id="reviewCoach" maxlength="80" placeholder="Your name"></div></div> <div class="actions review-half-buttons" id="cvHalfChooser"><button type="button" class="gold" id="firstHalfFilm">▶ FIRST HALF</button><button type="button" id="secondHalfFilm">▶ SECOND HALF</button></div><input id="reviewFileName" type="hidden" value="First half"><input id="reviewDriveUrl" type="hidden" value="https://drive.google.com/file/d/1Sx6AllVIizeXcNH4ZBhoQ2gImXDckdZb/view?usp=drive_link"><div id="driveVideoFrame" style="margin-top:10px;display:none;position:relative;width:100%;aspect-ratio:16/9;background:#05080d;border-radius:12px;overflow:hidden"><iframe id="drivePlayer" title="Google Drive game footage" src="" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe><video id="localReviewVideo" controls playsinline preload="metadata" style="display:none;position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div><div class="cv-video-utils"><span id="cvSourceLabel" aria-live="polite">Google Drive playback</span><button type="button" id="nativePausePlay" hidden>▶ PLAY</button><button type="button" id="reviewFullscreen">⛶ FULL SCREEN</button><button type="button" id="openDriveVideo">VIEW / DOWNLOAD ORIGINAL ↗</button></div><div id="cvManualTime" class="row cv-time-row"><div class="field"><label for="reviewVideoTime">VIDEO TIME</label><input id="reviewVideoTime" inputmode="numeric" placeholder="MM:SS" maxlength="12"></div><p class="hint">Pause the Drive video, enter its displayed time, then choose a review action.</p></div><div class="cv-playback-controls"><button type="button" id="jumpReviewNote" class="gold">＋ MARK CLIP / NOTE</button><button type="button" id="jumpReviewShot">＋ MARK SHOT</button><button type="button" id="jumpReviewStat">＋ MARK STAT</button></div><div id="cvCaptureStatus" class="hint" aria-live="polite"></div><div id="cvTimelineArea" style="margin-top:12px"><div class="eyebrow">CLIP &amp; SHOT MARKERS</div><div id="cvMarkerList" class="cv-marker-list" aria-live="polite"><span class="hint">Saved markers appear here.</span></div></div><div class="actions" style="margin-top:10px"><button type="button" class="gold" id="jumpReviewDone">FINISH &amp; SHARE REPORT</button></div><details class="cv-player-options"><summary>Video not playing? Playback options</summary><div id="driveVideoStatus" class="notice" aria-live="polite" style="margin-top:10px">The selected video loads automatically when you open Game Review.</div><div class="actions" style="margin-top:10px"><button type="button" id="loadDriveVideo">↻ RETRY DRIVE PLAYER</button><button type="button" id="chooseLocalVideo">USE A DOWNLOADED VIDEO</button><button type="button" id="returnDriveVideo" hidden>RETURN TO DRIVE PLAYER</button><input type="file" id="localVideoFile" accept="video/*,.mp4,.mov,.m4v,.webm" hidden></div><p class="hint" style="margin:8px 0 0">Optional local video mode uses a file on this device, no upload, and supports one-touch pause, automatic timestamp capture and marker seeking. Select the matching footage.</p></details></div><div class="review-tools" tabindex="0" role="region" aria-label="Review tools and report"><div class="cv-review-tabs" aria-label="Film review tools"><button type="button" id="cvTabClip" class="gold">NOTES</button><button type="button" id="cvTabShot">SHOT CHART</button><button type="button" id="cvTabStat">STATS</button><button type="button" id="cvTabAi">AI REVIEW</button></div><div class="card" id="clipReviewCard"><div class="eyebrow">CLIP LIBRARY</div><h2 style="margin-top:6px">SAVE A GAME MOMENT</h2><p class="hint">Build a clear timeline of teaching moments. Notes are attached to the selected video, so switching files shows that file's notes. Saved on this device for now.</p><div id="activeReviewFile" class="notice" style="margin-bottom:12px">Reviewing: Jr Indians Blue · Game Video</div><div class="row"><div class="field" style="max-width:150px"><label>VIDEO TIME</label><input id="clipTime" type="text" inputmode="numeric" placeholder="MM:SS" value=""></div><div class="field"><label>MOMENT TYPE</label><select id="clipType"><option>Offense</option><option>Team playmaking</option><option>Extra pass / advantage created</option><option>Defense</option><option>Defensive stop</option><option>Rebounding</option><option>Hustle / effort</option><option>Winning play</option><option>Transition</option><option>Substitution</option><option>Player development</option><option>Other</option></select></div></div><div class="field"><label for="clipPlayer">PLAYER (OPTIONAL)</label><select id="clipPlayer"><option value="">Team / not identified</option></select></div><div class="field"><label>COACHING NOTE</label><textarea id="clipNote" rows="3" placeholder="What happened? What should we reinforce or work on?"></textarea></div><div class="actions" style="margin-top:10px"><button class="gold" id="saveClipNote">SAVE CLIP NOTE</button><button type="button" class="cv-back-film" id="clipBackFilm">↑ BACK TO FILM</button></div><div id="clipStatus" class="notice" style="margin-top:12px">No clip notes saved yet.</div><div id="clipList" style="margin-top:12px"></div></div><div class="card cv-tool-hidden" id="shotChartCard"><div class="eyebrow">TEAM SHOT CHART</div><h2 style="margin-top:6px">LOG SHOT LOCATION</h2><div class="cv-shot-halves" role="group" aria-label="Shot chart half"><button type="button" id="shotHalf1" aria-pressed="true"><strong>1ST HALF</strong><small id="shotHalf1Total">0 pts</small></button><button type="button" id="shotHalf2" aria-pressed="false"><strong>2ND HALF</strong><small id="shotHalf2Total">0 pts</small></button><button type="button" id="shotHalf3" aria-pressed="false"><strong>OT</strong><small id="shotHalf3Total">0 pts</small></button><button type="button" id="shotHalf0" aria-pressed="false" hidden><strong>UNASSIGNED</strong><small id="shotHalf0Total">0 shots</small></button></div><p id="shotHalfHint" class="hint" aria-live="polite">Choose the game half before logging shots.</p><div class="shot-entry-grid"><div class="shot-court-wrap"><div class="shot-result-picker" aria-label="Shot result"><button type="button" id="shotMade" aria-pressed="false"><span aria-hidden="true">✓</span> MADE</button><button type="button" id="shotMissed" aria-pressed="false"><span aria-hidden="true">×</span> MISSED</button></div><svg id="shotCourt" viewBox="0 0 500 470" role="img" aria-label="Interactive half court. Tap the location of a shot." class="shot-court"><rect x="8" y="8" width="484" height="454" rx="5" class="court-floor"/><path d="M8 8H492V462H8Z" class="court-line"/><path d="M190 8V205H310V8M190 205H310" class="court-line"/><path d="M190 205 A60 60 0 0 0 310 205" class="court-line"/><path d="M55 8V108 A205 205 0 0 0 445 108V8" class="court-line"/><path d="M55 8V108M445 8V108" class="court-line"/><circle cx="250" cy="45" r="15" class="court-line"/><path d="M225 45H275" class="court-line"/><path d="M190 205H310" class="court-line"/><circle cx="250" cy="205" r="60" class="court-line"/><text x="250" y="30" class="court-label" text-anchor="middle">BASKET</text><text x="250" y="250" class="court-label" text-anchor="middle">TAP SHOT LOCATION</text><g id="shotMarkers"></g><g id="shotCursor" class="shot-cursor" style="display:none"></g></svg><div class="shot-legend"><span class="shot-legend-make">✓ Made</span><span class="shot-legend-miss">× Missed</span></div><div id="shotStatus" class="notice" role="status" aria-live="polite">Choose Made or Missed, then tap the court to save each shot.</div><div class="cv-shot-quick-actions"><button type="button" id="shotUndo" disabled>UNDO LAST SHOT</button><button type="button" id="shotClearDraft" hidden>CLEAR SELECTION</button></div><button type="button" class="gold" id="saveShot" disabled hidden>RETRY SAVE SHOT</button></div><div class="shot-controls"><p class="hint cv-shot-detail-hint">Optional: enter the player, video time or note before marking a shot.</p><div class="field"><label>VIDEO TIME (OPTIONAL WITH DRIVE)</label><input id="shotTime" type="text" inputmode="numeric" placeholder="MM:SS" value=""></div><div class="field"><label for="shotPlayer">PLAYER (OPTIONAL)</label><select id="shotPlayer"><option value="">Not identified</option></select></div><div class="field"><label>OPTIONAL NOTE</label><input id="shotNote" type="text" maxlength="100" placeholder="e.g. extra pass, fast break"></div><button type="button" class="cv-back-film" id="shotBackFilm">↑ BACK TO FILM</button><button type="button" id="shotFreeThrow">LOG FREE THROW</button></div></div><div class="shot-summary" id="shotSummary"></div><div id="shotLog" style="margin-top:10px"></div></div><div class="card cv-tool-hidden" id="statReviewCard"><div class="eyebrow">FILM TAGS · BOX SCORE</div><details id="cvManualBoxSection" class="cv-manual-box" open><summary>Manual player stats (optional)</summary><p class="hint">Enter game totals for any player. Leave unknown stats blank; zero means no events. These are kept separate from film tags and included in your report.</p><div class="field"><label for="cvManualPlayer">PLAYER</label><select id="cvManualPlayer"><option value="">Choose a player</option></select></div><div class="cv-manual-fields" id="cvManualFields"></div><p class="hint" id="cvManualComputed"></p><div class="actions"><button class="gold" type="button" id="cvManualSave">SAVE PLAYER</button><button type="button" id="cvManualNext">SAVE &amp; NEXT</button><button type="button" id="cvManualClear">CLEAR PLAYER TOTALS</button></div><p id="cvManualStatus" class="notice" role="status">Choose a player to enter stats.</p><div id="cvManualTable" class="recap-scroll"></div><h3>Playing time &amp; impact</h3><p class="hint">Select the exact saved rotation game for this date, or enter minutes manually by player. The impact index compares a player's share of recorded production with their share of team minutes (100 = even).</p><div class="field"><label for="cvMinutesGame">SAVED ROTATION GAME</label><select id="cvMinutesGame"><option value="">Choose saved game</option></select></div><div class="actions"><button type="button" id="cvMinutesApply">USE SELECTED GAME'S MINUTES</button><button type="button" id="cvMinutesClear">CLEAR LINKED MINUTES</button></div><p class="hint" id="cvMinutesStatus" role="status"></p><label class="hint" style="display:block;margin:10px 0"><input type="checkbox" id="cvImpactFilm"> Use film-tagged production instead of manual stats (confirm all players and events have been tagged for the full game).</label><div id="cvImpactTable" class="recap-scroll"></div></details><h2>Log a basketball stat</h2><p class="hint">Choose a player, then tap an event. Shots and points come from the shot chart automatically, so they aren't counted twice.</p><div class="row"><div class="field"><label for="cvStatPlayer">PLAYER</label><select id="cvStatPlayer"><option value="">Select player</option></select></div><div class="field"><label for="cvStatTime">VIDEO TIME</label><input id="cvStatTime" inputmode="numeric" placeholder="MM:SS"></div></div><div class="cv-stat-buttons" id="cvStatButtons"></div><div class="actions" style="margin-top:8px"><button id="cvUndoStat" type="button">UNDO LAST STAT</button><button id="statBackFilm" type="button" class="cv-back-film">↑ BACK TO FILM</button></div><div id="cvStatStatus" class="notice" aria-live="polite" style="margin-top:8px">Choose a player to begin.</div><details style="margin-top:10px"><summary>Timestamped stat log</summary><div id="cvStatLog"></div></details><h2 style="margin-top:15px">Game box score · Film tags</h2><div id="cvStatBox" class="recap-scroll"></div><p class="hint">These are reviewed events, not necessarily the complete game. A zero means no events tagged.</p><details><summary>Compare official GameChanger statistics</summary><p class="hint">In GameChanger’s Stats section, filter to this single game, then export the CSV. Import it here to compare by jersey number. The official stats remain separate.</p><label style="display:block;margin:8px 0"><input id="cvGCConfirm" type="checkbox"> I confirm the CSV contains only this game.</label><div class="actions"><button type="button" id="cvGCImport">IMPORT GAMECHANGER CSV</button><input type="file" id="cvGCFile" accept=".csv,text/csv" hidden><button type="button" id="cvGCClear">CLEAR COMPARISON</button></div><div id="cvGCStatus" class="hint" aria-live="polite"></div></details><div class="actions" style="margin-top:10px"><button type="button" id="cvStatExport">EXPORT STAT CSV</button></div></div>
+<div class="card cv-tool-hidden" id="cvAiReviewCard"><div class="eyebrow">AI-ASSISTED FILM REVIEW</div><h2>Game analysis</h2><p class="hint">Bring in ChatGPT’s film observations, correct them and confirm what belongs in the coaching report. This tab does not watch the footage automatically.</p><div class="cv-ai-summary"><div class="field"><label for="cvAiSummary">GAME SUMMARY</label><textarea id="cvAiSummary" rows="6" maxlength="6000" placeholder="Paste game summary, strengths, areas to improve and practice priorities."></textarea></div><div class="actions"><button class="gold" id="cvAiApproveSummary" type="button">CONFIRM SUMMARY</button><button id="cvAiUnapproveSummary" type="button">MARK UNVERIFIED</button></div><p class="hint" id="cvAiSummaryStatus" aria-live="polite">No summary yet.</p></div>
+<details class="cv-ai-import"><summary>Import AI game analysis</summary><p class="hint">Copy the request and paste it into ChatGPT with accessible footage. Paste the returned JSON here. Imports must match this game's original Drive links.</p><div class="actions"><button type="button" id="cvAiCopyPrompt">COPY ANALYSIS REQUEST</button></div><div class="field"><label for="cvAiImportText">ANALYSIS JSON</label><textarea id="cvAiImportText" rows="5" placeholder="Paste the analysis JSON here"></textarea></div><button type="button" class="gold" id="cvAiImport">IMPORT FOR VERIFICATION</button></details>
+<div class="cv-ai-counts" id="cvAiCounts" aria-live="polite"></div><h3>Suggested player stats</h3><p class="hint">Review each suggestion, then copy only missing totals into the manual box score. Existing coach-entered totals always win. You can edit accepted totals in Stats.</p><div id="cvAiStats"></div><h3>Suggested moments</h3><div id="cvAiList"></div><div class="actions"><button type="button" id="cvAiAdd">+ ADD OBSERVATION</button><button id="aiBackFilm" type="button" class="cv-back-film">↑ BACK TO FILM</button></div><p id="cvAiStatus" class="notice" role="status">Only confirmed entries appear in the PDF. Changes save on this device.</p></div>
+<div class="card" id="filmReportPanel" style="margin-top:10px"><div class="eyebrow">FILM REVIEW REPORT</div><h2>Finish &amp; share with coaches</h2><div class="row"><div class="field"><label for="reviewGameDate">GAME DATE</label><input id="reviewGameDate" type="date"></div></div><div class="field"><label for="reviewGameTitle">GAME / OPPONENT</label><input id="reviewGameTitle" maxlength="120" placeholder="Jr Indians Blue vs. opponent"></div><div class="field"><label for="reviewOverview">GAME OVERVIEW (OPTIONAL)</label><textarea id="reviewOverview" maxlength="2000" rows="2" placeholder="Big takeaways, what went well, and practice priorities"></textarea></div><div id="reportTotals" class="notice" style="margin:10px 0" aria-live="polite"></div><div class="actions"><button type="button" class="gold" id="finishFilmReview">FINISH · SAVE PDF &amp; SHARE</button><button type="button" id="previewFilmReport">PREVIEW PDF</button></div><div id="reportStatus" class="notice" aria-live="polite" style="margin-top:10px"></div><details id="filmReportSettings" style="margin-top:14px"><summary style="cursor:pointer;color:var(--muted)">Game &amp; sharing settings</summary><p class="hint">For a new game, use New Game above. Change current film links or delivery settings only when needed.</p><div class="field"><label for="setupFilmFirst">GOOGLE DRIVE VIDEO LINK</label><input id="setupFilmFirst" type="url"></div><details class="cv-settings-nested"><summary>Optional: second half or smaller viewing copies</summary><div class="field"><label for="setupProxyFirst">1080P VIEWING COPY (OPTIONAL)</label><input id="setupProxyFirst" type="url" placeholder="Drive share link to same game/half"></div><div class="field"><label for="setupFilmSecond">SECOND HALF DRIVE LINK (OPTIONAL)</label><input id="setupFilmSecond" type="url"></div><div class="field"><label for="setupProxySecond">SECOND HALF VIEWING COPY (OPTIONAL)</label><input id="setupProxySecond" type="url"></div></details><details class="cv-settings-nested"><summary>Email recipients &amp; advanced Drive delivery</summary><div class="field"><label for="reportRecipients">COACH EMAILS (FOR EMAIL DRAFT)</label><input id="reportRecipients" type="text" placeholder="Comma-separated coaching staff addresses" autocomplete="off"><p class="hint">Optional private recipient list; included only in the shared coach invite link, not published in the site code.</p></div><div class="field"><label for="reportEndpoint">GOOGLE APPS SCRIPT WEB APP URL</label><input id="reportEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec"></div><div class="field"><label for="reportInviteKey">PRIVATE REPORT DELIVERY KEY</label><input id="reportInviteKey" type="password" autocomplete="off" placeholder="Key from the Drive delivery setup"></div></details><div class="actions"><button type="button" id="saveFilmSetup">SAVE SETTINGS</button><button type="button" id="copyCoachInvite">COPY COACH LINK</button></div><details class="cv-settings-nested" id="cvSeparateHalfLinks"><summary>Separate links for each half</summary><div class="actions"><button type="button" id="copyFirstReview">COPY FIRST HALF LINK</button><button type="button" id="copySecondReview">COPY SECOND HALF LINK</button></div></details><p class="hint" id="cvSetupStatus" role="status"></p><p class="hint"><a href="https://github.com/buddywil/rotationcoach/blob/main/drive-report-setup.md" target="_blank" rel="noopener">Drive delivery setup instructions</a></p></details></div></div></div></section><section id="playbook" class="hidden"><div class="card"><div class="eyebrow">TEAM PLAYBOOK</div><h2 style="margin-top:6px">PLAYS & PRACTICE VIDEOS</h2><p class="hint">Build a simple library of the team's main plays and share them with players.</p><div class="notice">Coming next: a simple dry-erase-style court for drawing player movement, plus links to practice videos and saved play descriptions.</div></div></section><section id="cloud" class="hidden"><div class="card"><h2>TEAM CLOUD CONNECTION</h2><p class="hint">Sign in to connect this device to the shared team workspace. Your game clock and roster continue working locally.</p><div id="cloudStatus" class="notice">Checking secure cloud connection…</div><div id="authPanel" style="margin-top:12px"><div class="row"><div class="field"><label>COACH EMAIL</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="coach@example.com"></div><div class="field"><label>PASSWORD</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div><div class="actions" style="margin-top:10px"><button class="primary" id="cloudSignIn">SIGN IN</button><button id="cloudSignUp">CREATE ACCOUNT</button></div></div><div id="signedInPanel" class="hidden" style="margin-top:12px"><p class="hint" id="cloudUser"></p><div class="field"><label>TEAM NAME</label><input id="cloudTeamName" value="Jr Indians Blue" maxlength="80"></div><div class="actions" style="margin-top:10px"><button class="gold" id="createCloudTeam">CREATE TEAM WORKSPACE</button><button id="cloudSignOut">SIGN OUT</button></div><div id="cloudTeams" class="hint" style="margin-top:12px"></div></div></div></section><div class="footer">COACH'S VISION · JR INDIANS BLUE · TEAM WORKSPACE</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- No live cloud configuration in isolated test preview. -->
+<script>
+const defaults=[
+{name:"TK",number:"4",position:"Point Guard / Shooting Guard",base:25},
+{name:"Jaxson",number:"24",position:"Center / Power Forward",base:25},
+{name:"Christian",number:"40",position:"Point Guard / Shooting Guard",base:22.8571428571},
+{name:"Mason",number:"35",position:"Point Guard / Shooting Guard",base:22.8571428571},
+{name:"Carter",number:"13",position:"Small Forward",base:22.8571428571},
+{name:"Weston",number:"23",position:"Point Guard / Shooting Guard",base:20.8571428571},
+{name:"Myles",number:"33",position:"Power Forward / Center",base:20.8571428571},
+{name:"Parker",number:"55",position:"Shooting Guard / Small Forward",base:19.8571428571},
+{name:"Brooks",number:"20",position:"Shooting Guard / Small Forward",base:19.8571428571}
+];
+const DEFAULT_HALF_MINUTES=18;
+const $=id=>document.getElementById(id);let gameDateLocked=false,gameDateManual=false,defaultHalfPending=false,roster=load("rc_roster",defaults),halfLen=DEFAULT_HALF_MINUTES,half=1,left=halfLen*60,running=false,last=null,active=new Set(roster.slice(0,5).map(p=>p.name)),played={},playerStats={},ticker=null,gameName="",gameSaved=false,undoSnapshot=null,undoNewSequence=true,wakeLock=null,keepAwake=false,rotationStints=[],rotationSubs=[],rotationNotes=[],ourScore=0,oppScore=0,currentStint=null,pendingOut=null,rotationUndoSnapshot=null,overtimePeriods=[],clockCorrections=[],overtimeMinutes=3,benchWait={},nudgeElapsed=0,nudgePrefs={enabled:true,benchMinutes:5,paceMinutes:2};
+function load(k,d){try{let v=cvPreviewStorage.getItem(k);return v?JSON.parse(v):structuredClone(d)}catch(e){return structuredClone(d)}}
+function save(k,v){try{cvPreviewStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+// Sync saved devices with the published Team M jersey numbers while preserving positions and targets.
+roster.forEach(p=>{const canonical=p.name==="Jaxon"?"Jaxson":p.name;const official=defaults.find(d=>d.name===canonical);if(official){p.name=official.name;p.number=official.number;const oldBase={TK:28,Jaxson:28,Christian:22,Mason:22,Carter:22,Weston:20,Myles:20,Parker:19,Brooks:19}[official.name];if(Number(p.base)===oldBase)p.base=official.base;}});
+// One-time correction for devices that retained earlier targets; round every initial target up to a whole minute.
+if(!load("rc_whole_minute_targets_migration",false)){roster.forEach(p=>{const official=defaults.find(d=>d.name===p.name);if(official)p.base=Math.ceil(official.base);});save("rc_whole_minute_targets_migration",true);}
+save("rc_roster",roster);
+function fmt(s){s=Math.ceil(Math.max(0,s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function initPlayed(){played=Object.fromEntries(roster.map(p=>[p.name,0]));benchWait=Object.fromEntries(roster.map(p=>[p.name,0]));nudgeElapsed=0}
+const gameArchiveKey="coachvision_saved_games_v1";
+function readGameArchive(){return load(gameArchiveKey,[])}
+function localDateKey(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return y+"-"+m+"-"+day}
+// Use the device local calendar date, never UTC. Once play starts, preserve the game date through save/reset.
+function gameHasRecordedActivity(){return running||gameDateLocked||gameSaved||half>1||left!==halfLen*60||nudgeElapsed>0||Object.values(played).some(v=>Number(v)>0)||clockCorrections.length>0||ourScore>0||oppScore>0||Object.values(playerStats).some(p=>Number(p?.points)>0||Number(p?.fouls)>0)||rotationNotes.length>0;}
+function refreshAutomaticGameDate(){if(gameDateManual||gameHasRecordedActivity())return false;const field=$("gameDate"),today=localDateKey();if(field.value===today)return false;const previous=field.value;field.value=today;if($("summaryDate").value===previous)$("summaryDate").value=today;persist();return true;}
+function resetAutomaticGameDate(){gameDateLocked=false;gameDateManual=false;$("gameDate").value=localDateKey();$("summaryDate").value=$("gameDate").value;}
+function selectedSummaryDate(){return $("summaryDate")?.value||$("gameDate")?.value||localDateKey()}
+function playerSeconds(p){return Number.isFinite(p?.seconds)?Math.max(0,Math.round(p.seconds)):Math.max(0,Math.round((Number(p?.minutes)||0)*60))}
+function archivePlayerKey(p){return String(p.number||"")+"|"+String(p.name||"").replace(/^Jaxon$/i,"Jaxson")}
+function compileDailySummary(){
+ const key=selectedSummaryDate(),games=readGameArchive().filter(g=>g.dateKey===key).slice().reverse(),totals={};let totalSeconds=0;
+ games.forEach(g=>{(g.players||[]).forEach(p=>{const id=archivePlayerKey(p),s=playerSeconds(p);if(!totals[id])totals[id]={name:p.name,number:p.number,seconds:0,minutes:0,appearances:0};totals[id].seconds+=s;totals[id].minutes=totals[id].seconds/60;totals[id].appearances+=s>0?1:0;totalSeconds+=s})});
+ const rows=Object.values(totals).sort((a,b)=>b.seconds-a.seconds||a.name.localeCompare(b.name)),el=$("dailySummary");if(!el)return {key,games,totals,rows,totalSeconds};
+ const gameHeader=games.map((g,n)=>`<th>G${n+1}<br><small>${esc(g.name)}</small></th>`).join("");
+ const table=`<table class="recap-table"><thead><tr><th>PLAYER</th>${gameHeader}<th>TOTAL</th><th>AVG / PLAYED GAME</th><th>PLAYED</th></tr></thead><tbody>${rows.map(p=>`<tr><td>#${esc(p.number)} ${esc(p.name)}</td>${games.map(g=>{const x=(g.players||[]).find(x=>archivePlayerKey(x)===archivePlayerKey(p));return "<td>"+(x?fmt(playerSeconds(x)):"—")+"</td>"}).join("")}<td class="recap-total">${fmt(p.seconds)}</td><td>${p.appearances?fmt(Math.round(p.seconds/p.appearances)):"—"}</td><td>${p.appearances}/${games.length}</td></tr>`).join("")}</tbody><tfoot><tr><th>TEAM PLAYER TIME</th>${games.map(g=>"<th>"+fmt((g.players||[]).reduce((s,p)=>s+playerSeconds(p),0))+"</th>").join("")}<th>${fmt(totalSeconds)}</th><th>—</th><th>—</th></tr></tfoot></table>`;
+ el.innerHTML=games.length?`<div class="recap-kpis"><div><small>GAMES SAVED</small><strong>${games.length}</strong></div><div><small>PLAYERS LOGGED</small><strong>${rows.length}</strong></div><div><small>TEAM PLAYER TIME</small><strong>${fmt(totalSeconds)}</strong></div></div><div class="recap-scroll">${table}</div><p class="hint">Minutes:seconds · 0:00 = recorded zero minutes; — = no player entry. Average excludes games with zero minutes. Past saves use their stored minute totals.</p>`:`<p class="hint">No saved games found for ${esc(key)} yet. Save each game to build this report.</p>`;
+ return {key,games,totals,rows,totalSeconds,table};
+}
+function setRotationView(recap){$("rotationLivePanel").hidden=recap;$("rotationRecapPanel").hidden=!recap;$("rotationLiveTab").classList.toggle("gold",!recap);$("rotationRecapTab").classList.toggle("gold",recap);$("rotationLiveTab").setAttribute("aria-pressed",String(!recap));$("rotationRecapTab").setAttribute("aria-pressed",String(recap));if(recap)compileDailySummary()}
+function archiveDownload(name,body,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([body],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function archiveSignature(g){return JSON.stringify([g.dateKey,g.date,g.name,g.halfLength,(g.players||[]).map(p=>[p.name,p.number,playerSeconds(p)]),g.ourScore??null,g.oppScore??null])}
+function validArchiveGame(g){return g&&typeof g.name==="string"&&g.name.length<=200&&/^\d{4}-\d{2}-\d{2}$/.test(g.dateKey||"")&&typeof g.date==="string"&&Array.isArray(g.players)&&g.players.length<=50&&g.players.every(p=>p&&typeof p.name==="string"&&p.name.length<=100&&String(p.number??"").length<=20&&Number.isFinite(Number(p.minutes))&&Number(p.minutes)>=0&&Number(p.minutes)<=300&&(!("seconds" in p)||(Number.isFinite(p.seconds)&&p.seconds>=0&&p.seconds<=18000)))}
+function mergeArchiveGames(existing,incoming){const known=new Set(existing.map(archiveSignature)),out=existing.slice();let added=0;for(const g of incoming){const key=archiveSignature(g);if(!known.has(key)){known.add(key);out.push(g);added++}}out.sort((a,b)=>String(b.dateKey).localeCompare(String(a.dateKey))||(Date.parse(b.date)||0)-(Date.parse(a.date)||0));return {out,added}}
+const kimberlyBox=[{n:"T. Bolden",j:"4",pts:21,fg:"9-18",three:"1-5",ft:"2-4",reb:0,ast:1,stl:5,to:1,pm:"+11"},{n:"C. Sowinski",j:"13",pts:0,fg:"0-0",three:"0-0",ft:"0-0",reb:2,ast:0,stl:0,to:0,pm:"+9"},{n:"B. Saddy",j:"20",pts:0,fg:"0-1",three:"0-0",ft:"0-0",reb:0,ast:0,stl:0,to:0,pm:"+6"},{n:"W. Wilinski",j:"23",pts:4,fg:"2-3",three:"0-0",ft:"0-0",reb:1,ast:0,stl:0,to:0,pm:"+8"},{n:"J. Markee",j:"24",pts:4,fg:"1-6",three:"0-1",ft:"2-2",reb:4,ast:0,stl:0,to:1,pm:"+8"},{n:"M. Cludy",j:"33",pts:0,fg:"0-0",three:"0-0",ft:"0-2",reb:0,ast:0,stl:0,to:1,pm:"+6"},{n:"M. Ryerson",j:"35",pts:0,fg:"0-1",three:"0-0",ft:"0-0",reb:5,ast:0,stl:1,to:0,pm:"+11"},{n:"C. Rhyner",j:"40",pts:2,fg:"1-2",three:"0-0",ft:"0-0",reb:3,ast:1,stl:0,to:0,pm:"+6"},{n:"P. Knurr",j:"55",pts:2,fg:"1-1",three:"0-0",ft:"0-0",reb:4,ast:0,stl:1,to:0,pm:"+8"}];
+function renderKimberlyInsights(){const archive=readGameArchive();const game=archive.find(g=>/kimberly/i.test(g.name||"")&&g.dateKey==="2026-12-19")||archive.find(g=>g.dateKey==="2026-12-19");const rows=$("kimberlyPlayerRows");if(!rows)return;rows.innerHTML=kimberlyBox.map(p=>{const saved=game?.players?.find(x=>String(x.number)===p.j);const mins=saved?Number(saved.minutes).toFixed(1):"—";return "<tr><td>#"+p.j+" "+p.n+"</td><td>"+mins+"</td><td><strong>"+p.pts+"</strong></td><td>"+p.fg+"</td><td>"+p.three+"</td><td>"+p.ft+"</td><td>"+p.reb+"</td><td>"+p.ast+"</td><td>"+p.stl+"</td><td>"+p.to+"</td><td>"+p.pm+"</td></tr>"}).join("");$("kimberlyMinutesStatus").textContent=game?"Minutes matched from saved game: "+(game.name||"Game 1")+". Check the player minutes column against the rotation log.":"Minutes not matched yet. Save the Kimberly rotation game in the Rotation tab to connect playing time.";}
+function renderGameArchive(){
+ const el=$("gameArchive");if(!el)return;const games=readGameArchive();
+ el.innerHTML=games.length?games.map((g,i)=>'<div class="notice" style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><strong style="color:var(--gold)">'+esc(g.name)+'</strong><div>'+esc(g.date)+'</div><small>'+g.players.length+' players · '+(g.overtimePeriods?.length?g.overtimePeriods.length+' OT · ':'')+fmt(g.totalSeconds)+' total player time · SCORE '+(g.ourScore??"—")+'–'+(g.oppScore??"—")+' · '+(g.rotationStints||[]).length+' LINEUPS</small></div><button data-archive-delete="'+i+'" style="padding:7px 9px">DELETE</button></div><div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>PLAYER</th><th>MINUTES</th></tr></thead><tbody>'+g.players.map(p=>'<tr><td>#'+esc(p.number)+' '+esc(p.name)+'</td><td>'+Number(p.minutes).toFixed(1)+'</td></tr>').join('')+'</tbody></table></div></div>').join(""):'<p class="hint">No games saved yet. Tap SAVE GAME TO ARCHIVE when a game is finished.</p>';
+ el.querySelectorAll("[data-archive-delete]").forEach(b=>b.onclick=()=>{if(!confirm("Delete this saved game?"))return;const a=readGameArchive();a.splice(Number(b.dataset.archiveDelete),1);save(gameArchiveKey,a);renderGameArchive();renderKimberlyInsights();compileDailySummary()});compileDailySummary();
+}
+function saveCurrentGame(){
+ closeStint();
+ if(gameSaved){$("saveGameStatus").textContent="This game is already saved in the archive.";return}
+ const players=roster.map(p=>({name:p.name,number:p.number,minutes:Number(((played[p.name]||0)/60).toFixed(2)),seconds:Math.max(0,Math.round(played[p.name]||0)),points:Number(playerStats[p.name]?.points)||0,fouls:Number(playerStats[p.name]?.fouls)||0}));
+ if(!players.some(p=>p.minutes>0)){$("saveGameStatus").textContent="No playing time recorded yet.";return}
+ const games=readGameArchive();const totalSeconds=players.reduce((s,p)=>s+playerSeconds(p),0);
+ const now=new Date(),dateKey=$("gameDate").value||localDateKey(now);games.unshift({name:gameName.trim()||("Game "+(games.length+1)),dateKey,date:now.toLocaleString(),halfLength:halfLen,overtimePeriods:[...overtimePeriods],clockCorrections:[...clockCorrections],players,totalSeconds,ourScore,oppScore,rotationStints:[...rotationStints,...(currentStint?[{...currentStint,endRemaining:left,ourEnd:ourScore,oppEnd:oppScore}]:[])],rotationSubs,rotationNotes});
+ try{cvPreviewStorage.setItem(gameArchiveKey,JSON.stringify(games))}catch(e){$("saveGameStatus").textContent="Could not save this game: browser storage unavailable or full. Do not reset; export CSV first.";return}gameSaved=true;persist();$("saveGameStatus").textContent="Game saved on this device. You can start the next game.";renderGameArchive();renderKimberlyInsights();
+}
+
+function persist(){save("rc_game",{clockDefaultVersion:2,defaultHalfPending,gameDateLocked,gameDateManual,half,left,overtimePeriods,clockCorrections,overtimeMinutes,benchWait,nudgeElapsed,played,playerStats,active:[...active],halfLen,gameName,gameSaved,gameDate:$("gameDate")?.value||localDateKey(),undoSnapshot,undoNewSequence,rotationStints,rotationSubs,rotationNotes,ourScore,oppScore,currentStint,pendingOut,rotationUndoSnapshot})}
+function restoreGame(){let g=load("rc_game",null);if(g){half=g.half||1;halfLen=g.halfLen||halfLen;overtimePeriods=Array.isArray(g.overtimePeriods)?g.overtimePeriods.filter(v=>Number.isFinite(v)&&v>0&&v<=1800):[];clockCorrections=Array.isArray(g.clockCorrections)?g.clockCorrections:[];overtimeMinutes=validOtMinutes(g.overtimeMinutes)?Number(g.overtimeMinutes):3;left=Number.isFinite(g.left)?g.left:halfLen*60;played=g.played||{};benchWait=g.benchWait&&typeof g.benchWait==="object"?g.benchWait:{};nudgeElapsed=Number.isFinite(g.nudgeElapsed)&&g.nudgeElapsed>=0?g.nudgeElapsed:0;playerStats=g.playerStats||{};if("Jaxon" in played && !("Jaxson" in played)){played.Jaxson=played.Jaxon;delete played.Jaxon;}if("Jaxon" in playerStats&&!playerStats.Jaxson){playerStats.Jaxson=playerStats.Jaxon;delete playerStats.Jaxon;}if("Jaxon" in benchWait&&!Object.hasOwn(benchWait,"Jaxson")){benchWait.Jaxson=benchWait.Jaxon;delete benchWait.Jaxon;}if(!Number.isFinite(g.nudgeElapsed))nudgeElapsed=Object.values(played).reduce((sum,v)=>sum+(Number.isFinite(v)&&v>0?v:0),0)/5;active=new Set((g.active||[]).map(n=>n==="Jaxon"?"Jaxson":n));gameName=g.gameName||"";gameSaved=!!g.gameSaved;undoSnapshot=Array.isArray(g.undoSnapshot)?g.undoSnapshot:null;undoNewSequence=g.undoNewSequence!==false;rotationStints=g.rotationStints||[];rotationSubs=g.rotationSubs||[];rotationNotes=g.rotationNotes||[];ourScore=g.ourScore||0;oppScore=g.oppScore||0;currentStint=g.currentStint||null;pendingOut=g.pendingOut||null;rotationUndoSnapshot=g.rotationUndoSnapshot||null;
+ gameDateLocked=g.gameDateLocked===true||(g.gameDateLocked===undefined&&(!!g.currentStint||rotationStints.length>0||rotationSubs.length>0));gameDateManual=g.gameDateManual===true;
+// Adopt the WYBL default for an unused legacy 20-minute clock. Never change a game already underway or saved.
+ defaultHalfPending=g.clockDefaultVersion===2?g.defaultHalfPending===true:halfLen===20;
+ if(defaultHalfPending&&!gameSaved&&half===1&&left===halfLen*60&&!Object.values(played).some(v=>Number(v)>0)&&!rotationStints.length&&!rotationSubs.length&&!rotationNotes.length&&!clockCorrections.length&&!currentStint&&!ourScore&&!oppScore&&!Object.values(playerStats).some(p=>Number(p?.points)>0||Number(p?.fouls)>0)){halfLen=DEFAULT_HALF_MINUTES;left=halfLen*60;defaultHalfPending=false;}
+ }roster.forEach(p=>{if(!(p.name in played))played[p.name]=0;if(!Number.isFinite(benchWait[p.name])||benchWait[p.name]<0||active.has(p.name))benchWait[p.name]=0;if(!playerStats[p.name])playerStats[p.name]={points:0,fouls:0}});$("halfLength").value=halfLen;$("rosterHalf").value=halfLen;$("gameName").value=gameName;$("overtimeMinutes").value=overtimeMinutes}
+function scaled(p){return p.base*(halfLen*2/40)}
+
+function advanceNudgeTime(seconds){
+ if(!Number.isFinite(seconds)||seconds<=0)return;
+ nudgeElapsed+=seconds;
+ roster.forEach(p=>{const n=p.name;benchWait[n]=active.has(n)?0:(Number(benchWait[n])||0)+seconds});
+}
+function benchWatchThreshold(seconds){return Math.max(seconds*.25,seconds-60)}
+function nudgeFor(p){
+ const on=active.has(p.name),wait=on?0:Math.max(0,Number(benchWait[p.name])||0);
+ const regulation=Math.max(1,halfLen*120),progress=Math.min(1,nudgeElapsed/regulation);
+ const target=Math.max(0,Number(scaled(p))||0)*60;
+ const deficit=Math.max(0,target*progress-(Number(played[p.name])||0));
+ const benchLimit=nudgePrefs.benchMinutes*60,paceLimit=nudgePrefs.paceMinutes*60;
+ const eligible=nudgePrefs.enabled&&!gameSaved&&target>0;
+ const paceEligible=nudgeElapsed>=Math.min(240,regulation*.2);
+ const enoughRest=wait>=Math.min(60,benchLimit*.5);
+ const longBench=wait>=benchLimit,lag=paceEligible&&deficit>=paceLimit;
+ const nearBench=wait>=benchWatchThreshold(benchLimit),nearLag=paceEligible&&deficit>=paceLimit*.75;
+ let level="none",reason="";
+ if(eligible&&on&&lag){level="active";reason="CATCHING UP"}
+ if(eligible&&!on){
+  if(longBench||(enoughRest&&lag)){level="urgent";reason=longBench?(lag?"BENCH + LOW MIN":"LONG BENCH"):"LOW MIN"}
+  else if(nearBench||(enoughRest&&nearLag)){level="watch";reason=nearBench?"BENCH WATCH":"MINUTES WATCH"}
+ }
+ return {on,wait,deficit,level,reason,priority:Math.max(wait/benchLimit,(paceEligible&&enoughRest?deficit/paceLimit:0))};
+}
+function renderNudges(){
+ const el=$("rotationNudge"),heading=$("nudgeHeading"),names=$("nudgeNames"),ann=$("nudgeAnnouncement");
+ const ranks=roster.map(p=>({p,...nudgeFor(p)})).filter(x=>x.level==="urgent"||x.level==="watch").sort((a,b)=>(b.level==="urgent")-(a.level==="urgent")||b.priority-a.priority||b.wait-a.wait);
+ const urgent=ranks.filter(x=>x.level==="urgent"),shown=(urgent.length?urgent:ranks).slice(0,2);
+ const level=urgent.length?"urgent":ranks.length?"watch":"none";
+ const title=level==="urgent"?"SUB IN NEXT":level==="watch"?"WATCH NEXT":"ROTATION NUDGE";
+ const message=nudgePrefs.enabled?(shown.length?shown.map(x=>x.p.name+(x.wait>=benchWatchThreshold(nudgePrefs.benchMinutes*60)?" · bench "+fmt(x.wait):" · "+fmt(x.deficit)+" behind target")).join("  /  ")+(ranks.length>shown.length?"  +"+(ranks.length-shown.length)+" more":""):"No bench alerts right now."):"Nudges off.";
+ el.dataset.level=level;if(heading.textContent!==title)heading.textContent=title;if(names.textContent!==message)names.textContent=message;
+ const announcement=shown.length?title+": "+shown.map(x=>x.p.name).join(", "):"";
+ if(ann.textContent!==announcement)ann.textContent=announcement;
+}
+function initNudgePrefs(){
+ const stored=load("coachvision_nudge_prefs",{});
+ const valid=(value,min,max,def)=>Number.isFinite(Number(value))&&Number(value)>=min&&Number(value)<=max?Number(value):def;
+ nudgePrefs={enabled:stored?.enabled!==false,benchMinutes:valid(stored?.version!==2&&Number(stored?.benchMinutes)===4?5:stored?.benchMinutes,1,15,5),paceMinutes:valid(stored?.paceMinutes,.5,10,2)};
+ save("coachvision_nudge_prefs",{...nudgePrefs,version:2});
+ $("benchNudgeLimit").value=nudgePrefs.benchMinutes;$("paceNudgeLimit").value=nudgePrefs.paceMinutes;$("nudgeEnabled").checked=nudgePrefs.enabled;
+ function change(){
+   nudgePrefs={enabled:$("nudgeEnabled").checked,benchMinutes:valid($("benchNudgeLimit").value,1,15,5),paceMinutes:valid($("paceNudgeLimit").value,.5,10,2)};
+   $("benchNudgeLimit").value=nudgePrefs.benchMinutes;$("paceNudgeLimit").value=nudgePrefs.paceMinutes;
+   save("coachvision_nudge_prefs",{...nudgePrefs,version:2});draw();
+ }
+ $("benchNudgeLimit").onchange=change;$("paceNudgeLimit").onchange=change;$("nudgeEnabled").onchange=change;
+}
+
+function draw(){
+refreshAutomaticGameDate();
+$("regulationGameLength").value=`${halfLen*2} minutes (${halfLen} × 2)`;
+$("clock").textContent=fmt(left);$("halfLabel").textContent=periodLabel(half).toUpperCase()+" · "+(periodLimit()/60)+" MINUTES";$("startPause").textContent=running?"PAUSE CLOCK":"START CLOCK";$("nextHalf").disabled=!(half===1&&left<=0&&!running&&!gameSaved);$("nextOvertime").disabled=!(half>=2&&left<=0&&!running&&!gameSaved);$("nextOvertime").textContent=half>=3?"NEXT OT":"OVERTIME";$("editClock").disabled=running||gameSaved;$("overtimeMinutes").disabled=running||gameSaved;if(running||gameSaved)closeClockEdit();$("floorCount").textContent=active.size+" / 5";$("undoSub").disabled=!undoSnapshot;$("wakeToggle").textContent="KEEP SCREEN AWAKE: "+(keepAwake?"ON":"OFF");
+$("status").textContent=running?(half===2&&left<=120?"STOP-CLOCK WINDOW · substitution will pause clock.":"RUNNING CLOCK · substitutions do not stop time."):left===0?(half===1?"Half complete · start second half when ready.":"Period complete · start overtime if needed, or slide to save."):"Paused · select five players.";
+renderNudges();$("players").innerHTML="";roster.forEach(p=>{let b=document.createElement("button"),nudge=nudgeFor(p);b.className="player"+(nudge.on?" active":"")+(nudge.level==="urgent"?" nudge-urgent":nudge.level==="watch"?" nudge-watch":"");let num=document.createElement("div");num.className="num";num.textContent=p.number?"#"+p.number:"JERSEY —";let nm=document.createElement("strong");nm.textContent=p.name;let sm=document.createElement("small");sm.textContent=(active.has(p.name)?"ON FLOOR · ":"BENCH · ")+fmt(played[p.name]||0);b.append(num,nm,sm);if(!nudge.on){let wait=document.createElement("span");wait.className="bench-wait";wait.textContent="SITTING "+fmt(nudge.wait);b.append(wait)}if(nudge.level!=="none"){let badge=document.createElement("span");badge.className="nudge-badge";badge.textContent=nudge.reason;b.append(badge)}b.onclick=()=>{if(running&&half===2&&left<=120){pause();$("status").textContent="Clock paused for substitution."; }if(active.has(p.name)&&active.size!==5){$("status").textContent="Finish the current substitution by adding one player before removing another.";return}if(active.has(p.name)){if(undoNewSequence||!undoSnapshot){undoSnapshot=[...active];rotationUndoSnapshot={stints:[...rotationStints],subs:[...rotationSubs],current:currentStint?{...currentStint,lineup:[...currentStint.lineup]}:null,pending:pendingOut,ourScore,oppScore,benchWait:{...benchWait},nudgeElapsed};undoNewSequence=false}closeStint();pendingOut=p.name;active.delete(p.name);benchWait[p.name]=0}else if(active.size<5){if(undoNewSequence||!undoSnapshot){undoSnapshot=[...active];undoNewSequence=false}active.add(p.name);benchWait[p.name]=0;if(active.size===5){rotationSubs.push({period:half,out:pendingOut,in:p.name,remaining:left,lineup:[...active]});pendingOut=null;beginStint()}}else{$("status").textContent="Five are already on the floor. Tap one off first.";return}persist();draw()};$("players").appendChild(b)});
+$("playerStatControls").innerHTML=roster.filter(p=>active.has(p.name)).map(p=>{const st=playerStats[p.name]||{points:0,fouls:0};return `<div class="player-stat-card"><div class="player-stat-name">#${esc(p.number)} ${esc(p.name)}</div><div class="player-stat-line"><span>FOULS</span><button type="button" data-stat="${esc(p.name)}" data-kind="fouls" data-delta="-1" aria-label="Subtract one foul from ${esc(p.name)}">−</button><strong>${Number(st.fouls)||0}</strong><button type="button" data-stat="${esc(p.name)}" data-kind="fouls" data-delta="1" aria-label="Add one foul to ${esc(p.name)}">+</button></div></div>`}).join("");$("playerStatControls").querySelectorAll("button[data-stat]").forEach(b=>b.onclick=()=>{const name=b.dataset.stat,kind=b.dataset.kind,delta=Number(b.dataset.delta);if(!playerStats[name])playerStats[name]={points:0,fouls:0};playerStats[name][kind]=Math.max(0,(Number(playerStats[name][kind])||0)+delta);persist();draw()});
+$("liveTotals").innerHTML=tableHtml(false);$("summaryTable").innerHTML=tableHtml(true);$("summaryMeta").textContent=(gameName||"Current game")+" · "+periodLabel(half)+" · actual time on court";persist()
+}
+function tableHtml(showTarget){return "<table><thead><tr><th>PLAYER</th><th>POSITION</th><th>TARGET</th><th>PLAYED</th></tr></thead><tbody>"+roster.map(p=>"<tr><td>"+esc((p.number?"#"+p.number+" ":"")+p.name)+"</td><td>"+esc(p.position)+"</td><td>"+fmt(scaled(p)*60)+"</td><td>"+fmt(played[p.name]||0)+"</td></tr>").join("")+"</tbody></table>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function beginStint(){if(!currentStint&&active.size===5)currentStint={period:half,lineup:[...active],startRemaining:left,ourStart:ourScore,oppStart:oppScore}}
+function closeStint(){if(!currentStint)return;rotationStints.push({...currentStint,endRemaining:left,ourEnd:ourScore,oppEnd:oppScore});currentStint=null}
+function renderRotation(){const a=$("ourScore");if(!a)return;a.textContent=ourScore;$("oppScore").textContent=oppScore;$("lineupDiff").textContent=currentStint?(ourScore-currentStint.ourStart)-(oppScore-currentStint.oppStart):"—";$("subCount").textContent=rotationSubs.length;const rows=rotationStints.slice().reverse().map((st,i)=>{const sec=Math.max(0,(st.startRemaining-st.endRemaining));const diff=(st.ourEnd-st.ourStart)-(st.oppEnd-st.oppStart);return "<div class='notice' style='margin:7px 0'><b>"+st.lineup.map(n=>esc(n)).join(" · ")+"</b><br>"+(st.period?esc(periodLabel(st.period))+" · ":"")+fmt(sec)+(st.manualCredit?" credited · score not assigned":" on floor · "+(st.ourEnd-st.ourStart)+" scored / "+(st.oppEnd-st.oppStart)+" allowed · <b>"+(diff>0?"+":"")+diff+"</b>")+"</div>"}).join("");const notes=rotationNotes.slice(-8).reverse().map(n=>"<p class='hint'>"+esc(n.note)+" · "+n.lineup.map(esc).join(", ")+"</p>").join("");$("rotationReport").innerHTML="<h2>LINEUP STINTS</h2>"+(rows||"<p class='hint'>No completed lineup stints yet. Start the clock to begin recording.</p>")+"<h2 style='margin-top:14px'>COACHING NOTES</h2>"+(notes||"<p class='hint'>No observations saved yet.</p>")}
+function recordScore(team,points){if(team==="us")ourScore=Math.max(0,ourScore+points);else oppScore=Math.max(0,oppScore+points);persist();renderRotation()}
+[1,2,3].forEach(n=>$("our"+n).onclick=()=>recordScore("us",n));[1,2,3].forEach(n=>$("opp"+n).onclick=()=>recordScore("them",n));$("ourMinus").onclick=()=>recordScore("us",-1);$("oppMinus").onclick=()=>recordScore("them",-1);
+$("saveRotationNote").onclick=()=>{const note=$("rotationNote").value;if(!note){$("rotationReport").insertAdjacentHTML("afterbegin","<p class='hint'>Choose an observation first.</p>");return}rotationNotes.push({period:half,note,lineup:[...active],remaining:left,ourScore,oppScore});$("rotationNote").value="";persist();renderRotation()};
+function tick(now){if(!running)return;if(last===null)last=now;let d=Math.min((now-last)/1000,1);last=now;let used=Math.min(d,left);active.forEach(n=>played[n]=(played[n]||0)+used);advanceNudgeTime(used);left=Math.max(0,left-used);if(left===0){running=false;last=null;closeStint()}draw();if(running)ticker=requestAnimationFrame(tick)}
+function pause(){running=false;last=null;if(ticker)cancelAnimationFrame(ticker);draw()}
+$("startPause").onclick=()=>{if(running){pause();return}if(active.size!==5){$("status").textContent="Select exactly five players before starting.";return}if(left<=0)return;refreshAutomaticGameDate();gameDateLocked=true;undoNewSequence=true;beginStint();running=true;last=null;draw();ticker=requestAnimationFrame(tick)};
+
+function periodLabel(n){return n===1?"First half":n===2?"Second half":n===3?"Overtime":"Overtime "+(n-2)}
+function periodLimit(){return half<=2?Math.round(halfLen*60):(overtimePeriods[half-3]||180)}
+function validOtMinutes(v){const n=Number(v);return v!==null&&v!==""&&Number.isFinite(n)&&n>=0.5&&n<=30&&Number.isInteger(n*2)}
+function closeClockEdit(){$("clockEditPanel").hidden=true;$("editClock").setAttribute("aria-expanded","false")}
+function clockMessage(msg,state=""){$("clockEditStatus").textContent=msg;$("clockEditStatus").dataset.state=state}
+function openClockEdit(){
+ if(running||gameSaved)return;
+ if(!$("clockEditPanel").hidden){closeClockEdit();return}
+ const seconds=Math.ceil(left);
+ $("clockEditMinutes").max=String(Math.floor(periodLimit()/60));
+ $("clockEditMinutes").value=Math.floor(seconds/60);$("clockEditSeconds").value=seconds%60;
+ $("clockEditPanel").hidden=false;$("editClock").setAttribute("aria-expanded","true");
+ clockMessage("");$("clockEditMinutes").focus();
+}
+function clearSubUndo(){undoSnapshot=null;rotationUndoSnapshot=null;undoNewSequence=true}
+function applyClockCorrection(credit){
+ if(running||gameSaved)return;
+ const m=$("clockEditMinutes").value,sec=$("clockEditSeconds").value;
+ const minutes=Number(m),seconds=Number(sec),target=minutes*60+seconds;
+ if(m===""||sec===""||!Number.isInteger(minutes)||!Number.isInteger(seconds)||minutes<0||seconds<0||seconds>59||target>periodLimit()){clockMessage("Enter a valid remaining time from 0:00 to "+fmt(periodLimit())+".","error");return}
+ const before=left,missed=before-target;
+ if(target===Math.ceil(before)){closeClockEdit();clockMessage("Clock is already at "+fmt(before)+".");return}
+ if(credit&&(missed<=0||active.size!==5)){clockMessage(missed<=0?"Credit requires a lower clock time. Use SET CLOCK ONLY to add time.":"Select exactly five players before crediting missed time.","error");return}
+ refreshAutomaticGameDate();gameDateLocked=true;
+ const hadStint=!!currentStint;
+ closeStint();
+ if(credit){
+   active.forEach(name=>played[name]=(played[name]||0)+missed);advanceNudgeTime(missed);
+   rotationStints.push({period:half,lineup:[...active],startRemaining:before,endRemaining:target,ourStart:ourScore,ourEnd:ourScore,oppStart:oppScore,oppEnd:oppScore,manualCredit:true});
+ }
+ left=target;clockCorrections.push({period:half,from:before,to:target,creditedSeconds:credit?missed:0,lineup:credit?[...active]:[]});
+ if(hadStint&&left>0&&active.size===5)beginStint();
+ clearSubUndo();closeClockEdit();draw();renderRotation();
+ clockMessage(credit?"✓ "+fmt(missed)+" credited to each of the five players. Clock set to "+fmt(target)+".":"✓ Clock set to "+fmt(target)+". Player minutes unchanged.","saved");
+}
+function startOvertimePeriod(){
+ if(running||gameSaved||half<2||left>0)return;
+ const v=$("overtimeMinutes").value;
+ if(!validOtMinutes(v)){clockMessage("Choose overtime length from 0.5 to 30 minutes in 0.5-minute steps.","error");return}
+ overtimeMinutes=Number(v);const duration=Math.round(overtimeMinutes*60);
+ closeStint();half++;overtimePeriods.push(duration);left=duration;clearSubUndo();closeClockEdit();draw();renderRotation();
+ clockMessage("✓ "+periodLabel(half)+" set to "+fmt(left)+". Tap START CLOCK when play begins.","saved");
+}
+$("editClock").onclick=openClockEdit;
+$("cancelClockEdit").onclick=closeClockEdit;
+$("applyClockOnly").onclick=()=>applyClockCorrection(false);
+$("applyClockCredit").onclick=()=>applyClockCorrection(true);
+$("nextOvertime").onclick=startOvertimePeriod;
+$("overtimeMinutes").onchange=e=>{if(validOtMinutes(e.target.value)){overtimeMinutes=Number(e.target.value);persist()}else clockMessage("Choose overtime length from 0.5 to 30 minutes in 0.5-minute steps.","error")};
+$("nextHalf").onclick=()=>{if(half===1&&left<=0&&!running&&!gameSaved){closeStint();half=2;left=halfLen*60;clearSubUndo();closeClockEdit();clockMessage("");draw()}};
+$("undoSub").onclick=()=>{if(!undoSnapshot)return;active=new Set(undoSnapshot);if(rotationUndoSnapshot){rotationStints=rotationUndoSnapshot.stints;rotationSubs=rotationUndoSnapshot.subs;currentStint=rotationUndoSnapshot.current;pendingOut=rotationUndoSnapshot.pending;ourScore=rotationUndoSnapshot.ourScore;oppScore=rotationUndoSnapshot.oppScore;if(rotationUndoSnapshot.benchWait){const elapsed=Math.max(0,nudgeElapsed-(Number(rotationUndoSnapshot.nudgeElapsed)||0));roster.forEach(p=>benchWait[p.name]=active.has(p.name)?0:(Number(rotationUndoSnapshot.benchWait[p.name])||0)+elapsed)}else active.forEach(n=>benchWait[n]=0)}undoSnapshot=null;rotationUndoSnapshot=null;undoNewSequence=true;persist();draw();$("status").textContent="Last substitution sequence undone, including its lineup record."};
+function resetGameNow(){pause();if(defaultHalfPending){halfLen=DEFAULT_HALF_MINUTES;defaultHalfPending=false;$("halfLength").value=halfLen;$("rosterHalf").value=halfLen;}half=1;left=halfLen*60;overtimePeriods=[];clockCorrections=[];closeClockEdit();clockMessage("");gameSaved=false;gameName="";playerStats=Object.fromEntries(roster.map(p=>[p.name,{points:0,fouls:0}]));rotationStints=[];rotationSubs=[];rotationNotes=[];ourScore=0;oppScore=0;currentStint=null;pendingOut=null;rotationUndoSnapshot=null;$("gameName").value="";resetAutomaticGameDate();$("saveGameStatus").textContent="Ready to track the next game.";initPlayed();active=new Set(roster.slice(0,5).map(p=>p.name));undoSnapshot=null;undoNewSequence=true;draw()}$("reset").onclick=()=>{if(!confirm("Start a new game? Any playing time from this game will be saved to your Saved Game Log on this device."))return;pause();if(!gameSaved&&Object.values(played).some(v=>v>0)){saveCurrentGame();if(!gameSaved)return}resetGameNow()};
+function updateHalf(v){let n=Math.max(1,Math.min(60,Number(v)||DEFAULT_HALF_MINUTES));defaultHalfPending=false;halfLen=n;if(half===1)left=n*60;$("halfLength").value=n;$("rosterHalf").value=n;draw()}
+$("halfLength").onchange=e=>{if(running){e.target.value=halfLen;return}updateHalf(e.target.value)};
+$("rosterHalf").onchange=e=>{if(running){e.target.value=halfLen;return}updateHalf(e.target.value)};
+function editor(){ $("rosterEditor").innerHTML=roster.map((p,i)=>`<div class="editgrid"><input aria-label="Player name" data-i="${i}" data-k="name" value="${esc(p.name)}"><input aria-label="Jersey number" data-i="${i}" data-k="number" inputmode="numeric" value="${esc(p.number)}" placeholder="#"><input aria-label="Position" data-i="${i}" data-k="position" value="${esc(p.position)}"><input aria-label="Target minutes" data-i="${i}" data-k="base" type="number" min="0" max="40" step=".5" value="${p.base}"></div>`).join("")}
+$("saveRoster").onclick=()=>{let oldNames=roster.map(p=>p.name);document.querySelectorAll("#rosterEditor input").forEach(inp=>{let p=roster[Number(inp.dataset.i)],k=inp.dataset.k;p[k]=k==="base"?Math.max(0,Math.min(40,Number(inp.value)||0)):inp.value.trim()});if(roster.some(p=>!p.name)){alert("Every player needs a name.");return}let renamed={},renamedBench={};roster.forEach((p,i)=>{renamed[p.name]=played[oldNames[i]]||0;renamedBench[p.name]=benchWait[oldNames[i]]||0});played=renamed;benchWait=renamedBench;active=new Set([...active].map(n=>{let i=oldNames.indexOf(n);return i>=0?roster[i].name:n}).filter(n=>roster.some(p=>p.name===n)));save("rc_roster",roster);draw();editor();alert("Roster saved on this device.")};
+$("restoreRoster").onclick=()=>{if(!confirm("Restore the original nine-player roster? Any recorded playing time will be saved before resetting the current game."))return;pause();if(!gameSaved&&Object.values(played).some(v=>v>0)){saveCurrentGame();if(!gameSaved)return;}roster=structuredClone(defaults);save("rc_roster",roster);halfLen=DEFAULT_HALF_MINUTES;half=1;left=halfLen*60;overtimePeriods=[];clockCorrections=[];closeClockEdit();clockMessage("");gameSaved=false;gameName="";playerStats=Object.fromEntries(roster.map(p=>[p.name,{points:0,fouls:0}]));rotationStints=[];rotationSubs=[];rotationNotes=[];ourScore=0;oppScore=0;currentStint=null;pendingOut=null;rotationUndoSnapshot=null;undoSnapshot=null;initPlayed();active=new Set(roster.slice(0,5).map(p=>p.name));resetAutomaticGameDate();updateHalf(DEFAULT_HALF_MINUTES);editor();draw()};
+function showSection(id){if(id==="cloud"){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));}else{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));}["home","game","stats","insights","roster","review","playbook","cloud"].forEach(k=>$(k).classList.toggle("hidden",k!==id));if(id==="roster")editor();draw();if(id==="review"&&typeof window.cvReviewActivate==="function")window.cvReviewActivate()}document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showSection(b.dataset.tab));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showSection(b.dataset.go));
+$("gameName").onchange=e=>{gameName=e.target.value;draw()};
+$("gameDate").value=load("rc_game",null)?.gameDate||localDateKey();$("summaryDate").value=localDateKey();$("gameDate").onchange=()=>{const field=$("gameDate");if(field.value){gameDateManual=true;}else if(gameHasRecordedActivity()){field.value=load("rc_game",null)?.gameDate||localDateKey();}else{gameDateManual=false;refreshAutomaticGameDate();}persist();};$("summaryDate").onchange=compileDailySummary;$("compileDay").onclick=compileDailySummary;$("rotationLiveTab").onclick=()=>setRotationView(false);$("rotationRecapTab").onclick=()=>setRotationView(true);
+$("exportDay").onclick=()=>{const r=compileDailySummary();if(!r.games.length)return;const rows=[["Date","Player","Jersey",...r.games.map((g,n)=>"G"+(n+1)+" "+g.name+" (m:ss)"),"Total (m:ss)","Average per played game (m:ss)","Games played"],...r.rows.map(p=>[r.key,p.name,p.number,...r.games.map(g=>{const x=g.players.find(x=>archivePlayerKey(x)===archivePlayerKey(p));return x?fmt(playerSeconds(x)):""}),fmt(p.seconds),p.appearances?fmt(Math.round(p.seconds/p.appearances)):"",p.appearances])];archiveDownload("coach-vision-"+r.key+"-daily-minutes.csv",rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")};
+$("printDay").onclick=()=>{const r=compileDailySummary();if(!r.games.length)return;const w=window.open("","_blank");if(!w){alert("Allow pop-ups to print the recap.");return}w.opener=null;w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Coach’s Vision · '+esc(r.key)+' minutes recap</title><style>body{font:14px Arial;color:#172337;margin:26px}h1{font-size:22px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccd4dd;text-align:left;padding:6px}th{background:#e1ecf6}tfoot{font-weight:700}tr{break-inside:avoid}@page{size:landscape;margin:12mm}@media print{button{display:none}}</style></head><body><button onclick="print()">Print / Save PDF</button><h1>Jr Indians Blue · Game Day Minutes Recap</h1><p>'+esc(r.key)+' · '+r.games.length+' games · '+fmt(r.totalSeconds)+' team player minutes</p>'+r.table+'<p>Minutes:seconds · — = no entry · average excludes zero-minute games.</p></body></html>');w.document.close()};
+$("backupRotation").onclick=()=>{const games=readGameArchive();if(!games.length){$("rotationBackupStatus").textContent="No games saved yet.";return}archiveDownload("coach-vision-rotation-backup-"+localDateKey()+".json",JSON.stringify({format:"coachvision-rotation-v1",exportedAt:new Date().toISOString(),games},null,2),"application/json");$("rotationBackupStatus").textContent=games.length+" games exported. Save the JSON file in your private Drive backup folder."};
+$("importRotation").onclick=()=>$("rotationBackupFile").click();
+$("rotationBackupFile").onchange=async e=>{const file=e.target.files?.[0];e.target.value="";if(!file)return;try{if(file.size>20*1024*1024)throw Error("Backup exceeds 20 MB.");const data=JSON.parse(await file.text());if(data.format!=="coachvision-rotation-v1"||!Array.isArray(data.games)||data.games.length>3000||!data.games.every(validArchiveGame))throw Error("Not a valid Coach’s Vision rotation backup.");const result=mergeArchiveGames(readGameArchive(),data.games);if(result.added)cvPreviewStorage.setItem(gameArchiveKey,JSON.stringify(result.out));renderGameArchive();renderKimberlyInsights();$("rotationBackupStatus").textContent=result.added+" games imported; existing games preserved."}catch(err){$("rotationBackupStatus").textContent="Import failed. Existing games unchanged. "+err.message}};
+$("exportCsv").onclick=()=>{let rows=[["Player","Jersey","Position","Target minutes","Played minutes"],...roster.map(p=>[p.name,p.number,p.position,scaled(p).toFixed(1),((played[p.name]||0)/60).toFixed(2)])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="rotation-coach-minutes.csv";a.click();URL.revokeObjectURL(u)};
+async function acquireWakeLock(){if(!keepAwake||document.visibilityState!=="visible")return;if(!("wakeLock" in navigator)){keepAwake=false;$("wakeStatus").textContent="This browser does not support screen wake lock. Set Auto-Lock to Never for the game.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF";return}try{wakeLock=await navigator.wakeLock.request("screen");$("wakeStatus").textContent="Screen will stay awake while this page is visible.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: ON";wakeLock.addEventListener("release",()=>{wakeLock=null;if(keepAwake&&document.visibilityState==="visible")$("wakeStatus").textContent="Screen wake lock was released. Tap ON to retry."})}catch(e){keepAwake=false;wakeLock=null;$("wakeStatus").textContent="Could not keep screen awake. Set Auto-Lock to Never for the game.";$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF"}}
+$("wakeToggle").onclick=async()=>{if(keepAwake){keepAwake=false;if(wakeLock){await wakeLock.release();wakeLock=null}$("wakeToggle").textContent="KEEP SCREEN AWAKE: OFF";$("wakeStatus").textContent="Screen wake lock is off."}else{keepAwake=true;await acquireWakeLock()}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(refreshAutomaticGameDate())draw();if(keepAwake&&!wakeLock)acquireWakeLock()}});
+window.addEventListener("focus",()=>{if(refreshAutomaticGameDate())draw()});
+$("saveGame").onclick=saveCurrentGame;const finishSlider=$("finishGameSlider");finishSlider.oninput=()=>{if(Number(finishSlider.value)>=100){pause();if(!gameSaved&&Object.values(played).some(v=>v>0))saveCurrentGame();if(gameSaved){resetGameNow();$("finishGameStatus").textContent="✓ GAME SAVED SUCCESSFULLY · RESET COMPLETE · READY FOR THE NEXT GAME."; $("finishGameStatus").dataset.state="saved"; }else{$("finishGameStatus").textContent=$("saveGameStatus").textContent;$("finishGameStatus").dataset.state="error";}finishSlider.value=0;}};renderGameArchive();renderKimberlyInsights();restoreGame();refreshAutomaticGameDate();if(!Object.keys(played).length)initPlayed();initNudgePrefs();editor();if(!$("gameDate").value)$("gameDate").value=localDateKey();$("summaryDate").value=$("gameDate").value;compileDailySummary();draw();showSection(location.hash.startsWith("#review")?"review":location.hash.startsWith("#rotation")?"game":"home");if(location.hash.startsWith("#rotation-recap"))setRotationView(true);
+
+
+// Imported GameChanger season snapshot. Jersey number is the stable player match key; roster display names are preserved.
+const seasonPlayers=[
+{n:"TK",j:4,gp:10,gs:10,pts:177,ppg:17.7,pf:8,fg:"67-129",three:"21-47",ft:"22-37",reb:15,orb:3,drb:12,ast:15,stl:19,blk:0,to:5,fgp:"51.94%",threep:"44.68%",ftp:"59.46%"},
+{n:"Carter",j:13,gp:10,gs:3,pts:22,ppg:2.2,pf:2,fg:"8-25",three:"6-14",ft:"0-2",reb:18,orb:1,drb:17,ast:1,stl:8,blk:0,to:2,fgp:"32.00%",threep:"42.86%",ftp:"0.00%"},
+{n:"Brooks",j:20,gp:8,gs:0,pts:3,ppg:0.4,pf:1,fg:"1-7",three:"0-1",ft:"1-2",reb:8,orb:2,drb:6,ast:1,stl:5,blk:0,to:0,fgp:"14.29%",threep:"0.00%",ftp:"50.00%"},
+{n:"Weston",j:23,gp:9,gs:0,pts:14,ppg:1.6,pf:4,fg:"6-17",three:"2-4",ft:"0-0",reb:5,orb:0,drb:5,ast:5,stl:8,blk:0,to:1,fgp:"35.29%",threep:"50.00%",ftp:"—"},
+{n:"Jaxson",j:24,gp:10,gs:9,pts:90,ppg:9.0,pf:24,fg:"36-78",three:"6-24",ft:"12-27",reb:82,orb:16,drb:66,ast:6,stl:23,blk:2,to:1,fgp:"46.15%",threep:"25.00%",ftp:"44.44%"},
+{n:"Myles",j:33,gp:10,gs:0,pts:6,ppg:0.6,pf:1,fg:"3-14",three:"0-1",ft:"0-4",reb:20,orb:3,drb:17,ast:1,stl:3,blk:0,to:1,fgp:"21.43%",threep:"0.00%",ftp:"0.00%"},
+{n:"Mason",j:35,gp:10,gs:6,pts:13,ppg:1.3,pf:1,fg:"5-11",three:"0-0",ft:"3-7",reb:24,orb:3,drb:21,ast:3,stl:9,blk:0,to:0,fgp:"45.45%",threep:"—",ftp:"42.86%"},
+{n:"Christian",j:40,gp:10,gs:5,pts:14,ppg:1.4,pf:16,fg:"5-14",three:"0-1",ft:"4-8",reb:31,orb:4,drb:27,ast:6,stl:7,blk:0,to:0,fgp:"35.71%",threep:"0.00%",ftp:"50.00%"},
+{n:"Parker",j:55,gp:10,gs:2,pts:7,ppg:0.7,pf:5,fg:"3-15",three:"1-3",ft:"0-1",reb:13,orb:3,drb:10,ast:0,stl:2,blk:0,to:3,fgp:"20.00%",threep:"33.33%",ftp:"0.00%"}
+];
+const savedSeasonImport=load("coachvision_gamechanger_season_v1",null);if(savedSeasonImport&&Array.isArray(savedSeasonImport.players)&&savedSeasonImport.players.length)seasonPlayers.splice(0,seasonPlayers.length,...savedSeasonImport.players);
+function renderSeasonPlayers(){const el=$("seasonPlayerRows");if(!el)return;el.innerHTML=[...seasonPlayers].sort((a,b)=>b.pts-a.pts).map(p=>"<tr><td><strong>#"+p.j+" "+esc(p.n)+"</strong></td><td>"+p.gp+"</td><td>"+p.gs+"</td><td>"+p.pts+"</td><td>"+p.ppg.toFixed(1)+"</td><td>"+p.pf+"</td><td>"+p.fg+"</td><td>"+p.three+"</td><td>"+p.ft+"</td><td>"+p.reb+"</td><td>"+p.orb+"</td><td>"+p.drb+"</td><td>"+p.ast+"</td><td>"+p.stl+"</td><td>"+p.blk+"</td><td>"+p.to+"</td><td>"+p.fgp+"</td><td>"+p.threep+"</td><td>"+p.ftp+"</td></tr>").join("")}
+renderSeasonPlayers();
+function productionMinutes(){const totals={},games={};readGameArchive().forEach(g=>(g.players||[]).forEach(p=>{const k=String(p.number||"");totals[k]=(totals[k]||0)+(Number(p.minutes)||0);if(Number(p.minutes)>0)games[k]=(games[k]||0)+1}));return {totals,games}}
+function shootingParts(value){const m=String(value||"").match(/(\d+)\s*[-/]\s*(\d+)/);return m?{made:Number(m[1]),att:Number(m[2])}:{made:0,att:0}}
+function pct(made,att){return att?made/att*100:null}
+function fmtPct(v){return v===null||!Number.isFinite(v)?"—":v.toFixed(1)+"%"}
+function renderProductionLines(){
+ const el=$("productionRows");if(!el)return;
+ const mins=productionMinutes(),teamMinutes=Object.values(mins.totals).reduce((a,b)=>a+b,0);
+ const rows=seasonPlayers.map(p=>{
+  const k=String(p.j),minutes=mins.totals[k]||0,matchedGames=mins.games[k]||0;
+  const fg=shootingParts(p.fg),three=shootingParts(p.three),ft=shootingParts(p.ft);
+  const fgp=p.fgp&&p.fgp!=="—"?Number(String(p.fgp).replace("%","")):pct(fg.made,fg.att);
+  const threep=p.threep&&p.threep!=="—"?Number(String(p.threep).replace("%","")):pct(three.made,three.att);
+  const ftp=p.ftp&&p.ftp!=="—"?Number(String(p.ftp).replace("%","")):pct(ft.made,ft.att);
+  const efg=fg.att?((fg.made+0.5*three.made)/fg.att)*100:null;
+  const tsa=fg.att+0.44*ft.att,ts=tsa?((Number(p.pts)||0)/(2*tsa))*100:null;
+  // Only calculate per-20 rates when tracked minutes cover the imported season GP.
+  const covered=minutes>0&&matchedGames>=Number(p.gp||0);
+  const per20=v=>covered?(Number(v)||0)/minutes*20:null;
+  return {...p,minutes,matchedGames,covered,fg,three,ft,fgp,threep,ftp,efg,ts,
+   pts20:per20(p.pts),reb20:per20(p.reb),ast20:per20(p.ast),stl20:per20(p.stl),blk20:per20(p.blk),to20:per20(p.to),
+   minPerGame:matchedGames?minutes/matchedGames:0,minuteShare:teamMinutes?minutes/teamMinutes*100:0};
+ });
+ const n=v=>v===null?"—":v.toFixed(1);
+ el.innerHTML=rows.sort((a,b)=>b.minutes-a.minutes).map(p=>"<tr><td><strong>#"+esc(p.j)+" "+esc(p.n)+"</strong></td><td><strong style='color:var(--gold)'>"+p.minutes.toFixed(1)+"</strong></td><td>"+p.matchedGames+"/"+p.gp+"</td><td>"+p.minPerGame.toFixed(1)+"</td><td>"+n(p.pts20)+"</td><td>"+n(p.reb20)+"</td><td>"+n(p.ast20)+"</td><td>"+n(p.stl20)+"</td><td>"+n(p.blk20)+"</td><td>"+n(p.to20)+"</td><td>"+fmtPct(p.fgp)+"</td><td>"+fmtPct(p.threep)+"</td><td>"+fmtPct(p.ftp)+"</td><td>"+fmtPct(p.efg)+"</td><td>"+fmtPct(p.ts)+"</td><td>"+p.minuteShare.toFixed(1)+"%</td><td>"+p.pts+"</td><td>"+p.reb+"</td><td>"+p.orb+"</td><td>"+p.drb+"</td><td>"+p.ast+"</td><td>"+p.stl+"</td><td>"+p.blk+"</td><td>"+p.to+"</td><td>"+p.pf+"</td></tr>").join("");
+ const status=$("productionStatus");
+ if(status)status.textContent="Player Impact pairs GameChanger season production with Coach's Vision minutes. Minutes are the lead measure; per-20 rates show production relative to time on court. GAMES TRACKED shows saved games with minutes / imported season GP. Rates stay blank until tracked games cover the imported GP. This is a season-level comparison, not proof of impact in a specific game or while paired with a particular lineup.";
+}
+
+function lineupAdvantageByJersey(){
+ const out={};
+ readGameArchive().forEach(g=>(g.rotationStints||[]).forEach(st=>{
+  const sec=Math.max(0,Number(st.startRemaining)-Number(st.endRemaining));
+  if(st.manualCredit||sec<=0||!Array.isArray(st.lineup)||st.ourStart==null||st.oppStart==null||st.ourEnd==null||st.oppEnd==null)return;
+  const diff=(Number(st.ourEnd)-Number(st.ourStart))-(Number(st.oppEnd)-Number(st.oppStart));
+  st.lineup.forEach(name=>{const player=roster.find(p=>p.name===name);if(!player)return;const key=String(player.number||"");if(!key)return;if(!out[key])out[key]={minutes:0,diff:0,stints:0};out[key].minutes+=sec/60;out[key].diff+=diff;out[key].stints++});
+ }));
+ Object.values(out).forEach(v=>v.per20=v.minutes>0?v.diff/v.minutes*20:null);return out;
+}
+function renderImpactReport(){
+ const el=$("impactRows");if(!el)return;
+ const mins=productionMinutes(),lineupImpact=lineupAdvantageByJersey();
+ const rows=seasonPlayers.map(p=>{
+  const minutes=mins.totals[String(p.j)]||0,games=mins.games[String(p.j)]||0,lineup=lineupImpact[String(p.j)]||{minutes:0,diff:0,stints:0};
+  const fg=shootingParts(p.fg),three=shootingParts(p.three),ft=shootingParts(p.ft);
+  const covered=minutes>0&&games>=Number(p.gp||0);
+  const rate=v=>minutes?(Number(v)||0)/minutes*20:null;
+  const pts20=rate(p.pts),reb20=rate(p.reb),ast20=rate(p.ast),stl20=rate(p.stl),blk20=rate(p.blk),to20=rate(p.to);
+  // Transparent weighted box-score index; hustle events not in GameChanger are not included.
+  const weighted=minutes?((Number(p.pts)||0)+1.2*(Number(p.reb)||0)+2*(Number(p.ast)||0)+2*(Number(p.stl)||0)+2*(Number(p.blk)||0)-1.5*(Number(p.to)||0))/minutes*20:null;
+  return {...p,minutes,games,covered,pts20,reb20,ast20,stl20,blk20,to20,weighted,lineup};
+ });
+ const eligible=rows.filter(p=>p.weighted!==null&&p.covered);
+ const teamAvg=eligible.length?eligible.reduce((a,p)=>a+p.weighted,0)/eligible.length:null;
+ el.innerHTML=rows.sort((a,b)=>(b.weighted??-1)-(a.weighted??-1)).map(p=>{
+  const score=p.weighted!==null&&teamAvg>0?p.weighted/teamAvg*100:null;
+  const fmt=v=>v===null?"—":v.toFixed(1);
+  const label=score===null?(p.minutes?"PROVISIONAL":"AWAITING MINUTES"):score>=110?"ABOVE TEAM AVG":score<=90?"BELOW TEAM AVG":"NEAR TEAM AVG";
+  return "<tr><td><strong>#"+esc(p.j)+" "+esc(p.n)+"</strong></td><td><strong style='color:var(--gold)'>"+p.minutes.toFixed(1)+"</strong></td><td>"+p.games+"/"+p.gp+"</td><td><strong>"+(score===null?"—":score.toFixed(0)+"%")+"</strong></td><td>"+(p.lineup.minutes>=1?(p.lineup.per20>0?"+":"")+p.lineup.per20.toFixed(1):"—")+"</td><td>"+(p.lineup.minutes?p.lineup.minutes.toFixed(1):"—")+"</td><td>"+fmt(p.pts20)+"</td><td>"+fmt(p.reb20)+"</td><td>"+fmt(p.ast20)+"</td><td>"+fmt(p.stl20)+"</td><td>"+fmt(p.blk20)+"</td><td>"+fmt(p.to20)+"</td><td>"+label+"</td></tr>";
+ }).join("");
+ const status=$("impactStatus");
+ if(status)status.textContent="Calculated from imported cumulative GameChanger totals and saved Coach's Vision minutes, matched by jersey number. Impact % is a relative index: 100 = average among players with complete tracked-game coverage. Provisional per-20 rates appear as soon as minutes exist, but the impact index waits for coverage of the player's imported GP. This is a coaching prompt, not a verdict; tiny samples can swing sharply. LINEUP +/- /20 is the net score differential per 20 minutes for completed recorded stints involving that player, shared equally across the five players on court. It requires manually entered score changes and at least one minute of recorded stint time; it is not causal proof or same-game GameChanger production. Hustle plays absent from the box score still need coach tags.";
+}
+
+renderProductionLines();renderImpactReport();
+
+// GameChanger season CSV preview. This report contains cumulative season totals, not game-by-game rows.
+function parseCsvLine(line){
+ let out=[],value="",quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'&&quoted&&line[i+1]==='"'){value+='"';i++}
+  else if(c==='"'){quoted=!quoted}
+  else if(c===","&&!quoted){out.push(value);value=""}
+  else{value+=c}
+ }
+ out.push(value);return out;
+}
+$("importStatsButton").onclick=()=>$("statsFile").click();
+$("exportProduction").onclick=()=>{
+ const mins=productionMinutes();
+ const rows=[["Player","Jersey","Minutes","Games tracked","Minutes per game","Minute share","GP","PTS","PTS per 20 min","REB per 20 min","AST per 20 min","STL per 20 min","BLK per 20 min","TO per 20 min","FG","FG%","3PT","3PT%","FT","FT%","eFG%","TS%","REB","ORB","DRB","AST","STL","BLK","TO","PF"]];
+ seasonPlayers.forEach(p=>{const k=String(p.j),m=mins.totals[k]||0,matched=mins.games[k]||0;const fg=shootingParts(p.fg),three=shootingParts(p.three),ft=shootingParts(p.ft),teamMins=Object.values(mins.totals).reduce((a,b)=>a+b,0),efg=fg.att?fmtPct((fg.made+.5*three.made)/fg.att*100):"",tsa=fg.att+.44*ft.att,ts=tsa?fmtPct(p.pts/(2*tsa)*100):"";const covered=m>0&&matched>=Number(p.gp||0),rate=v=>covered?((Number(v)||0)/m*20).toFixed(2):"";rows.push([p.n,p.j,m.toFixed(1),matched,matched?(m/matched).toFixed(1):"",teamMins?(m/teamMins*100).toFixed(1)+"%":"",p.gp,p.pts,rate(p.pts),rate(p.reb),rate(p.ast),rate(p.stl),rate(p.blk),rate(p.to),p.fg,fmtPct(p.fgp&&p.fgp!=="—"?Number(String(p.fgp).replace("%","")):pct(fg.made,fg.att)),p.three,fmtPct(p.threep&&p.threep!=="—"?Number(String(p.threep).replace("%","")):pct(three.made,three.att)),p.ft,p.ftp,efg,ts,p.reb,p.orb,p.drb,p.ast,p.stl,p.blk,p.to,p.pf])});
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="coach-vision-player-production.csv";a.click();URL.revokeObjectURL(u);
+};
+$("statsFile").onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const status=$("statsStatus"),preview=$("statsPreview"),validation=$("statsValidation");
+ status.textContent="Reading "+file.name+"…";preview.innerHTML="";validation.textContent="";
+ try{
+  const lines=(await file.text()).replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());
+  const rows=lines.map(parseCsvLine);
+  const headerIndex=rows.findIndex(r=>r.includes("Number")&&r.includes("Last")&&r.includes("First")&&r.includes("PTS")&&r.includes("REB"));
+  if(headerIndex<0)throw new Error("This doesn't look like a GameChanger season stats export. Choose the season stats CSV.");
+  const header=rows[headerIndex],index=key=>header.indexOf(key);
+  const players=[];
+  const dataRows=rows.slice(headerIndex+1);
+  const totals=dataRows.find(r=>r[index("Last")]==="Totals");
+  const unassigned=dataRows.find(r=>r[index("Last")]==="Unassigned");
+  for(const r of dataRows){
+   const number=r[index("Number")],last=r[index("Last")],first=r[index("First")];
+   if(!number||!first||last==="Totals"||last==="Unassigned"||!/^\\d+$/.test(number))continue;
+   const val=key=>index(key)>=0?r[index(key)]:"";
+   const pct=(key,made,att)=>val(key)||((Number(val(made))||0)+"/"+(Number(val(att))||0));
+   players.push({number,name:first+" "+last,gp:Number(val("GP"))||0,gs:Number(val("GS"))||0,pts:Number(val("PTS"))||0,ppg:Number(val("PPG"))||0,pf:Number(val("PF"))||0,fg:val("FG")||((val("FGM")||"0")+"-"+(val("FGA")||"0")),three:val("3PT")||((val("3PM")||"0")+"-"+(val("3PA")||"0")),ft:val("FT")||((val("FTM")||"0")+"-"+(val("FTA")||"0")),reb:Number(val("REB"))||0,orb:Number(val("ORB"))||0,drb:Number(val("DRB"))||0,ast:Number(val("AST"))||0,stl:Number(val("STL"))||0,blk:Number(val("BLK"))||0,to:Number(val("TO"))||0,fgp:val("FG%")||"—",threep:val("3PT%")||"—",ftp:val("FT%")||"—"});
+  }
+  if(!players.length)throw new Error("No player rows were found in this CSV.");
+  const sum=key=>players.reduce((a,p)=>a+(Number(p[key])||0),0);
+  const teamPoints=Number(totals?.[index("PTS")])||0;
+  const teamRebounds=Number(totals?.[index("REB")])||0;
+  const unassignedPoints=Number(unassigned?.[index("PTS")])||0;
+  const pointsMatch=sum("pts")+unassignedPoints===teamPoints;
+  const reboundsMatch=sum("reb")===teamRebounds;
+  preview.innerHTML="<table><thead><tr><th>PLAYER</th><th>GP</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th></tr></thead><tbody>"+players.map(p=>"<tr><td>#"+esc(p.number)+" "+esc(p.name)+"</td><td>"+esc(p.gp)+"</td><td>"+esc(p.pts)+"</td><td>"+esc(p.reb)+"</td><td>"+esc(p.ast)+"</td><td>"+esc(p.stl)+"</td><td>"+esc(p.blk)+"</td></tr>").join("")+"</tbody></table>";
+  status.textContent="Preview ready: "+players.length+" player records found in "+file.name+".";
+  const normalized=players.map(p=>({n:p.name,j:Number(p.number),gp:p.gp,gs:p.gs,pts:p.pts,ppg:p.ppg,pf:p.pf,fg:p.fg,three:p.three,ft:p.ft,reb:p.reb,orb:p.orb,drb:p.drb,ast:p.ast,stl:p.stl,blk:p.blk,to:p.to,fgp:p.fgp,threep:p.threep,ftp:p.ftp}));
+  cvPreviewStorage.setItem("coachvision_gamechanger_season_v1",JSON.stringify({file:file.name,importedAt:new Date().toISOString(),players:normalized,teamPoints,teamRebounds,unassignedPoints}));
+  seasonPlayers.splice(0,seasonPlayers.length,...normalized);renderSeasonPlayers();renderProductionLines();renderImpactReport();
+  validation.textContent="Imported and saved on this device. Points "+(pointsMatch?"reconcile":"do not reconcile")+" ("+sum("pts")+" player points + "+unassignedPoints+" unassigned vs. "+teamPoints+" team total). Rebounds "+(reboundsMatch?"reconcile":"do not reconcile")+" ("+sum("reb")+" player rebounds vs. "+teamRebounds+" team total). This file contains cumulative season stats, not game-by-game production.";
+ }catch(err){status.textContent=err.message;status.style.borderLeftColor="#ef6b73"}
+};
+
+// Supabase cloud account connection. The publishable key is intended for browser use;
+// all access is restricted by the database's Row Level Security policies.
+let cloudClient=null,cloudTeamRows=[];
+function cloudMessage(message,isError=false){const el=$("cloudStatus");el.textContent=message;el.style.borderLeftColor=isError?"#ef6b73":"var(--gold)";}
+function cloudReady(){return !!(window.supabase&&window.SUPABASE_URL&&window.SUPABASE_ANON_KEY);}
+async function loadCloudTeams(){
+  if(!cloudClient)return;
+  const {data,error}=await cloudClient.from("teams").select("id,name").order("created_at",{ascending:true});
+  if(error){$("cloudTeams").textContent="Could not load team workspaces: "+error.message;return;}
+  cloudTeamRows=data||[];
+  $("cloudTeams").textContent=cloudTeamRows.length?"Connected team workspace: "+cloudTeamRows.map(t=>t.name).join(", "):"No team workspace is linked to this coach account yet.";
+}
+async function refreshCloudAuth(){
+  if(!cloudClient)return;
+  const {data:{session}}=await cloudClient.auth.getSession();
+  $("authPanel").classList.toggle("hidden",!!session);
+  $("signedInPanel").classList.toggle("hidden",!session);
+  if(session){
+    $("cloudUser").textContent="Signed in as "+session.user.email;
+    cloudMessage("Secure Supabase connection is active. This coach is signed in.");
+    await loadCloudTeams();
+  }else{
+    cloudMessage("Supabase is connected. Sign in or create a coach account to create the shared Team M workspace.");
+  }
+}
+if(cloudReady()){
+  cloudClient=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+  refreshCloudAuth();
+  cloudClient.auth.onAuthStateChange(()=>{setTimeout(refreshCloudAuth,0)});
+}else{
+  cloudMessage("Cloud client could not load. Check the Supabase URL, publishable key, and internet connection.",true);
+}
+$("cloudSignUp").onclick=async()=>{
+  const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+  if(!email||password.length<8){cloudMessage("Enter a valid email and a password with at least 8 characters.",true);return}
+  const {data,error}=await cloudClient.auth.signUp({email,password});
+  if(error){cloudMessage(error.message,true);return}
+  if(data.session){cloudMessage("Coach account created and signed in.");await refreshCloudAuth()}
+  else{cloudMessage("Account created. Check your email for the confirmation link, then return here and sign in.")}
+};
+$("cloudSignIn").onclick=async()=>{
+  const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;
+  if(!email||!password){cloudMessage("Enter your email and password.",true);return}
+  const {error}=await cloudClient.auth.signInWithPassword({email,password});
+  if(error){cloudMessage(error.message,true);return}
+  await refreshCloudAuth();
+};
+$("cloudSignOut").onclick=async()=>{const {error}=await cloudClient.auth.signOut();if(error)cloudMessage(error.message,true);else refreshCloudAuth()};
+$("createCloudTeam").onclick=async()=>{
+  const teamName=$("cloudTeamName").value.trim();
+  if(!teamName){cloudMessage("Enter a team name first.",true);return}
+  const {data,error}=await cloudClient.rpc("create_team",{team_name:teamName});
+  if(error){cloudMessage(error.message,true);return}
+  cloudMessage("Team workspace created successfully. Team ID: "+data);
+  await loadCloudTeams();
+};
+
+</script>
+<script>
+const clipStoreKey="coachvision_game_review_clips_v2";
+function currentReviewFile(){const url=document.getElementById("reviewDriveUrl")?.value.trim()||"",name=document.getElementById("reviewFileName")?.value.trim()||"Untitled video";let id="";try{const u=new URL(url);const m=u.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);if(u.hostname==="drive.google.com"&&m)id=m[1]}catch(e){}return {id:id||url||"no-file-selected",name}}
+function readClipNotes(){try{return JSON.parse(cvPreviewStorage.getItem(clipStoreKey)||"[]")}catch(e){return []}}
+function renderClipNotes(){
+ const list=document.getElementById("clipList"),status=document.getElementById("clipStatus"),active=document.getElementById("activeReviewFile");if(!list||!status)return;
+ const file=currentReviewFile(),notes=readClipNotes().filter(n=>n.fileKey===file.id);
+ if(active)active.textContent="Reviewing: "+file.name;
+ status.textContent=notes.length?notes.length+" coaching moment"+(notes.length===1?"":"s")+" saved for this video.":"No notes saved for this video yet.";
+ list.innerHTML=notes.length?notes.map((n,i)=>'<div class="notice" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><strong style="color:var(--gold)">'+esc(n.time)+'</strong> · '+esc(n.type)+(n.player?" · "+esc(n.player):"")+'<div style="margin-top:5px;color:#eef3fa">'+esc(n.note)+'</div><small style="color:#9db0c5">'+esc(n.date)+'</small></div><button type="button" data-delete-clip="'+i+'" style="padding:6px 9px">DELETE</button></div></div>').join(""):'<p class="hint">Saved notes for this video will appear here in timestamp order.</p>';
+ list.querySelectorAll("[data-delete-clip]").forEach(btn=>btn.addEventListener("click",()=>{const all=readClipNotes(),target=notes[Number(btn.dataset.deleteClip)];const index=all.findIndex(n=>n.fileKey===target.fileKey&&n.time===target.time&&n.type===target.type&&n.note===target.note&&n.date===target.date);if(index>=0)all.splice(index,1);cvPreviewStorage.setItem(clipStoreKey,JSON.stringify(all));renderClipNotes()}));
+}
+const saveClipButton=document.getElementById("saveClipNote");
+if(saveClipButton)saveClipButton.addEventListener("click",()=>{
+ const time=document.getElementById("clipTime").value.trim(),type=document.getElementById("clipType").value,note=document.getElementById("clipNote").value.trim(),file=currentReviewFile();
+ if(!file.id||file.id==="no-file-selected"){document.getElementById("clipStatus").textContent="Load a video file before saving notes.";return}
+ if(!/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(time)){document.getElementById("clipStatus").textContent="Enter a timestamp like 04:26 or 1:04:26.";return}
+ if(!note){document.getElementById("clipStatus").textContent="Add a coaching note before saving.";return}
+ const all=readClipNotes();all.unshift({fileKey:file.id,fileName:file.name,time,type,note,player:document.getElementById("clipPlayer").value,date:new Date().toLocaleString()});cvPreviewStorage.setItem(clipStoreKey,JSON.stringify(all));
+ document.getElementById("clipNote").value="";document.getElementById("clipTime").value="";renderClipNotes();
+});
+["reviewDriveUrl","reviewFileName"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("change",renderClipNotes)});
+renderClipNotes();
+</script>
+
+
+<script>
+// Team shot chart: manually tagged, tied to the selected video and saved locally.
+const shotStoreKey="coachvision_team_shots_v1";
+let pendingShot=null,pendingShotResult=null,activeShotHalf=1,shotHalfFiles={first:"",second:""};
+function shotGameIds(){return [...new Set([shotHalfFiles.first,shotHalfFiles.second].filter(Boolean))].length?[...new Set([shotHalfFiles.first,shotHalfFiles.second].filter(Boolean))]:[shotFile()]}
+function gameShots(){const ids=shotGameIds();return readShots().filter(s=>ids.includes(s.fileKey))}
+function shotHalfFor(s){if([1,2,3].includes(s.half))return s.half;if(shotHalfFiles.second){if(s.fileKey===shotHalfFiles.second)return 2;if(s.fileKey===shotHalfFiles.first)return 1}return 0}
+function shotHalfName(h){return h===1?"1st half":h===2?"2nd half":h===3?"Overtime":"Unassigned"}
+function pointsForShots(shots){return shots.reduce((sum,s)=>sum+(s.result==="made"?(s.zone==="Free throw"?1:s.zone==="3-point"?3:2):0),0)}
+function shotHalfPreference(id){try{const p=Number(cvPreviewStorage.getItem("cv_shot_half_"+id));return [1,2,3].includes(p)?p:1}catch(e){return 1}}
+function setShotFilmContext(which,first,second){shotHalfFiles={first:first||"",second:second||""};activeShotHalf=second?(which==="second"?(shotHalfPreference(second)===3?3:2):1):shotHalfPreference(first);}
+function switchShotHalf(h){
+ if(h===activeShotHalf)return;
+ if(h!==0&&shotHalfFiles.second){const target=h===1?"first":"second";if(shotFile()!==shotHalfFiles[target]){chooseReviewFilm(target);if(h!==3)return}}
+ clearShotDraft();
+ activeShotHalf=h;if(h){try{cvPreviewStorage.setItem("cv_shot_half_"+shotFile(),String(h))}catch(e){}}
+ syncShotDraft();renderShots();
+}
+function updateShotHalfControls(all){
+ const legacy=all.filter(s=>shotHalfFor(s)===0);
+ if(activeShotHalf===0&&!legacy.length)activeShotHalf=shotHalfFiles.second&&shotFile()===shotHalfFiles.second?2:shotHalfPreference(shotHalfFiles.first);
+ [1,2,3,0].forEach(h=>{const items=all.filter(s=>shotHalfFor(s)===h),b=shotEl("shotHalf"+h);b.setAttribute("aria-pressed",String(activeShotHalf===h));shotEl("shotHalf"+h+"Total").textContent=h?pointsForShots(items)+" pts · "+items.length+" "+(items.length===1?"shot":"shots"):items.length+" shots";if(h===0)b.hidden=!items.length});
+ const readOnly=activeShotHalf===0;["shotMade","shotMissed","shotFreeThrow"].forEach(id=>shotEl(id).disabled=readOnly);
+ if(readOnly)shotEl("saveShot").disabled=true;
+ shotEl("shotHalfHint").textContent=readOnly?"Earlier shots have no recorded half. Assign them below to include them in the correct half.":"Logging "+shotHalfName(activeShotHalf)+" · "+(shotHalfFiles.second?"Corresponding half footage selected.":"Same game video; switch period at halftime or overtime.")+(legacy.length?" "+legacy.length+" earlier shots still unassigned.":"");
+}
+function shotFile(){return currentReviewFile().id}
+function readShots(){try{return JSON.parse(cvPreviewStorage.getItem(shotStoreKey)||"[]")}catch(e){return []}}
+function zoneForShot(x,y){const d=Math.hypot(x-250,y-45);if(x>=190&&x<=310&&y>=8&&y<=205)return "Paint";if((y<=108&&(x<=55||x>=445))||(y>108&&d>=205))return "3-point";return "Mid-range"}
+function renderShots(){
+ const all=gameShots(),markers=shotEl("shotMarkers"),log=shotEl("shotLog"),summary=shotEl("shotSummary");if(!markers)return;
+ updateShotHalfControls(all);
+ const shots=all.filter(s=>shotHalfFor(s)===activeShotHalf);
+ shotEl("shotUndo").disabled=!shots.length||activeShotHalf===0;
+ // Separate closely overlapping markers for the display only; preserve original coordinates in storage and reports.
+ const placed=[];
+ markers.innerHTML=shots.map(s=>{
+  const x=Number(s.x),y=Number(s.y),fits=(px,py)=>px>=12&&px<=488&&py>=12&&py<=458&&placed.every(p=>Math.hypot(p.x-px,p.y-py)>=19);
+  let px=x,py=y;
+  if(!fits(x,y)&&placed.some(p=>Math.hypot(p.x-x,p.y-y)<19)){
+   outer:for(let radius of [20,28,36])for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,cx=x+radius*Math.cos(a),cy=y+radius*Math.sin(a);
+    if(fits(cx,cy)&&(s.zone==="Free throw"||zoneForShot(cx,cy)===s.zone)){px=cx;py=cy;break outer}
+   }
+  }
+  placed.push({x:px,y:py});
+  return shotSymbol(s.result,px,py,false,esc(s.zone+" · "+s.result+" · "+s.time));
+ }).join("");
+ const groups={"Paint":{made:0,att:0},"Mid-range":{made:0,att:0},"3-point":{made:0,att:0},"Free throw":{made:0,att:0}};
+ shots.forEach(s=>{const g=groups[s.zone];if(g){g.att++;if(s.result==="made")g.made++}});
+ const fg=shots.filter(s=>s.zone!=="Free throw"),fgMade=fg.filter(s=>s.result==="made").length,percent=(m,a)=>a?Math.round(m/a*100)+"%":"—";
+ summary.innerHTML='<div class="shot-stat"><small>'+shotHalfName(activeShotHalf).toUpperCase()+' POINTS</small><strong>'+pointsForShots(shots)+'</strong></div><div class="shot-stat"><small>FIELD GOALS</small><strong>'+fgMade+'/'+fg.length+'</strong><small>'+percent(fgMade,fg.length)+' FG</small></div>'+Object.entries(groups).map(([k,v])=>'<div class="shot-stat"><small>'+k.toUpperCase()+'</small><strong>'+v.made+'/'+v.att+'</strong><small>'+percent(v.made,v.att)+' MADE</small></div>').join("");
+ log.innerHTML=shots.length?'<div class="eyebrow" style="margin:8px 0">'+shotHalfName(activeShotHalf).toUpperCase()+' SHOT LOG · '+shots.length+' ATTEMPTS</div>'+shots.slice().reverse().map(s=>'<div class="shot-log-row"><span><strong>'+esc(s.time)+'</strong> · '+esc(s.zone)+' · <span style="color:'+(s.result==="made"?'var(--green)':'#f06a72')+'">'+esc(s.result.toUpperCase())+'</span>'+((s.player?' · '+esc(s.player):'')+(s.note?' · '+esc(s.note):''))+'</span><div class="cv-shot-log-actions">'+(activeShotHalf!==1?'<button type="button" data-shot-move="'+esc(s.id)+'" data-half="1" title="Assign to first half">1ST</button>':'')+(activeShotHalf!==2?'<button type="button" data-shot-move="'+esc(s.id)+'" data-half="2" title="Assign to second half">2ND</button>':'')+(activeShotHalf!==3?'<button type="button" data-shot-move="'+esc(s.id)+'" data-half="3" title="Assign to overtime">OT</button>':'')+'<button type="button" data-shot-delete="'+esc(s.id)+'">DELETE</button></div></div>').join(""):'<p class="hint">No shots logged for '+shotHalfName(activeShotHalf).toLowerCase()+' yet.</p>';
+ log.querySelectorAll("[data-shot-move]").forEach(b=>b.onclick=()=>{
+  const records=readShots(),target=records.find(s=>s.id===b.dataset.shotMove),half=Number(b.dataset.half);if(!target||![1,2,3].includes(half))return;
+  target.half=half;try{cvPreviewStorage.setItem(shotStoreKey,JSON.stringify(records))}catch(e){shotEl("shotStatus").textContent="Could not update the shot. Try again.";return}
+  renderShots();syncShotDraft("Shot moved to "+shotHalfName(half)+".");
+ });
+ log.querySelectorAll("[data-shot-delete]").forEach(b=>b.onclick=()=>{try{cvPreviewStorage.setItem(shotStoreKey,JSON.stringify(readShots().filter(s=>s.id!==b.dataset.shotDelete)))}catch(e){shotEl("shotStatus").textContent="Could not remove the shot. Try again.";return}renderShots();syncShotDraft("Shot removed.")});
+}
+function shotSymbol(result,x,y,preview=false,label=""){
+  x=Number(x);y=Number(y);if(!Number.isFinite(x)||!Number.isFinite(y))return "";
+  const made=result==="made",missed=result==="missed",color=made?"#128457":missed?"#b52c42":"#ad7c14",radius=preview?18:13;
+  const shape=made?'<path d="M-7 0L-2 5L7 -6" class="cv-shot-glyph"/>':missed?'<path d="M-6 -6L6 6M6 -6L-6 6" class="cv-shot-glyph"/>':'<circle r="4" fill="white"/>';
+  return '<g class="cv-shot-symbol" transform="translate('+x+' '+y+') scale(.8)"><title>'+label+'</title>'+(preview?'<circle r="23" fill="none" stroke="white" stroke-width="2.5" stroke-dasharray="4 3"/>':'')+'<circle r="'+radius+'" fill="'+color+'" stroke="white" stroke-width="2.5"/>'+shape+'</g>';
+}
+const shotCourt=document.getElementById("shotCourt");
+function shotEl(id){return document.getElementById(id)}
+function syncShotDraft(message,retry=false){
+  const ready=activeShotHalf!==0&&!!pendingShot&&!!pendingShotResult;
+  ["made","missed"].forEach(r=>shotEl(r==="made"?"shotMade":"shotMissed").setAttribute("aria-pressed",String(pendingShotResult===r)));
+  const cursor=shotEl("shotCursor");
+  cursor.innerHTML=pendingShot?shotSymbol(pendingShotResult,pendingShot.x,pendingShot.y,true):"";
+  cursor.style.display=pendingShot?"block":"none";
+  shotEl("saveShot").disabled=!ready;
+  shotEl("saveShot").hidden=!(ready&&retry);
+  shotEl("saveShot").textContent="RETRY SAVE "+(pendingShotResult==="made"?"MAKE":"MISS");
+  shotEl("shotClearDraft").hidden=!pendingShot&&!pendingShotResult;
+  shotEl("shotStatus").textContent=message||(!activeShotHalf?"Assign earlier shots from the log.":!pendingShot&&!pendingShotResult?"Choose Made or Missed, then tap the court to save each shot.":!pendingShot?"Tap the court to save another "+(pendingShotResult==="made"?"make":"miss")+", or switch result.":!pendingShotResult?"Location selected · "+pendingShot.zone+". Choose Made or Missed to save.":"Release on the court to save "+(pendingShotResult==="made"?"make":"miss")+" · "+pendingShot.zone+".");
+}
+function clearShotDraft(message){pendingShot=null;pendingShotResult=null;syncShotDraft(message)}
+function shotPoint(e){
+  let x,y;const matrix=shotCourt.getScreenCTM?.();
+  if(matrix){const point=shotCourt.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const local=point.matrixTransform(matrix.inverse());x=local.x;y=local.y}
+  else{const r=shotCourt.getBoundingClientRect();x=(e.clientX-r.left)/r.width*500;y=(e.clientY-r.top)/r.height*470}
+  return Number.isFinite(x)&&Number.isFinite(y)&&x>=8&&x<=492&&y>=8&&y<=462?{x:Math.round(x),y:Math.round(y),zone:zoneForShot(x,y)}:null;
+}
+function placeShot(e){if(!activeShotHalf)return false;const point=shotPoint(e);if(point){pendingShot=point;syncShotDraft();return true}return false}
+function commitPendingShot(){
+  if(!activeShotHalf||!pendingShot||!pendingShotResult)return false;
+  let entered=shotEl("shotTime").value.trim();
+  if(!entered&&typeof nativeActive==="function"&&nativeActive()&&cvNative.readyState>=1&&Number.isFinite(cvNative.currentTime)){entered=cvTimeString(cvNative.currentTime)}
+  if(entered&&!/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(entered)){syncShotDraft("Enter a timestamp like 04:26, or leave it blank. Then retry saving.",true);shotEl("shotTime").focus();return false}
+  const file=currentReviewFile();if(!file.id||file.id==="no-file-selected"){syncShotDraft("Enter the video link/name first, then retry.",true);return false}
+  const all=readShots(),result=pendingShotResult,zone=pendingShot.zone,time=entered||"Not timed";
+  all.push({id:String(Date.now())+Math.random().toString(16).slice(2),fileKey:file.id,fileName:file.name,half:activeShotHalf,time,zone,x:pendingShot.x,y:pendingShot.y,result,player:shotEl("shotPlayer").value,note:shotEl("shotNote").value.trim(),date:new Date().toISOString()});
+  try{cvPreviewStorage.setItem(shotStoreKey,JSON.stringify(all))}catch(e){syncShotDraft("Shot could not be saved. Check browser storage and retry.",true);return false}
+  // Clear only the completed location and one-shot details. Keep the result armed for the next shot.
+  pendingShot=null;shotEl("shotNote").value="";shotEl("shotTime").value="";
+  const count=gameShots().filter(s=>shotHalfFor(s)===activeShotHalf).length;
+  renderShots();
+  syncShotDraft("✓ "+(result==="made"?"Make":"Miss")+" saved · "+zone+" · "+count+" "+(count===1?"shot":"shots")+" in "+shotHalfName(activeShotHalf)+". Tap to add another or switch result.");
+  return true;
+}
+function cancelShotPlacement(){pendingShot=null;syncShotDraft()}
+if(shotCourt){
+  let activePointer=null;
+  shotCourt.addEventListener("pointerdown",e=>{if(e.button!==0||!e.isPrimary||!activeShotHalf)return;if(placeShot(e)){activePointer=e.pointerId;shotCourt.setPointerCapture(e.pointerId);e.preventDefault()}});
+  shotCourt.addEventListener("pointermove",e=>{if(activePointer===e.pointerId)placeShot(e)});
+  shotCourt.addEventListener("pointerup",e=>{if(activePointer!==e.pointerId)return;activePointer=null;if(placeShot(e)){if(pendingShotResult)commitPendingShot()}else cancelShotPlacement()});
+  shotCourt.addEventListener("pointercancel",()=>{if(activePointer!==null){activePointer=null;cancelShotPlacement()}});
+  shotCourt.addEventListener("lostpointercapture",()=>{if(activePointer!==null){activePointer=null;cancelShotPlacement()}});
+  for(const result of ["made","missed"]){
+    const button=shotEl(result==="made"?"shotMade":"shotMissed");
+    let dragPointer=null,dragged=false,skipClick=false;
+    button.onclick=()=>{if(skipClick){skipClick=false;return}if(!activeShotHalf)return;pendingShotResult=result;if(pendingShot)commitPendingShot();else syncShotDraft()};
+    button.addEventListener("pointerdown",e=>{if(e.button!==0||!e.isPrimary||!activeShotHalf)return;skipClick=false;dragged=false;pendingShotResult=result;syncShotDraft();dragPointer=e.pointerId;button.setPointerCapture(e.pointerId)});
+    button.addEventListener("pointermove",e=>{if(dragPointer===e.pointerId&&placeShot(e))dragged=true});
+    button.addEventListener("pointerup",e=>{if(dragPointer!==e.pointerId)return;dragPointer=null;if(placeShot(e)){skipClick=true;commitPendingShot()}else if(dragged){skipClick=true;cancelShotPlacement()}});
+    button.addEventListener("pointercancel",()=>{if(dragPointer!==null){dragPointer=null;skipClick=true;if(dragged)cancelShotPlacement()}});
+    button.addEventListener("lostpointercapture",()=>{if(dragPointer!==null){dragPointer=null;skipClick=true;if(dragged)cancelShotPlacement()}});
+  }
+  shotEl("shotClearDraft").onclick=()=>clearShotDraft();
+  shotEl("saveShot").onclick=commitPendingShot;
+  shotEl("shotUndo").onclick=()=>{
+    if(!activeShotHalf)return;const all=readShots(),latest=gameShots().filter(s=>shotHalfFor(s)===activeShotHalf).at(-1);if(!latest)return;
+    try{cvPreviewStorage.setItem(shotStoreKey,JSON.stringify(all.filter(s=>s.id!==latest.id)))}catch(e){syncShotDraft("Could not undo shot. Try again.");return}
+    renderShots();syncShotDraft("Last "+(latest.result==="made"?"make":"miss")+" removed from "+shotHalfName(activeShotHalf)+".");
+  };
+  shotEl("shotFreeThrow").onclick=()=>{if(!activeShotHalf)return;pendingShot={x:250,y:205,zone:"Free throw"};if(pendingShotResult)commitPendingShot();else syncShotDraft()};
+  [1,2,3,0].forEach(h=>shotEl("shotHalf"+h).onclick=()=>switchShotHalf(h));
+  syncShotDraft();
+}
+["reviewDriveUrl","reviewFileName"].forEach(id=>document.getElementById(id)?.addEventListener("change",renderShots));
+renderShots();
+</script>
+<script>
+let reviewFilms={first:{name:"First half",url:"https://drive.google.com/file/d/1Sx6AllVIizeXcNH4ZBhoQ2gImXDckdZb/view?usp=drive_link"},second:{name:"Second half",url:"https://drive.google.com/file/d/1TBIHJ_IAxDy1zwsG9iGOAFhcBMfhUG1m/view?usp=drive_link"}};
+function chooseReviewFilm(which,autoLoad=true){const f=reviewFilms[which];if(!f)return;const oldId=driveFileId(document.getElementById("reviewDriveUrl").value),newId=driveFileId(f.url),player=document.getElementById("drivePlayer"),frame=document.getElementById("driveVideoFrame");clearShotDraft();document.getElementById("reviewFileName").value=f.name;document.getElementById("reviewDriveUrl").value=f.url;setShotFilmContext(which,driveFileId(reviewFilms.first?.url),driveFileId(reviewFilms.second?.url));document.getElementById("firstHalfFilm").classList.toggle("gold",which==="first");document.getElementById("secondHalfFilm").classList.toggle("gold",which==="second");if(oldId!==newId){delete document.getElementById("cvStatTime").dataset.markedFilm;frame.style.display="none";player.removeAttribute("src");delete player.dataset.fileId;const local=document.getElementById("localReviewVideo");local.pause();local.removeAttribute("src");delete local.dataset.fileId;local.load();document.getElementById("reviewVideoTime").value="";document.getElementById("clipTime").value="";document.getElementById("shotTime").value="";document.getElementById("cvStatTime").value="";document.getElementById("cvCaptureStatus").textContent="";document.getElementById("driveVideoStatus").textContent=f.name+" selected."}renderClipNotes();renderShots();if(autoLoad&&!document.getElementById("review").classList.contains("hidden"))activateReviewVideo(false)}
+document.getElementById("firstHalfFilm").addEventListener("click",()=>chooseReviewFilm("first"));
+document.getElementById("secondHalfFilm").addEventListener("click",()=>chooseReviewFilm("second"));
+chooseReviewFilm("first",false);
+function driveFileId(value){try{const u=new URL(value);if(u.protocol!=="https:"||u.hostname!=="drive.google.com")return null;const m=u.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);const id=m?m[1]:/^\/(open|uc)\/?$/.test(u.pathname)?u.searchParams.get("id"):null;return id&&/^[A-Za-z0-9_-]+$/.test(id)?id:null}catch(e){return null}}
+function normalizedDriveUrl(value,mode){const id=driveFileId(value);if(!id)return "";const source=new URL(value),u=new URL("https://drive.google.com/file/d/"+id+"/"+mode);const rk=source.searchParams.get("resourcekey");if(rk)u.searchParams.set("resourcekey",rk);return u.href}
+function selectedDrivePlayback(){const original=document.getElementById("reviewDriveUrl").value.trim(),f=Object.values(reviewFilms).find(f=>f&&driveFileId(f.url)===driveFileId(original));return {url:f?.proxy||original,optimized:!!f?.proxy}}
+function loadDriveVideo(force=false){
+ const original=document.getElementById("reviewDriveUrl").value.trim(),id=driveFileId(original),selected=selectedDrivePlayback(),src=normalizedDriveUrl(selected.url,"preview"),status=document.getElementById("driveVideoStatus"),frame=document.getElementById("driveVideoFrame"),player=document.getElementById("drivePlayer");
+ if(!id||!src){status.textContent="No valid Google Drive film is selected.";frame.style.display="none";player.removeAttribute("src");delete player.dataset.fileId;return}
+ document.getElementById("cvSourceLabel").textContent=selected.optimized?"Optimized viewing copy · Drive player":"Original film · Drive player";
+ frame.style.display="block";if(!force&&player.dataset.fileId===id&&player.dataset.previewSrc===src)return;
+ player.dataset.fileId=id;player.dataset.previewSrc=src;player.src=src;status.textContent="Loading "+(selected.optimized?"optimized viewing copy":"original film")+". Press Play when available. If Drive is processing, choose Play Downloaded File Here or retry later.";
+}
+window.cvReviewActivate=()=>{if(!document.getElementById("review").classList.contains("hidden"))activateReviewVideo(false)};
+document.getElementById("drivePlayer").addEventListener("load",()=>{const p=document.getElementById("drivePlayer");if(p.dataset.fileId)document.getElementById("driveVideoStatus").textContent="Drive preview opened. Press Play if available. If Drive is still processing, play a downloaded copy here or retry later.";});
+function cvSplitReview(){return getComputedStyle(document.getElementById("reviewVideoCard")).overflowY==="auto"}
+function cvScrollFilm(){const film=document.getElementById("reviewVideoCard");if(cvSplitReview())film.scrollTo({top:0,behavior:"smooth"});else film.scrollIntoView({block:"start",behavior:"smooth"})}
+["clipBackFilm","shotBackFilm","statBackFilm"].forEach(id=>document.getElementById(id).addEventListener("click",cvScrollFilm));
+document.getElementById("jumpReviewDone").addEventListener("click",()=>document.getElementById("filmReportPanel").scrollIntoView({block:"start",behavior:"smooth"}));
+
+const cvLocalFiles=new Map(),cvLocalEnabled=new Set();
+const cvEl=id=>document.getElementById(id);
+const cvNative=cvEl("localReviewVideo"),cvIframe=cvEl("drivePlayer");
+function currentFilmId(){return driveFileId(cvEl("reviewDriveUrl").value)}
+function nativeActive(){return !!(cvLocalEnabled.has(currentFilmId())&&cvNative.dataset.fileId===currentFilmId()&&cvNative.getAttribute("src"))}
+function hideControl(id,hide){const e=cvEl(id);e.hidden=hide;e.style.display=hide?"none":""}
+function activateReviewVideo(force=false){
+ const id=currentFilmId(),local=cvLocalFiles.get(id);
+ if(local&&cvLocalEnabled.has(id)){
+  cvIframe.style.display="none";cvIframe.removeAttribute("src");delete cvIframe.dataset.fileId;
+  cvNative.style.display="block";cvEl("driveVideoFrame").style.display="block";if(cvNative.dataset.fileId!==id||cvNative.getAttribute("src")!==local.url){cvNative.pause();cvNative.src=local.url;cvNative.dataset.fileId=id;cvNative.load()}
+  hideControl("nativePausePlay",false);hideControl("returnDriveVideo",false);hideControl("loadDriveVideo",true);hideControl("cvManualTime",true);
+  cvEl("cvSourceLabel").textContent="Local video · automatic timestamps";cvEl("driveVideoStatus").textContent="Local "+cvEl("reviewFileName").value.toLowerCase()+": "+local.name+". Confirm this is the matching footage. Mark Clip pauses; shot tagging captures the time without pausing.";
+ }else{
+  cvNative.pause();cvNative.style.display="none";if(cvNative.getAttribute("src")){cvNative.removeAttribute("src");delete cvNative.dataset.fileId;cvNative.load()}
+  cvIframe.style.display="block";hideControl("nativePausePlay",true);hideControl("returnDriveVideo",true);hideControl("loadDriveVideo",false);hideControl("cvManualTime",false);loadDriveVideo(force);
+ }
+ cvUpdatePlay();cvRefreshMarkers();
+}
+function cvUpdatePlay(){cvEl("nativePausePlay").textContent=cvNative.paused?"▶ PLAY":"Ⅱ PAUSE"}
+["play","pause","ended"].forEach(event=>cvNative.addEventListener(event,cvUpdatePlay));
+cvNative.addEventListener("error",()=>{if(nativeActive())cvEl("driveVideoStatus").textContent="This local video format could not be played by the browser. Select an H.264 MP4 or return to Drive."});
+cvEl("nativePausePlay").addEventListener("click",()=>{if(!nativeActive())return;if(cvNative.paused)cvNative.play().catch(()=>{cvEl("cvCaptureStatus").textContent="Playback could not start. Use the controls in the player."});else cvNative.pause()});
+cvEl("chooseLocalVideo").addEventListener("click",()=>cvEl("localVideoFile").click());
+cvEl("localVideoFile").addEventListener("change",e=>{
+ const file=e.target.files?.[0],id=currentFilmId();if(!file||!id)return;
+ if(!file.type.startsWith("video/")&&!/\.(mp4|mov|m4v|webm)$/i.test(file.name)){cvEl("cvCaptureStatus").textContent="Choose a video file.";return}
+ const old=cvLocalFiles.get(id);if(old)URL.revokeObjectURL(old.url);
+ cvLocalFiles.set(id,{url:URL.createObjectURL(file),name:file.name});cvLocalEnabled.add(id);e.target.value="";activateReviewVideo(false);
+});
+cvEl("returnDriveVideo").addEventListener("click",()=>{cvLocalEnabled.delete(currentFilmId());activateReviewVideo(true)});
+window.addEventListener("pagehide",()=>{for(const x of cvLocalFiles.values())URL.revokeObjectURL(x.url)});
+cvEl("reviewFullscreen").addEventListener("click",async()=>{
+ const frame=cvEl("driveVideoFrame"),target=nativeActive()?cvNative:frame;
+ try{if(document.fullscreenElement){await document.exitFullscreen();return}
+ if(target.requestFullscreen){await target.requestFullscreen();return}
+ if(nativeActive()&&cvNative.webkitEnterFullscreen){cvNative.webkitEnterFullscreen();return}
+ if(frame.webkitRequestFullscreen){frame.webkitRequestFullscreen();return}
+ }catch(e){}
+ cvEl("cvCaptureStatus").textContent="Use the fullscreen icon inside the player. On iPad you may also open the film in Google Drive.";
+});
+function cvTimeString(sec){const n=Math.max(0,Math.floor(sec)),h=Math.floor(n/3600),m=Math.floor(n/60)%60,s=n%60;return (h?h+":"+String(m).padStart(2,"0"):String(Math.floor(n/60)).padStart(2,"0"))+":"+String(s).padStart(2,"0")}
+function cvSeconds(t){return String(t).split(":").reduce((a,b)=>a*60+Number(b),0)}
+function cvSelectTool(kind){const ids={clip:"clipReviewCard",shot:"shotChartCard",stat:"statReviewCard",ai:"cvAiReviewCard"},tabs={clip:"cvTabClip",shot:"cvTabShot",stat:"cvTabStat",ai:"cvTabAi"};Object.keys(ids).forEach(k=>{cvEl(ids[k]).classList.toggle("cv-tool-hidden",k!==kind);cvEl(tabs[k]).classList.toggle("gold",k===kind);cvEl(tabs[k]).setAttribute("aria-pressed",String(k===kind))});if(cvSplitReview())document.querySelector("#review .review-tools").scrollTop=0}
+["clip","shot","stat","ai"].forEach(k=>cvEl("cvTab"+k[0].toUpperCase()+k.slice(1)).addEventListener("click",()=>cvSelectTool(k)));
+function cvCapture(kind){
+ let t;if(nativeActive()){
+  if(!Number.isFinite(cvNative.currentTime)||cvNative.readyState<1){cvEl("cvCaptureStatus").textContent="Wait until the local video has loaded.";return}
+  t=cvTimeString(cvNative.currentTime);
+ }else{
+  t=cvEl("reviewVideoTime").value.trim();if(!/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(t)){
+   if(kind==="shot"){cvEl("shotTime").value="";cvEl("cvCaptureStatus").textContent="Shot chart ready. Enter the video time if known.";cvSelectTool("shot");if(!cvSplitReview())cvEl("shotChartCard").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+   cvEl("cvCaptureStatus").textContent="Enter the elapsed time shown in the video (e.g. 04:26), then mark the moment.";
+   cvEl("reviewVideoTime").focus();return}
+ }
+ const field=kind==="clip"?"clipTime":kind==="shot"?"shotTime":"cvStatTime";cvEl(field).value=t;if(kind==="stat")cvEl(field).dataset.markedFilm=currentFilmId();cvEl("cvCaptureStatus").textContent=(nativeActive()?"Playback unchanged; ":"")+"timestamp "+t+" copied to "+(kind==="clip"?"coaching note.":kind==="shot"?"shot tag.":"stat tag.");
+ cvSelectTool(kind);const card=cvEl(kind==="clip"?"clipReviewCard":kind==="shot"?"shotChartCard":"statReviewCard");if(!cvSplitReview())card.scrollIntoView({block:"nearest",behavior:"smooth"});if(kind==="clip")cvEl("clipNote").focus({preventScroll:true});
+}
+cvEl("jumpReviewNote").addEventListener("click",()=>cvCapture("clip"));cvEl("jumpReviewShot").addEventListener("click",()=>cvCapture("shot"));cvEl("jumpReviewStat").addEventListener("click",()=>cvCapture("stat"));
+function cvRefreshMarkers(){
+ const id=currentFilmId(),list=cvEl("cvMarkerList");if(!list)return;
+ const notes=readClipNotes().filter(n=>n.fileKey===id).map(n=>({time:n.time,label:(n.player?n.player+" · ":"")+n.type,kind:"clip"}));
+ const shots=readShots().filter(n=>n.fileKey===id).map(n=>({time:n.time,label:(n.player?n.player+" · ":"")+(n.result==="made"?"Made":"Missed")+" · "+shotHalfName(shotHalfFor(n)),kind:n.result==="made"?"made":"missed"}));
+ const extra=window.cvStatMarkers?.(id)||[];const markers=notes.concat(shots,extra).filter(m=>/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(m.time)).sort((a,b)=>cvSeconds(a.time)-cvSeconds(b.time));
+ list.replaceChildren();
+ if(!markers.length){const p=document.createElement("span");p.className="hint";p.textContent="Saved notes and shots appear here as timestamped markers.";list.append(p);return}
+ for(const m of markers){
+  const btn=document.createElement("button");btn.type="button";btn.className="cv-marker cv-marker-"+m.kind;btn.textContent=m.time+"  "+m.label;btn.title=nativeActive()?"Jump to "+m.time:"Copy "+m.time+" for manual seeking in Drive";
+  btn.onclick=()=>{
+   if(nativeActive()){
+    const seconds=cvSeconds(m.time);if(Number.isFinite(cvNative.duration)&&seconds>cvNative.duration){cvEl("cvCaptureStatus").textContent="This timestamp is beyond the local video length. Check the selected file.";return}
+    cvNative.pause();cvNative.currentTime=seconds;cvEl("cvCaptureStatus").textContent="Jumped to "+m.time+".";
+   }else{cvEl("reviewVideoTime").value=m.time;cvEl("cvCaptureStatus").textContent="Marker "+m.time+" selected. Seek to this time in the Drive player."}
+  };
+  list.append(btn);
+ }
+}
+window.cvRefreshMarkers=cvRefreshMarkers;
+[["saveClipNote","clipTime"]].forEach(([button,field])=>cvEl(button).addEventListener("click",()=>{if(!cvEl(field).value.trim()&&nativeActive()&&cvNative.readyState>=1){cvEl(field).value=cvTimeString(cvNative.currentTime)}},true));
+
+const driveLoadButton=document.getElementById("loadDriveVideo");if(driveLoadButton)driveLoadButton.addEventListener("click",()=>{const id=driveFileId(document.getElementById("reviewDriveUrl").value);if(id)cvLocalEnabled.delete(id);activateReviewVideo(true)});const driveOpenButton=document.getElementById("openDriveVideo");if(driveOpenButton)driveOpenButton.addEventListener("click",()=>{const url=document.getElementById("reviewDriveUrl").value.trim();if(driveFileId(url))window.open(url,"_blank","noopener");else document.getElementById("driveVideoStatus").textContent="Paste a valid Google Drive file link first."});
+</script>
+<dialog id="cvNewGameDialog" aria-labelledby="cvNewGameDialogTitle">
+<div class="cv-review-top"><h2 id="cvNewGameDialogTitle">New game review</h2><button type="button" id="cvCloseNewGame" aria-label="Close">×</button></div>
+<p class="hint">Paste one Google Drive video link to review or share.</p>
+<div class="field"><label for="cvNewGameTitle">GAME / OPPONENT</label><input id="cvNewGameTitle" maxlength="120" placeholder="Jr Indians Blue vs. opponent"></div>
+<div class="field"><label for="cvNewGameDate">GAME DATE</label><input type="date" id="cvNewGameDate"></div>
+<div class="field"><label for="cvNewGameFirst">GOOGLE DRIVE VIDEO LINK</label><input id="cvNewGameFirst" type="url" placeholder="Paste original Google Drive link"></div><details class="cv-settings-nested" id="cvNewGameVideoOptions"><summary>Optional: two halves or smaller viewing copies</summary><div class="field"><label for="cvNewProxyFirst">1080P VIEWING COPY (OPTIONAL)</label><input id="cvNewProxyFirst" type="url" placeholder="Paste optimized video Drive link"></div>
+<div class="field"><label for="cvNewGameSecond">SECOND HALF DRIVE LINK (OPTIONAL)</label><input id="cvNewGameSecond" type="url" placeholder="Paste second original, if applicable"></div><div class="field"><label for="cvNewProxySecond">SECOND HALF VIEWING COPY (OPTIONAL)</label><input id="cvNewProxySecond" type="url" placeholder="Paste matching second half viewing copy"></div>
+</details><details class="cv-settings-nested" id="cvNewGameEmailOptions"><summary>Report email recipients</summary><div class="field"><label for="cvNewGameRecipients">COACH EMAILS (PRIVATE)</label><input id="cvNewGameRecipients" type="text" placeholder="Comma-separated email addresses"></div>
+</details><p class="hint">Make sure each coach has viewing permission in Google Drive. The invite loads the film; Drive may need time to process it.</p>
+<div class="actions"><button class="gold" type="button" id="cvOpenNewReview">OPEN REVIEW</button><button type="button" id="cvCopyNewReview">COPY COACH LINK</button></div>
+<p class="hint" id="cvNewGameStatus" aria-live="polite"></p><input id="cvNewGameLink" aria-label="Generated coach link" readonly hidden>
+</dialog><script src="film-review-v10.js?v=60.1"></script><script src="film-assist-v1.js?v=60.1"></script>
+</body></html>
