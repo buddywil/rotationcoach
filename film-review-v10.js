@@ -214,11 +214,23 @@ function validTime(v){return /^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(v)}
 function logStat(type){
  const player=el("cvStatPlayer").value;
  if(!player){el("cvStatStatus").textContent="Choose a player first.";return}
- let t=nativeActive()?cvTimeString(cvNative.currentTime):el("cvStatTime").value.trim()||el("reviewVideoTime").value.trim();
+ const field=el("cvStatTime"), marked=field.dataset.markedFilm===currentFilmId();
+ let t=nativeActive()&&!marked?cvTimeString(cvNative.currentTime):field.value.trim()||el("reviewVideoTime").value.trim();
  if(!validTime(t)){el("cvStatStatus").textContent="Enter the video time, or use Mark Stat to capture it.";return}
  const id=currentFilmId(),events=statRead();if(!id)return;if(events.filter(e=>e.fileKey===id).length>=1500){el("cvStatStatus").textContent="This video has reached 1,500 stat tags.";return}
- try{events.push({fileKey:id,player,type,time:t});statWrite(events);el("cvStatTime").value=t;el("cvStatStatus").textContent="✓ "+t+" · "+player+" · "+statTypes[type]+" saved.";statRefresh();window.cvRefreshMarkers?.();updateTotals()}catch(e){el("cvStatStatus").textContent="Unable to save. Check local storage."}
+ try{events.push({fileKey:id,player,type,time:t});statWrite(events);delete field.dataset.markedFilm;field.value=t;el("cvStatStatus").textContent="✓ "+t+" · "+player+" · "+statTypes[type]+" saved.";statRefresh();window.cvRefreshMarkers?.();updateTotals()}catch(e){el("cvStatStatus").textContent="Unable to save. Check local storage."}
 }
+// AI suggestions are never published to film stats until individually confirmed.
+window.cvConfirmFilmStat=function(s,allowNearDuplicate=false){
+ const player=roster.find(p=>String(p.number)===String(s.jersey));
+ if(!player||!activeIds().includes(s.filmId)||!Object.hasOwn(statTypes,s.type)||!validTime(s.time)||!s.id)throw Error("Choose a valid player, stat, film and timestamp.");
+ const events=statRead(),id="assist-stat-"+s.id;
+ if(events.some(e=>e.id===id))return "already";
+ if(events.filter(e=>e.fileKey===s.filmId).length>=1500)throw Error("This video has reached 1,500 stat tags.");
+ if(!allowNearDuplicate&&events.some(e=>e.fileKey===s.filmId&&e.player===player.name&&e.type===s.type&&validTime(e.time)&&Math.abs(cvSeconds(e.time)-cvSeconds(s.time))<=3))return "duplicate";
+ statWrite([...events,{id,fileKey:s.filmId,player:player.name,type:s.type,time:s.time}]);
+ updateTotals();window.cvRefreshMarkers?.();return "saved";
+};
 function parseCSV(text){
  const rows=[];let row=[],cell="",quoted=false;for(let n=0;n<text.length;n++){let c=text[n];if(c==='"'){if(quoted&&text[n+1]==='"'){cell+='"';n++}else quoted=!quoted}else if(!quoted&&c===","){row.push(cell.trim());cell=""}else if(!quoted&&(c==="\n"||c==="\r")){if(c==="\r"&&text[n+1]==="\n")n++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell=""}else cell+=c}if(cell||row.length){row.push(cell.trim());rows.push(row)}return rows;
 }
