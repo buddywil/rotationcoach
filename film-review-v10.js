@@ -240,6 +240,24 @@ function parseGameChanger(text){
  for(const row of data.slice(idx+1)){const number=String(row[num]||"").replace(/^#/,"");if(!/^\d{1,3}$/.test(number)||!roster.some(p=>String(p.number)===number))continue;if(seen.has(number))throw Error("Duplicate jersey in CSV. Export a single game.");if(gp>=0&&Number(row[gp])>1)throw Error("CSV includes multiple games. Filter GameChanger to a single game first.");const rec={number};for(const k of boxCols){const v=row[cols[k]];if(cols[k]<0||v==null||v==="")continue;if(/^\d+-\d+$/.test(v)){rec[k]=v.split("-").map(Number)}else if(/^\d+(?:\.0+)?$/.test(v)){rec[k]=Number(v)}}seen.add(number);out.push(rec)}
  if(!out.length)throw Error("No matching jersey numbers found.");return out;
 }
+// Our independent stat book: no imported or unverified totals are mixed into the box score.
+function ownStatCSV(rows,meta){
+ const columns=filmDisplayCols;
+ return [['Game','Date','Player','Jersey',...columns],...rows.map(p=>[...meta,p.name,p.number,...columns.map(k=>statCell(p[k]))])];
+}
+function csvDocument(rows){
+ return rows.map(row=>row.map(v=>{let cell=String(v??'');if(/^[=+@-]/.test(cell))cell="'"+cell;return '"'+cell.replace(/"/g,'""')+'"'}).join(',')).join('\n');
+}
+function ownStatEventRows(shots,stats,pending,meta,ids){
+ const filmLabel=id=>id===ids[0]?'Film 1':id===ids[1]?'Film 2':'Other film';
+ const playerName=jersey=>roster.find(p=>String(p.number)===String(jersey))?.name||'';
+ const rows=[
+ ...shots.map(s=>[...meta,filmLabel(s.fileKey),s.time||'',s.player||'','Shot',s.result,s.zone||'','verified',s.note||'','Coach verified']),
+ ...stats.map(e=>[...meta,filmLabel(e.fileKey),e.time||'',e.player||'',statTypes[e.type]||e.type,'','','verified','','Coach verified']),
+ ...pending.map(e=>[...meta,filmLabel(e.filmId),e.time||'',playerName(e.jersey),e.type,e.result||'','','review needed',e.note||'',e.source==='coach'?'Coach flagged':'AI suggestion'])
+ ];
+ return [['Game','Date','Film','Video time','Player','Event','Outcome','Zone','Status','Evidence / note','Source'],...rows];
+}
 function setupStats(){
  for(const p of roster){const opt=document.createElement("option");opt.value=p.name;opt.textContent="#"+p.number+" "+p.name;el("cvStatPlayer").appendChild(opt)}
  Object.entries(statTypes).forEach(([type,label])=>{const b=document.createElement("button");b.type="button";b.textContent="+ "+label;b.onclick=()=>logStat(type);el("cvStatButtons").appendChild(b)});
@@ -248,6 +266,12 @@ function setupStats(){
  el("cvGCFile").onchange=async e=>{const file=e.target.files?.[0];e.target.value="";if(!file)return;try{if(file.size>2e6)throw Error("CSV is too large.");const rows=parseGameChanger(await file.text());localStorage.setItem(gcKey(),JSON.stringify({filename:file.name,rows}));statRefresh()}catch(err){el("cvGCStatus").textContent="Comparison not imported: "+err.message}};
  el("cvGCClear").onclick=()=>{localStorage.removeItem(gcKey());statRefresh()};
  el("cvStatExport").onclick=()=>{if(!commitManualPlayer())return;const rows=filmBox(),off=officialRead(),meta=[el("reviewGameTitle").value,el("reviewGameDate").value],csv=[["Game","Date","Source","Player","Jersey",...manualCols],...rows.flatMap(p=>{const gc=off?.rows?.find(x=>x.number===String(p.number));return [[...meta,"Film tags",p.name,p.number,...manualCols.map(k=>k==="MIN"?"":statCell(p[k]))],...(gc?[[...meta,"GameChanger",p.name,p.number,...manualCols.map(k=>k==="MIN"?"":statCell(deriveShotMetrics({...gc})[k]))]]:[])]}),...manualRead().map(raw=>{const p=deriveShotMetrics({...raw});return [...meta,"Manual totals",p.name,p.number,...manualCols.map(k=>k==="MIN"?minStr(p[k]):statCell(p[k]))]})];archiveDownload("cv-film-box-score-"+el("reviewGameDate").value+".csv",csv.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")};
+ const ownBox=document.createElement('button');ownBox.type='button';ownBox.textContent='EXPORT OUR STAT BOOK';
+ const ownLog=document.createElement('button');ownLog.type='button';ownLog.textContent='EXPORT PLAY REVIEW LOG';
+ el('cvStatExport').before(ownBox,ownLog);el('cvStatExport').textContent='EXPORT COMBINED CSV';
+ const gameMeta=()=>[el('reviewGameTitle').value,el('reviewGameDate').value];
+ ownBox.onclick=()=>archiveDownload('cv-own-stat-book-'+el('reviewGameDate').value+'.csv',csvDocument(ownStatCSV(filmBox(),gameMeta())), 'text/csv');
+ ownLog.onclick=()=>archiveDownload('cv-play-review-log-'+el('reviewGameDate').value+'.csv',csvDocument(ownStatEventRows(gameShots(),gameStatEvents(),window.cvReviewMomentRows?.()||[],gameMeta(),activeIds())), 'text/csv');
  window.cvStatMarkers=id=>statRead().filter(e=>e.fileKey===id).map(e=>({time:e.time,label:e.player+" · "+statTypes[e.type],kind:"clip"}));
 }
 
