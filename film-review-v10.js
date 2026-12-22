@@ -337,7 +337,7 @@ function aiRender(force=false){
    if(currentFilmId()!==driveFileId(film.url))chooseReviewFilm(half===2?"second":"first");
    if(nativeActive()){const t=seconds(time);if(Number.isFinite(cvNative.duration)&&t<=cvNative.duration){cvNative.currentTime=t;cvNative.pause()}}
    else{el("reviewVideoTime").value=time;el("cvCaptureStatus").textContent="AI observation at "+time+" — seek to this time in the Drive player."}
-   el("reviewVideoCard").scrollIntoView({behavior:"smooth",block:"start"});
+   cvScrollFilm();
   };list.appendChild(card);
  }
  const stats=el("cvAiStats");stats.replaceChildren();
@@ -354,7 +354,7 @@ function setupAiReview(){
   const prompt="Analyze only footage you can actually inspect for "+el("reviewGameTitle").value+" ("+el("reviewGameDate").value+"). Review rotation flow, team offense, defense, shot selection, rebounding and teaching moments. Do not guess times, jersey numbers, or counts. Leave uncertain or unobserved stats out; 0 only if verified. Return ONLY JSON matching this schema. Shot arrays are [made, attempted] (not made/missed). Observations are unverified until coaches confirm them. Roster: "+roster.map(p=>"#"+p.number+" "+p.name).join(", ")+". Schema: "+JSON.stringify({film1:reviewFilms.first.url,film2:reviewFilms.second?.url||"",summary:"Game summary and practice priorities; disclose limitations.",observations:[{half:1,time:"MM:SS",player:"",category:"Other",note:"Observed event; flag uncertainty"}],stats:[{number:0,"2PT":[0,0],"3PT":[0,0],FT:[0,0],ORB:0,DRB:0,AST:0,STL:0}]});
   try{await navigator.clipboard.writeText(prompt);aiStatus("✓ Analysis request copied. Paste it in ChatGPT with accessible footage.")}catch(e){el("cvAiImportText").value=prompt;el("cvAiImportText").focus();el("cvAiImportText").select();aiStatus("Copy the selected analysis request and paste into ChatGPT. Replace it with returned JSON.")}
  };
- el("aiBackFilm").onclick=()=>el("reviewVideoCard").scrollIntoView({behavior:"smooth",block:"start"});
+ el("aiBackFilm").onclick=()=>cvScrollFilm();
  aiReady=true;aiRender(true);
 }
 
@@ -585,7 +585,7 @@ function makeInvite(a,b,title,date,recipients,which="",p1="",p2=""){
  if(b&&endpointOK(config.endpoint||"")&&tokenOK(config.token||"")){p.set("delivery",config.endpoint);p.set("key",config.token)}
  if(recipients)p.set("emails",recipients);
  if(which)p.set("half",which);
- return location.origin+location.pathname+"?v=55#review&"+p.toString();
+ return location.origin+location.pathname+"?v=56#review&"+p.toString();
 }
 const dialog=el("cvNewGameDialog"),newLink=el("cvNewGameLink"),newStatus=el("cvNewGameStatus"),newOpen=el("cvOpenNewReview");
 function openNewGame(){
