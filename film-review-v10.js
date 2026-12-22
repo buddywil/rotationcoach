@@ -365,6 +365,7 @@ function updateTotals(){
 const oldNotes=renderClipNotes,oldShots=renderShots;
 renderClipNotes=function(){oldNotes();updateTotals();window.cvRefreshMarkers?.()};
 renderShots=function(){oldShots();updateTotals();window.cvRefreshMarkers?.()};
+window.cvResetReviewUI=()=>{manualGame='';aiGame='';el('cvAiImportText').value='';loadManualPlayer('');aiRender(true);updateTotals();};
 function courtImage(shots){
  const c=document.createElement("canvas");c.width=750;c.height=705;const ctx=c.getContext("2d");ctx.scale(1.5,1.5);
  ctx.fillStyle="#f4e8d5";ctx.fillRect(0,0,500,470);ctx.strokeStyle="#3e4c59";ctx.lineWidth=2.3;
