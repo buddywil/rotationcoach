@@ -1,4 +1,4 @@
-/* Coach's Vision V57 — unified AI controls above the film. */
+/* Coach's Vision V58 — compact controls and full-aspect video-first review. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), text=(v,n=100)=>String(v??'').trim().slice(0,n), validTime=t=>/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(t), secs=t=>validTime(t)?t.split(':').reduce((a,b)=>a*60+Number(b),0):NaN;
@@ -78,6 +78,10 @@ aiActions.append($('cvAssistToggle'),$('cvLocalCheck'),$('cvLocalStart'),$('cvLo
 aiBar.querySelector('.assist-top').append(aiActions);
 aiFilm.before(aiBar);
 aiBar.append($('cvLocalActivity'),aiSetup);
+// Consolidate the film heading, coach field and new game action into one row.
+const filmHeader=$('reviewVideoCard').querySelector('.cv-film-heading');
+filmHeader.append($('cvNewGame'));
+$('reviewVideoCard').querySelector('.cv-review-top').hidden=true;
 $('openDriveVideo').closest('.cv-video-utils').after($('cvAssistPlayerActions'),$('cvAssistPlayerStatus'),$('cvLocalProgress'));
 $('cvAssistProfiles').before($('cvLocalScoreReads'));
 const aiFields=document.createElement('div');aiFields.className='cv-ai-fields';
@@ -88,6 +92,11 @@ $('cvAssistStartTime').placeholder='MM:SS (00:00 at start)';
 aiSetup.querySelector('summary').textContent='Game settings · uniform / video time';
 const setupHints=aiSetup.querySelectorAll('p.hint');setupHints[0].textContent='Enter our uniform color and the video position. Leave Ollama running on your Mac.';
 setupHints[setupHints.length-1].textContent='Drive: share this tab, keep the whole video visible, and play at 1× without seeking. Local video uses its actual time. AI suggestions need coach confirmation.';
+// Guidance is still available, but it never takes space away from the film by default.
+const aiHelp=document.createElement('details');aiHelp.id='cvAIHelp';aiHelp.innerHTML='<summary>Local AI playback help</summary>';
+const helpActions=aiSetup.querySelector('.actions');
+aiHelp.append(setupHints[0],setupHints[setupHints.length-1],helpActions);
+$('openDriveVideo').closest('.cv-video-utils').after(aiHelp);
 $('cvLocalConnection').hidden=true;
 $('cvAssistToggle').textContent='AI OFF';
 $('cvLocalCheck').textContent='CHECK LOCAL AI';
@@ -105,12 +114,23 @@ const controlStyle=document.createElement('style');controlStyle.textContent=`
 #cvLocalControlRow #cvAssistToggle{min-width:74px}
 #cvLocalControlRow #cvLocalStop{background:#46212a;color:#ffd9db;border-color:#d58b95}
 #cvLocalControlRow button:disabled{opacity:.45}
-#cvAssistBar #cvLocalActivity{margin:6px 0 0;padding:6px 8px;font-size:12px}
-#cvAssistBar #cvLocalSetup{margin:6px 0 0;padding:6px 0 0;border-top:1px solid #344960}
+#cvAssistBar #cvLocalActivity{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin:4px 0 0;padding:5px 7px;font-size:12px}
+#cvAssistBar #cvLocalActivity .cv-ai-live-heading{flex:0 0 auto}
+#cvAssistBar #cvLocalActivity .cv-ai-live-heading>strong{display:none}
+#cvAssistBar #cvLocalActivity #cvLocalLiveState{margin-left:0}
+#cvAssistBar #cvLocalActivity #cvLocalLiveDetail{flex:1 1 300px;margin:0;line-height:1.35}
+#cvAssistBar #cvLocalActivity #cvLocalLiveMetrics{flex:1 0 100%;margin:0;line-height:1.35}
+#cvAssistBar #cvLocalSetup{margin:4px 0 0;padding:4px 0 0;border-top:1px solid #344960}
+#cvAIHelp{margin:6px 0;color:var(--muted)}
+#cvAIHelp summary{cursor:pointer;font-size:12px;font-weight:700}
+#cvAIHelp a{color:var(--gold)}
+#cvAIHelp[hidden]{display:none!important}
+#review #reviewVideoCard>.cv-review-top[hidden]{display:none!important}
 #cvAssistBar #cvLocalSetup[hidden],#cvAssistBar #cvLocalTimeField[hidden],#cvAssistBar #cvLocalConnection[hidden]{display:none!important}
 #cvLocalSetup summary{cursor:pointer;color:#c4d3e4;font-size:12px;font-weight:700}
 #cvLocalSetup .hint{font-size:12px;margin:6px 0}
-#cvLocalSetup .cv-ai-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;margin:6px 0}
+#cvLocalSetup .cv-ai-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;margin:4px 0 0}
+#cvLocalSetup .cv-ai-fields:has(#cvLocalTimeField[hidden]){grid-template-columns:1fr}
 #cvLocalSetup .field{min-width:0;margin:0}
 #cvLocalSetup input{width:100%;min-width:0;font-size:14px;padding:7px 8px}
 #cvLocalSetup label{font-size:11px}
@@ -118,17 +138,22 @@ const controlStyle=document.createElement('style');controlStyle.textContent=`
 #cvAssistPlayerActions{margin:6px 0}
 #cvLocalScoreReads:not(:empty){margin:8px 0;padding:8px;background:#182a3e;border-radius:6px}
 @media(max-width:580px){#cvLocalControlRow{justify-content:flex-start;width:100%}#review #cvLocalControlRow button{flex:1 1 auto;min-height:44px;padding:7px 8px}#cvLocalSetup .cv-ai-fields{grid-template-columns:1fr}}
-@media (min-width:881px) and (min-height:420px), (min-width:760px) and (max-width:880px) and (orientation:landscape) and (min-height:480px){
- #review #reviewVideoCard:has(#cvAssistBar[data-enabled="true"]) #driveVideoFrame:not(:fullscreen){max-height:clamp(112px,var(--cv-ai-film-space,360px),550px)}
+/* Never force an iframe into a short, wide box: its complete 16:9 image must fit. */
+#review #reviewVideoCard #driveVideoFrame:not(:fullscreen){width:min(100%,var(--cv-player-max-width,100%))!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;margin:6px auto 0!important}
+@media(max-width:759px),(max-height:419px){
+ #review #reviewVideoCard #driveVideoFrame:not(:fullscreen){width:100%!important}
 }
 `;document.head.append(controlStyle);
 function fitAIPlayer(){
  const pane=$('reviewVideoCard');
- if(!pane||!aiFilm.getClientRects().length||!enabled)return;
+ if(!pane||!aiFilm.getClientRects().length)return;
  if(typeof cvSplitReview==='function'&&cvSplitReview()){
   const y=aiFilm.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop;
-  pane.style.setProperty('--cv-ai-film-space',Math.max(112,Math.floor(pane.clientHeight-y-12))+'px');
- }else pane.style.removeProperty('--cv-ai-film-space');
+  const available=Math.max(120,Math.floor(pane.clientHeight-y-10));
+  // Fit by width using the available HEIGHT, maintaining the aspect ratio.
+  const maxWidth=Math.floor(available*16/9)+'px';
+  if(pane.style.getPropertyValue('--cv-player-max-width')!==maxWidth)pane.style.setProperty('--cv-player-max-width',maxWidth);
+ }else pane.style.removeProperty('--cv-player-max-width');
 }
 function syncAIControls(){
  const running=!!aiRun||aiOpening;
@@ -139,13 +164,14 @@ function syncAIControls(){
  $('cvLocalStart').hidden=!!aiRun;
  $('cvLocalStop').hidden=!aiRun;
  aiSetup.hidden=!enabled||running;
+ aiHelp.hidden=!enabled;
  $('cvLocalTimeField').hidden=nativeActive();
  if(running)aiSetup.open=false;
  fitAIPlayer();
 }
 if(typeof ResizeObserver!=='undefined'){
  const fitObserver=new ResizeObserver(fitAIPlayer);
- [aiBar,$('reviewVideoCard'),$('cvHalfChooser'),$('reviewVideoCard').querySelector('.cv-film-heading')].forEach(el=>{if(el)fitObserver.observe(el)});
+ [aiBar,$('reviewVideoCard'),$('cvHalfChooser'),filmHeader].forEach(el=>{if(el)fitObserver.observe(el)});
 }
 window.addEventListener('resize',fitAIPlayer);
 aiSetup.addEventListener('toggle',fitAIPlayer);

@@ -369,6 +369,32 @@ th{font-weight:800}
  #review .cv-back-film{display:inline-block}
 }
 @media (max-width:759px),(max-height:419px){#review #reviewVideoCard{position:static}}
+</style><style>
+/* V58: film-first review. Keep the navigation, but reclaim the large masthead. */
+#review #reviewVideoCard .cv-film-heading h2{min-width:0;flex:1;font-size:18px;line-height:1.05;margin:0!important}
+#review #reviewVideoCard .cv-film-heading #cvNewGame{flex:none;min-height:34px;font-size:11px;padding:7px 9px;white-space:nowrap}
+#review #reviewVideoCard .cv-film-heading .field{min-width:120px;max-width:210px}
+#review #reviewVideoCard .cv-film-heading .field input{font-size:14px;padding:6px 8px;min-height:34px}
+#review #reviewVideoCard .cv-film-heading .field label{font-size:10px}
+#review #reviewVideoCard .cv-film-heading{margin:0 0 5px;align-items:center;gap:8px}
+@media(min-width:881px) and (min-height:420px), (min-width:760px) and (max-width:880px) and (orientation:landscape) and (min-height:480px){
+ body:has(#review:not(.hidden)){max-width:none;padding:7px 12px 8px}
+ body:has(#review:not(.hidden))>header{margin:0 0 3px;padding:0 0 5px;gap:9px;min-height:0}
+ body:has(#review:not(.hidden))>header .mark{width:36px;height:36px;font-size:27px;letter-spacing:-3px}
+ body:has(#review:not(.hidden))>header .brand{font-size:20px;line-height:1;letter-spacing:1.4px}
+ body:has(#review:not(.hidden))>header .sub{font-size:9px;line-height:1.05;margin:3px 0 0;letter-spacing:1px}
+ body:has(#review:not(.hidden))>header .sub:last-child{display:none}
+ body:has(#review:not(.hidden))>nav{margin:4px 0 8px;padding:3px;gap:4px;flex-wrap:nowrap}
+ body:has(#review:not(.hidden))>nav button{min-width:0;min-height:32px;padding:6px 4px;font-size:10px;letter-spacing:.5px}
+ #review .review-layout{grid-template-columns:minmax(0,2.28fr) minmax(310px,1fr);gap:10px}
+ #review #reviewVideoCard{padding:9px 10px}
+ #review .review-tools .cv-review-tabs{padding:2px 0 5px}
+ #review .review-tools>.card{padding:10px}
+ #review #reviewVideoCard .review-half-buttons{margin:3px 0 4px}
+ #review #reviewVideoCard .review-half-buttons button{min-height:32px;font-size:11px;padding:5px 8px}
+}
+@media(max-width:880px){#review #reviewVideoCard .cv-film-heading{display:flex;flex-wrap:wrap}#review #reviewVideoCard .cv-film-heading h2{flex:1 1 190px}#review #reviewVideoCard .cv-film-heading>.field{flex:1 1 130px;max-width:210px}}
+@media(max-width:580px){#review #reviewVideoCard .cv-film-heading h2{flex-basis:100%}#review #reviewVideoCard .cv-film-heading>.field{max-width:none}}
 </style></head>
 <body>
 <header><div class="mark" aria-label="Mukwonago M">M</div><div><div class="brand">COACH'S VISION</div><div class="sub">MUKWONAGO · JR INDIANS BLUE</div><div class="sub" style="color:var(--gold);letter-spacing:1.4px;margin-top:3px">BASKETBALL OPERATIONS</div></div></header>
@@ -1095,5 +1121,5 @@ const driveLoadButton=document.getElementById("loadDriveVideo");if(driveLoadButt
 </details><p class="hint">Make sure each coach has viewing permission in Google Drive. The invite loads the film; Drive may need time to process it.</p>
 <div class="actions"><button class="gold" type="button" id="cvOpenNewReview">OPEN REVIEW</button><button type="button" id="cvCopyNewReview">COPY COACH LINK</button></div>
 <p class="hint" id="cvNewGameStatus" aria-live="polite"></p><input id="cvNewGameLink" aria-label="Generated coach link" readonly hidden>
-</dialog><script src="film-review-v10.js?v=57"></script><script src="film-assist-v1.js?v=57"></script>
+</dialog><script src="film-review-v10.js?v=58"></script><script src="film-assist-v1.js?v=58"></script>
 </body></html>
