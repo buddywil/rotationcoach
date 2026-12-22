@@ -1,4 +1,4 @@
-/* Coach's Vision V60.3 — live provisional shot chart, player shooting lines and independent local film scan. */
+/* Coach's Vision V60.4 — live provisional shot chart, player shooting lines and independent local film scan. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), text=(v,n=100)=>String(v??'').trim().slice(0,n), validTime=t=>/^(\d{1,3}:)?[0-5]?\d:[0-5]\d$/.test(t), secs=t=>validTime(t)?t.split(':').reduce((a,b)=>a*60+Number(b),0):NaN;
@@ -104,12 +104,52 @@ function scoringProfile(shots){
  rows.sort((a,b)=>b.points-a.points||b.attempts-a.attempts);
  return {rows,total,unlocatedMakes,leaders:total?rows.filter(r=>r.points===rows[0].points).map(r=>r.zone):[]};
 }
-$('shotSummary').insertAdjacentHTML('beforebegin',`<section id="cvScoringProfile" aria-labelledby="cvScoringTitle"><h3 id="cvScoringTitle">WHERE OUR POINTS COME FROM</h3><div class="cv-scoring-filters"><label>Player<select id="cvScoringPlayer"><option value="">Whole team</option></select></label><label>Period<select id="cvScoringPeriod"><option value="all">Whole game</option><option value="1">1st half</option><option value="2">2nd half</option><option value="3">Overtime</option></select></label></div><div id="cvScoringLead"></div><div id="cvScoringRows"></div><p id="cvScoringCoverage" class="hint"></p><p id="cvScoringPending" class="hint"></p></section>`);
+$('shotSummary').insertAdjacentHTML('beforebegin',`<section id="cvScoringProfile" aria-labelledby="cvScoringTitle"><h3 id="cvScoringTitle">WHERE OUR POINTS COME FROM</h3><div class="cv-scoring-filters"><label>Player<select id="cvScoringPlayer"><option value="">Whole team</option></select></label><label>Period<select id="cvScoringPeriod"><option value="all">Whole game</option><option value="1">1st half</option><option value="2">2nd half</option><option value="3">Overtime</option></select></label></div><details id="cvCameraMap" open><summary>GAME SHOT MAP · CAMERA ESTIMATES</summary><div class="cv-camera-tools"><label><input id="cvCameraIncludeAI" type="checkbox" checked> Include AI estimates</label></div><div id="cvCameraCounts" class="hint"></div><svg id="cvCameraCourt" viewBox="0 0 500 470" role="img" aria-label="Read-only game shot chart"><rect x="8" y="8" width="484" height="454" rx="5" fill="#c99d66"/><g stroke="#fff5df" fill="none" stroke-width="2.5"><path d="M8 8H492V462H8Z M190 8V205H310V8 M190 205 A60 60 0 0 0 310 205 M55 8V108 A205 205 0 0 0 445 108V8 M225 45H275"/><circle cx="250" cy="45" r="15"/><circle cx="250" cy="205" r="60"/></g><text x="250" y="30" text-anchor="middle" font-size="12" fill="#fff5df" font-weight="700">BASKET</text><g id="cvCameraMarkers"></g></svg><div class="cv-camera-legend"><span style="color:#79e2b1">✓ Made</span><span style="color:#ff99a7">× Missed</span><span style="color:#f2c44e">? Outcome unclear</span><span>Solid = verified · Dashed = camera estimate</span></div><div id="cvCameraCoverage" class="hint"></div></details><div id="cvScoringLead"></div><div id="cvScoringRows"></div><p id="cvScoringCoverage" class="hint"></p><p id="cvScoringPending" class="hint"></p></section>`);
 const scoringStyle=document.createElement('style');
 scoringStyle.textContent='#cvScoringProfile{margin:12px 0;padding:12px;background:#122034;border:1px solid #40536b;border-radius:10px}#cvScoringProfile h3{margin:0 0 9px;color:#f2c44e;font-size:15px}.cv-scoring-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cv-scoring-filters label{font-size:11px;color:var(--muted)}.cv-scoring-filters select{display:block;width:100%;margin-top:4px;min-width:0}#cvScoringLead{font-size:18px;font-weight:800;margin:12px 0;color:#f2c44e}.cv-scoring-row{margin:9px 0}.cv-scoring-label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}.cv-scoring-sub{font-size:11px;color:var(--muted);margin-top:3px}.cv-scoring-track{height:10px;border-radius:5px;background:#32465e;overflow:hidden;margin-top:5px}.cv-scoring-fill{display:block;height:100%;border-radius:5px;background:#e8c75c}#cvScoringCoverage,#cvScoringPending{margin:8px 0 0;line-height:1.4}';
 document.head.append(scoringStyle);
+const cameraMapStyle=document.createElement('style');cameraMapStyle.textContent='#cvCameraMap{margin:12px 0;border-top:1px solid #40536b;padding-top:10px}#cvCameraMap summary{cursor:pointer;font-weight:800;color:#e8c75c;font-size:13px}.cv-camera-tools{margin:9px 0}.cv-camera-tools label{display:flex;align-items:center;gap:6px;font-size:12px}.cv-camera-tools input{width:auto;min-height:0;margin:0}#cvCameraCourt{display:block;width:100%;max-width:600px;margin:8px auto;border-radius:5px;background:#c99d66}.cv-camera-legend{display:flex;gap:5px 12px;flex-wrap:wrap;font-weight:700;font-size:11px}.cv-camera-legend span:last-child{flex-basis:100%;color:var(--muted)}#cvCameraCoverage{margin-top:6px;line-height:1.4}';document.head.append(cameraMapStyle);
 function scoringSlice(shots,period,player){
  return shots.filter(s=>(period==='all'||shotHalfFor(s)===Number(period))&&(!player||s.player===player));
+}
+// Read-only map: filter by player/period, keep camera estimates separate and exclude matched verified events.
+function cameraMapData(verified,pending,period,player,includeAI=true){
+ const confirmed=scoringSlice(verified,period,player).filter(s=>['made','missed'].includes(s.result));
+ const allConfirmed=verified.filter(s=>['made','missed'].includes(s.result));
+ const estimates=includeAI?pending.filter(e=>e.source==='ai'&&e.state==='pending'&&(period==='all'||e.period===Number(period))&&(!player||rosterPlayer(e.jersey)?.name===player)):[];
+ const hasVerifiedMatch=e=>allConfirmed.some(s=>{
+  if(s.id==='assist-'+e.id||e.shotId&&s.id===e.shotId)return true;
+  const t=secs(e.time),st=secs(s.time),name=rosterPlayer(e.jersey)?.name;
+  return !!name&&s.player===name&&s.fileKey===e.filmId&&s.result===e.result&&Number.isFinite(t)&&Number.isFinite(st)&&Math.abs(t-st)<=2;
+ });
+ const unmatched=estimates.filter(e=>!hasVerifiedMatch(e));
+ const points=confirmed.filter(s=>s.x!==null&&s.y!==null&&s.x!==''&&s.y!==''&&Number.isFinite(Number(s.x))&&Number.isFinite(Number(s.y))).map(s=>({x:Number(s.x),y:Number(s.y),result:s.result,kind:'verified',time:s.time||'',player:s.player||''}));
+ const approximate=unmatched.filter(e=>!!regionFor(e)).map(e=>{const region=regionFor(e),[x,y]=liveRegions[region];return {x,y,result:e.result||'',kind:'estimate',time:e.time||'',player:rosterPlayer(e.jersey)?.name||'',region}});
+ return {confirmed,unmatched,points,approximate,duplicateCount:estimates.length-unmatched.length,unlocated:unmatched.length-approximate.length,unlocatedVerified:confirmed.length-points.length};
+}
+function renderCameraMap(verified,d,period,player){
+ const data=cameraMapData(verified,d.events,period,player,$('cvCameraIncludeAI').checked);
+ const count=(items,result)=>items.filter(e=>e.result===result).length;
+ $('cvCameraCounts').textContent=data.confirmed.length+' verified ('+count(data.confirmed,'made')+' made, '+count(data.confirmed,'missed')+' missed) · '+data.unmatched.length+' AI estimates ('+count(data.unmatched,'made')+' made, '+count(data.unmatched,'missed')+' missed, '+count(data.unmatched,'')+' unclear)';
+ const plotted=[];
+ // Make nearby markers readable, but keep displaced positions within the same coarse zone.
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+ $('cvCameraMarkers').innerHTML=[...data.points,...data.approximate].map(e=>{
+  let x=clamp(e.x,16,484),y=clamp(e.y,16,454);
+  const zone=zoneForShot(x,y),isFree=e.region==='free-throw';
+  const fits=(a,b)=>a>=16&&a<=484&&b>=16&&b<=454&&plotted.every(v=>Math.hypot(v.x-a,v.y-b)>=19)&&(isFree||zoneForShot(a,b)===zone);
+  if(!fits(x,y)){
+   outer:for(const radius of [17,25,34,43,52])for(let i=0;i<12;i++){
+    const a=x+Math.cos(i*Math.PI/6)*radius,b=y+Math.sin(i*Math.PI/6)*radius;
+    if(fits(a,b)){x=a;y=b;break outer}
+   }
+  }
+  plotted.push({x,y});
+  const result=e.result,fill=result==='made'?'#15734d':result==='missed'?'#a32c41':'#9b731b',glyph=result==='made'?'✓':result==='missed'?'×':'?',estimated=e.kind==='estimate';
+  const label=[e.time,e.player,result||'outcome unclear',estimated?'approximate '+e.region:'verified'].filter(Boolean).join(' · ');
+  return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><title>'+esc(label)+'</title><circle r="12" fill="'+fill+'" stroke="'+(estimated?'#fff4a0':'white')+'" stroke-width="2.5"'+(estimated?' stroke-dasharray="4 3"':'')+'/><text text-anchor="middle" y="5" font-size="16" font-weight="900" fill="white">'+glyph+'</text></g>';
+ }).join('');
+ $('cvCameraCoverage').textContent=(data.unlocated?data.unlocated+' AI observations have no readable location and are not plotted. ':'')+(data.unlocatedVerified?data.unlocatedVerified+' verified shots have no usable coordinates. ':'')+(data.duplicateCount?data.duplicateCount+' AI estimates matching verified tags hidden. ':'')+'Camera estimates are approximate and may miss or misclassify attempts. Unassigned periods are included in the whole-game view only.';
 }
 let scoringRosterSignature='';
 function renderScoringProfile(d=read()){
@@ -118,7 +158,8 @@ function renderScoringProfile(d=read()){
  if(signature!==scoringRosterSignature){
   const selected=playerSelect.value;setOptions(playerSelect,[['','Whole team'],...roster.map(p=>[p.name,'#'+p.number+' '+p.name])],roster.some(p=>p.name===selected)?selected:'');scoringRosterSignature=signature;
  }
- const player=playerSelect.value,shots=scoringSlice(gameShots(),period,player),profile=scoringProfile(shots);
+ const player=playerSelect.value,allShots=gameShots(),shots=scoringSlice(allShots,period,player),profile=scoringProfile(shots);
+ renderCameraMap(allShots,d,period,player);
  $('cvScoringLead').textContent=profile.total?(profile.leaders.length===1?profile.leaders[0]+' leads · '+profile.rows[0].points+' of '+profile.total+' pts':profile.leaders.join(' / ')+' tied for most points'):'No verified points in this view yet';
  $('cvScoringRows').innerHTML=profile.rows.map(r=>'<div class="cv-scoring-row"><div class="cv-scoring-label"><span>'+esc(r.zone)+'</span><span>'+r.points+' pts · '+(profile.total?Math.round(r.share)+'%':'—')+'</span></div><div class="cv-scoring-track" aria-hidden="true"><span class="cv-scoring-fill" style="width:'+r.share+'%"></span></div><div class="cv-scoring-sub">'+r.made+' / '+r.attempts+' made'+(r.attempts?' · '+Math.round(r.made/r.attempts*100)+'% shooting':'')+'</div></div>').join('');
  let coverage=profile.total+' located, verified points. Shares are of tagged points, not necessarily the full score.';
@@ -133,6 +174,7 @@ function renderScoringProfile(d=read()){
 }
 $('cvScoringPlayer').onchange=()=>renderScoringProfile();
 $('cvScoringPeriod').onchange=()=>renderScoringProfile();
+$('cvCameraIncludeAI').onchange=()=>renderScoringProfile();
 function pendingAI(d=read()){return d.events.filter(e=>e.source==='ai'&&e.state==='pending')}
 function renderLiveAI(d=read()){
  renderScoringProfile(d);
